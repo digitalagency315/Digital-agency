@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Consultation: Meta Ads for Brokers, FX &amp; Advisory | Digital Agency</title>
+<meta name="description" content="Meta ads, funnels and WhatsApp follow-up for CFD brokers, FX firms and advisories. Meta Ads management fee starts from ₹25,000/month. Book a free consultation with Digital Agency.">
+<meta name="theme-color" content="#081226">
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!--
+  ================= A/B HEADLINE OPTIONS =================
+  Live (control):  "Stop paying for finance leads that never pick up the phone."
+  Variant A:       "Ad account disabled again? Let's set up your finance ads the right way."
+  Variant B:       "Built for brokers and advisories tired of rejected ads and dead leads."
+  To test, change the text of #hero-title (or serve each version on its own URL).
+  ========================================================
+-->
+
+<!-- [OWNER] Add your own Meta Pixel here if needed. -->
+
+<script>
+  /* =====================================================================
+     PROOF CONFIG  (Reviews / Results / Our experience)
+     ---------------------------------------------------------------------
+     A section whose array is empty stays HIDDEN on the page.
+     Add only REAL data, with the client's permission. Never invent anything.
+     Screenshots go in /assets/proof/ (see README-deploy.md).
+
+     reviews:    [{ name: "Client name", business: "Business / city",
+                    text: "Client's own words", screenshot: "assets/proof/review-1.jpg" (optional) }]
+     results:    [{ business: "Business type", title: "What we did (short)",
+                    metric: "Real number, e.g. 'CPL down 40%'", source: "Where from: Meta Ads Manager, 1-30 Sep 2026",
+                    screenshot: "assets/proof/result-1.jpg" (recommended) }]
+     experience: [{ title: "Short fact", text: "One line of detail (optional)", screenshot: "..." (optional) }]
+
+     Experience facts below: owner-provided (29 Oct 2026). "5+ years" and "₹7.8 Cr+ ad spend"
+     = owner confirmed 29 Oct 2026. Do not add any other numbers unless the owner confirms them.
+     ===================================================================== */
+  const PROOF = {
+    reviews: [],
+    results: [],
+    experience: [
+      // owner confirmed 29 Oct 2026
+      { title: "5+ years running Meta ads" },
+      { title: "₹7.8 Cr+ in ad spend managed" },
+      // owner-provided facts, 29 Oct 2026 (use these exact wordings)
+      { title: "Built our own WhatsApp Business API platform, Relay (relayapi.co.in)" },
+      { title: "Creators of the Meta Ads Mastery course (94 videos, 18 modules)" },
+      { title: "In-house team: ads manager, account & BM support, client calls" },
+      { title: "Daily spend & lead reporting for every client" }
+    ]
+  };
+
+  // Hero entrance is hidden only when motion is allowed. If GSAP never loads,
+  // the fallback (DOMContentLoaded + 2.5s timeout) shows the content again.
+  (function () {
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!rm) document.documentElement.classList.add('anim');
+    window.__revealFallback = setTimeout(function () {
+      document.documentElement.classList.remove('anim');
+    }, 2500);
+  })();
+</script>
+
+<!-- CDN libs pinned to exact versions + SRI, deferred so they never block first paint -->
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
+
+<style>
+  /* Brand override (skill pattern): deep navy + lime/green accent (@sumitxmeta style) */
+  :root {
+    --navy:        #081226;
+    --navy-mid:    #0C1A35;
+    --navy-card:   #0F2042;
+    --teal:        #B6F23D;            /* accent role = lime */
+    --lime-2:      #7EE04A;
+    --teal-glow:   rgba(182, 242, 61, 0.14);
+    --amber:       #FFB648;
+    --red:         #FF7A7A;
+    --off-white:   #F4F7EE;
+    --text-muted:  rgba(244, 247, 238, 0.74);
+    --text-dim:    rgba(244, 247, 238, 0.56);
+    --card-bg:     rgba(182, 242, 61, 0.045);
+    --card-border: rgba(182, 242, 61, 0.16);
+    --glass:       rgba(255, 255, 255, 0.045);
+    --glass-brd:   rgba(255, 255, 255, 0.10);
+    --line:        rgba(244, 247, 238, 0.09);
+    --wa:          #25D366;
+    --radius:      18px;
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--navy); color: var(--off-white);
+    font-family: var(--font); font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 104px 0; position: relative; scroll-margin-top: 12px; }
+  h1, h2, h3 { margin: 0; line-height: 1.12; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(30px, 4.4vw, 52px); font-weight: 800; }
+  p { margin: 0; }
+  .hl { color: var(--teal); }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--teal);
+  }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 12px var(--teal); flex: none; }
+  .sec-head { max-width: 760px; margin-bottom: 48px; }
+  .sec-head p { color: var(--text-muted); margin-top: 16px; font-size: 18px; }
+  .sec-head h2 { margin-top: 14px; }
+  .sec-head.center { text-align: center; margin-left: auto; margin-right: auto; }
+  .glass { background: var(--glass); border: 1px solid var(--glass-brd); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+
+  /* ---------- Buttons ---------- */
+  .btn-primary, .btn-secondary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 56px; padding: 0 26px; border-radius: 14px;
+    font: 600 18px/1.2 var(--font); text-decoration: none; cursor: pointer; border: 0;
+    transition: transform .25s ease, filter .25s ease, box-shadow .25s ease, background .25s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--teal), var(--lime-2)); color: #07140A;
+    box-shadow: 0 10px 30px -8px rgba(182, 242, 61, .55);
+  }
+  .btn-primary:hover { transform: translateY(-3px); filter: brightness(1.08); box-shadow: 0 16px 38px -8px rgba(182, 242, 61, .7); }
+  .btn-primary:active, .btn-secondary:active { transform: scale(.98); }
+  .btn-primary[disabled] { opacity: .7; cursor: wait; transform: none; }
+  .btn-secondary {
+    background: rgba(244, 247, 238, .06); color: var(--off-white);
+    border: 1px solid rgba(244, 247, 238, .2);
+  }
+  .btn-secondary:hover { transform: translateY(-3px); background: rgba(244, 247, 238, .11); }
+  .btn-primary svg, .btn-secondary svg { width: 22px; height: 22px; flex: none; }
+  .btn-wa svg { color: var(--wa); }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, .opt:focus-within {
+    outline: 3px solid var(--teal); outline-offset: 3px;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar { position: absolute; top: 0; left: 0; right: 0; z-index: 5; padding: 20px 0; }
+  .topbar .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; text-decoration: none; letter-spacing: -0.01em; }
+  .logo-mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--teal), var(--lime-2)); display: grid; place-items: center; flex: none; }
+  .logo-mark svg { width: 20px; height: 20px; }
+  .topbar .top-cta { font-size: 15px; font-weight: 600; text-decoration: none; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--card-border); color: var(--teal); }
+  .topbar .top-cta:hover { background: var(--card-bg); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh; min-height: 100svh; display: flex; align-items: center;
+    padding: 120px 0 90px; overflow: hidden;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(126, 224, 74, .13), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(56, 108, 255, .14), transparent 60%),
+      var(--navy);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 70%);
+            mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 70%);
+    opacity: .5;
+  }
+  .hero-shapes-back, .hero-shapes-mid { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .shape { position: absolute; border-radius: 50%; }
+  .hero-shapes-back .shape-a { width: 420px; height: 420px; top: -120px; right: -80px; background: radial-gradient(circle, rgba(182,242,61,.22), transparent 65%); filter: blur(30px); animation: floatA 14s ease-in-out infinite; }
+  .hero-shapes-back .shape-b { width: 360px; height: 360px; bottom: -140px; left: -100px; background: radial-gradient(circle, rgba(70,120,255,.25), transparent 65%); filter: blur(30px); animation: floatB 17s ease-in-out infinite; }
+  .hero-shapes-mid .shape-c { width: 14px; height: 14px; top: 22%; left: 46%; background: var(--teal); box-shadow: 0 0 18px var(--teal); animation: floatC 9s ease-in-out infinite; }
+  .hero-shapes-mid .shape-d { width: 90px; height: 90px; top: 8%; left: 38%; border: 1.5px solid rgba(182,242,61,.35); animation: floatA 11s ease-in-out infinite; }
+  .hero-shapes-mid .shape-e { width: 46px; height: 46px; top: 16%; right: 8%; border-radius: 12px; border: 1.5px solid rgba(244,247,238,.22); animation: floatB 13s ease-in-out infinite; }
+  @keyframes floatA { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(20px,-30px) rotate(8deg); } }
+  @keyframes floatB { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(-24px,18px) rotate(-10deg); } }
+  @keyframes floatC { 0%,100% { transform: translate(0,0); } 50% { transform: translate(10px,22px); } }
+
+  .hero .container { position: relative; z-index: 2; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(36px, 5.6vw, 70px); font-weight: 800; margin-top: 18px; }
+  .hero h1 .strike { position: relative; white-space: nowrap; color: var(--teal); }
+  .hero h1 .strike::after { content: ""; position: absolute; left: 0; right: 0; bottom: .06em; height: .12em; background: var(--teal); opacity: .35; border-radius: 4px; }
+  .hero .subtitle { font-size: 19px; color: var(--text-muted); margin-top: 22px; max-width: 600px; }
+  .hero .subtitle strong { color: var(--off-white); font-weight: 600; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+  .hero-note { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; font-size: 14.5px; color: var(--text-dim); }
+  .hero-note span { display: inline-flex; align-items: center; gap: 7px; }
+  .hero-note svg { width: 16px; height: 16px; stroke: var(--teal); }
+  .seg-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .seg-chips span { font-size: 13.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-brd); color: var(--off-white); }
+  .scroll-down { position: absolute; left: 50%; bottom: 26px; margin-left: -14px; z-index: 2; width: 28px; height: 28px; color: var(--text-dim); animation: bounce 2s ease-in-out infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+  /* 3D hero visual (pure CSS/SVG, illustrative only) */
+  .hero-visual { position: relative; perspective: 1200px; }
+  .vis-stage { position: relative; transform-style: preserve-3d; transform: rotateY(-14deg) rotateX(8deg); transition: transform .6s ease; }
+  .audit-card {
+    position: relative; background: linear-gradient(160deg, rgba(20,40,80,.92), rgba(10,22,46,.95));
+    border: 1px solid rgba(182,242,61,.22); border-radius: 22px; padding: 22px;
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.03) inset;
+    overflow: hidden;
+  }
+  .audit-card::before {
+    content: ""; position: absolute; left: 0; right: 0; height: 60px; top: -60px;
+    background: linear-gradient(180deg, transparent, rgba(182,242,61,.12), transparent);
+    animation: scan 4.5s linear infinite;
+  }
+  @keyframes scan { to { top: 110%; } }
+  .ac-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .ac-title { font-weight: 700; font-size: 16px; }
+  .ac-tag { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); border: 1px solid var(--line); padding: 4px 9px; border-radius: 999px; }
+  .ac-row { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid var(--line); margin-top: 8px; font-size: 14.5px; }
+  .ac-row .ic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--card-bg); flex: none; }
+  .ac-row .ic svg { width: 17px; height: 17px; stroke: var(--teal); fill: none; stroke-width: 2; }
+  .ac-row .lbl { flex: 1; }
+  .pill { font-size: 11.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+  .pill.chk { background: rgba(182,242,61,.12); color: var(--teal); }
+  .pill.warn { background: rgba(255,182,72,.12); color: var(--amber); }
+  .pill.bad { background: rgba(255,122,122,.12); color: var(--red); }
+  .chat {
+    position: absolute; width: 250px; right: -36px; bottom: -110px; transform: translateZ(70px);
+    background: #0B1B17; border: 1px solid rgba(37,211,102,.35); border-radius: 18px; padding: 14px;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.75);
+  }
+  .chat-top { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+  .chat-top .dot { width: 28px; height: 28px; border-radius: 50%; background: var(--wa); display: grid; place-items: center; }
+  .chat-top .dot svg { width: 16px; height: 16px; fill: #fff; }
+  .bub { font-size: 13px; line-height: 1.4; padding: 8px 11px; border-radius: 12px; max-width: 88%; margin-top: 6px; }
+  .bub.me { background: #1F5C3F; margin-left: auto; border-bottom-right-radius: 4px; }
+  .bub.them { background: #13272A; border-bottom-left-radius: 4px; color: var(--text-muted); }
+  .typing { display: inline-flex; gap: 4px; padding: 10px 12px; }
+  .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--text-dim); animation: blink 1.2s infinite; }
+  .typing i:nth-child(2) { animation-delay: .2s; } .typing i:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%,80%,100% { opacity: .25; } 40% { opacity: 1; } }
+  .vis-caption { margin-top: 128px; font-size: 12px; color: var(--text-dim); }
+
+  /* ---------- Why Digital Agency strip ---------- */
+  .why { padding: 0; margin-top: -1px; background: var(--navy); }
+  .why-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; transform: translateY(-40px); position: relative; z-index: 3; }
+  .why-item { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border-radius: var(--radius); }
+  .why-item .wi { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(182,242,61,.1); }
+  .why-item .wi svg { width: 22px; height: 22px; stroke: var(--teal); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .why-item h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+  .why-item p { font-size: 14px; color: var(--text-muted); margin-top: 4px; line-height: 1.45; }
+  .why-item a { color: var(--teal); }
+
+  /* ---------- Pain ---------- */
+  .pain { background: var(--navy-mid); }
+  .pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .pain-item { display: flex; gap: 16px; padding: 22px; border-radius: var(--radius); background: rgba(255,122,122,.04); border: 1px solid rgba(255,122,122,.14); }
+  .pain-item .x { flex: none; width: 34px; height: 34px; border-radius: 10px; background: rgba(255,122,122,.12); display: grid; place-items: center; }
+  .pain-item .x svg { width: 18px; height: 18px; stroke: var(--red); stroke-width: 2.4; fill: none; }
+  .pain-item h3 { font-size: 18px; font-weight: 700; }
+  .pain-item p { color: var(--text-muted); font-size: 15.5px; margin-top: 6px; }
+  .pain-close { margin-top: 36px; font-size: 19px; color: var(--text-muted); max-width: 760px; }
+  .pain-close strong { color: var(--off-white); }
+
+  /* ---------- Services ---------- */
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .svc { position: relative; padding: 28px 26px; border-radius: var(--radius); background: linear-gradient(170deg, rgba(20,40,80,.65), rgba(12,26,53,.55)); border: 1px solid var(--line); display: flex; flex-direction: column; transition: transform .3s ease, border-color .3s ease; overflow: hidden; }
+  .svc::after { content: ""; position: absolute; inset: auto -40% -60% auto; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(182,242,61,.10), transparent 70%); pointer-events: none; }
+  .svc:hover { transform: translateY(-6px); border-color: var(--card-border); }
+  .svc .svc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .svc .si { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: rgba(182,242,61,.09); }
+  .svc .si svg { width: 26px; height: 26px; stroke: var(--teal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .svc .tag { font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); background: var(--card-bg); border: 1px solid var(--card-border); padding: 4px 10px; border-radius: 999px; }
+  .svc h3 { font-size: 21px; font-weight: 800; margin-top: 18px; }
+  .svc > p { color: var(--text-muted); font-size: 15.5px; margin-top: 8px; }
+  .svc ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
+  .svc li { display: flex; gap: 10px; font-size: 15px; }
+  .svc li svg { flex: none; width: 18px; height: 18px; margin-top: 3px; stroke: var(--teal); fill: none; stroke-width: 2.4; }
+  .svc .svc-link { margin-top: 14px; font-size: 14.5px; color: var(--text-dim); }
+  .svc .svc-link a { color: var(--teal); }
+  .price-note { margin-top: 26px; padding: 16px 20px; border-radius: 14px; border: 1px solid var(--line); color: var(--text-muted); font-size: 16px; display: flex; gap: 12px; align-items: flex-start; }
+  .price-note svg { flex: none; width: 20px; height: 20px; stroke: var(--teal); fill: none; stroke-width: 2; margin-top: 3px; }
+  .after-cta { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .after-cta small { color: var(--text-dim); font-size: 14.5px; }
+
+  /* ---------- Features (what we check) ---------- */
+  .features { background: var(--navy-mid); }
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; perspective: 1000px; }
+  .feature-card {
+    position: relative; padding: 26px; border-radius: var(--radius);
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    transition: transform .3s ease, border-color .3s ease, background .3s ease;
+  }
+  .feature-card:hover { transform: translateY(-6px); border-color: var(--teal); background: rgba(182,242,61,.07); }
+  .feature-card .num { position: absolute; top: 22px; right: 24px; font-size: 13px; font-weight: 700; color: var(--text-dim); letter-spacing: .1em; }
+  .feature-card .icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: rgba(182,242,61,.09); margin-bottom: 16px; }
+  .feature-card .icon svg { width: 28px; height: 28px; stroke: var(--teal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .feature-card h3 { font-size: 20px; font-weight: 700; }
+  .feature-card p { color: var(--text-muted); font-size: 15.5px; margin-top: 8px; }
+
+  /* ---------- Process timeline ---------- */
+  .process { overflow: hidden; }
+  .timeline { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .timeline::before { content: ""; position: absolute; top: 34px; left: 10%; right: 10%; height: 2px; background: var(--line); }
+  .tl-fill { position: absolute; top: 34px; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, var(--teal), var(--lime-2)); transform-origin: left center; box-shadow: 0 0 12px rgba(182,242,61,.5); }
+  .tl-step { position: relative; text-align: center; }
+  .tl-dot { position: relative; z-index: 1; width: 68px; height: 68px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: var(--navy-card); border: 1.5px solid var(--card-border); box-shadow: 0 0 0 8px var(--navy); }
+  .tl-dot svg { width: 28px; height: 28px; stroke: var(--teal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tl-dot b { position: absolute; top: -6px; right: -6px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #07140A; background: linear-gradient(135deg, var(--teal), var(--lime-2)); }
+  .tl-card { margin-top: 18px; padding: 18px 16px; border-radius: 16px; min-height: 150px; }
+  .tl-card h3 { font-size: 17px; font-weight: 700; line-height: 1.3; }
+  .tl-card p { font-size: 14.5px; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
+
+  /* ---------- BOOKING FORM ---------- */
+  .book {
+    background:
+      radial-gradient(700px 420px at 15% 10%, rgba(182,242,61,.10), transparent 65%),
+      radial-gradient(700px 420px at 95% 90%, rgba(70,120,255,.14), transparent 65%),
+      var(--navy-mid);
+  }
+  .book-wrap { display: grid; grid-template-columns: .85fr 1.15fr; gap: 48px; align-items: start; }
+  .book-copy p { color: var(--text-muted); margin-top: 14px; font-size: 17px; }
+  .book-copy ul { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; }
+  .book-copy li { display: flex; gap: 10px; font-size: 16px; color: var(--text-muted); }
+  .book-copy li svg { flex: none; width: 20px; height: 20px; stroke: var(--teal); fill: none; stroke-width: 2.4; margin-top: 2px; }
+  .or-wa { margin-top: 22px; font-size: 15px; color: var(--text-dim); text-align: center; }
+  .or-wa .btn-secondary { margin-top: 10px; }
+
+  .lf { position: relative; border-radius: 24px; padding: 28px; box-shadow: 0 40px 90px -40px rgba(0,0,0,.8); }
+  .lf::before { content: ""; position: absolute; inset: -1px; border-radius: 25px; padding: 1px; background: linear-gradient(140deg, rgba(182,242,61,.55), rgba(182,242,61,0) 35%, rgba(120,150,255,0) 65%, rgba(120,150,255,.45)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+  .lf-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--text-dim); font-weight: 600; }
+  .lf-top .lf-step-n { color: var(--teal); letter-spacing: .08em; text-transform: uppercase; }
+  .progress { height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); margin-top: 10px; overflow: hidden; }
+  .progress i { display: block; height: 100%; width: 25%; border-radius: 99px; background: linear-gradient(90deg, var(--teal), var(--lime-2)); box-shadow: 0 0 14px rgba(182,242,61,.6); transition: width .45s cubic-bezier(.2,.8,.2,1); }
+  .panel { margin-top: 22px; animation: panelIn .42s cubic-bezier(.2,.8,.2,1); }
+  .panel.back { animation-name: panelBack; }
+  @keyframes panelIn { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+  @keyframes panelBack { from { opacity: 0; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
+  .q { font-size: clamp(22px, 2.6vw, 28px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; outline: none; }
+  .helper { color: var(--text-muted); font-size: 15px; margin-top: 6px; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .opt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 14px 16px; border-radius: 16px; cursor: pointer; background: rgba(255,255,255,.04); border: 1.5px solid rgba(255,255,255,.11); transition: border-color .2s ease, background .2s ease, transform .15s ease, box-shadow .25s ease; -webkit-tap-highlight-color: transparent; user-select: none; }
+  .opt:hover { border-color: rgba(182,242,61,.45); background: rgba(182,242,61,.05); transform: translateY(-2px); }
+  .opt:active { transform: scale(.97); }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+  .opt .oi { flex: none; width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: rgba(182,242,61,.09); transition: background .2s ease; }
+  .opt .oi svg { width: 21px; height: 21px; stroke: var(--teal); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s ease; }
+  .opt .ot { flex: 1; font-weight: 600; font-size: 15.5px; line-height: 1.3; }
+  .opt .ot small { display: block; font-weight: 400; font-size: 12.5px; color: var(--text-dim); margin-top: 2px; }
+  .opt .tick { flex: none; width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid rgba(255,255,255,.25); display: grid; place-items: center; transition: background .2s ease, border-color .2s ease; }
+  .opt.radio .tick { border-radius: 50%; }
+  .opt .tick svg { width: 15px; height: 15px; stroke: #07140A; fill: none; stroke-width: 3; transform: scale(0); transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .opt:has(input:checked), .opt.is-on { border-color: var(--teal); background: rgba(182,242,61,.09); box-shadow: 0 10px 30px -14px rgba(182,242,61,.55); }
+  .opt:has(input:checked) .tick, .opt.is-on .tick { background: var(--teal); border-color: var(--teal); }
+  .opt:has(input:checked) .tick svg, .opt.is-on .tick svg { transform: scale(1); }
+  .opt:has(input:checked) .oi, .opt.is-on .oi { background: var(--teal); }
+  .opt:has(input:checked) .oi svg, .opt.is-on .oi svg { stroke: #07140A; }
+  .opt.pop { animation: pop .3s ease; }
+  @keyframes pop { 40% { transform: scale(1.03); } }
+  .opts.two { grid-template-columns: 1fr 1fr; }
+
+  .field { margin-top: 16px; }
+  .field label, .flabel { display: block; font-size: 14px; font-weight: 600; margin-bottom: 7px; }
+  .field label .req, .flabel .req { color: var(--teal); }
+  .field label.opt { display: flex; margin-bottom: 0; font-size: inherit; }
+  .lf input[type=text], .lf input[type=tel], .lf input[type=email], .lf select, .lf textarea {
+    width: 100%; min-height: 54px; padding: 0 15px; border-radius: 14px;
+    background: rgba(255,255,255,.05); border: 1.5px solid rgba(244,247,238,.15);
+    color: var(--off-white); font: 400 16px var(--font); transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .lf textarea { min-height: 140px; padding: 14px 15px; resize: vertical; line-height: 1.5; }
+  .lf select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23B6F23D' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px; }
+  .lf select option { background: var(--navy-card); color: var(--off-white); }
+  .lf input::placeholder, .lf textarea::placeholder { color: var(--text-dim); }
+  .lf input:focus, .lf select:focus, .lf textarea:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 4px var(--teal-glow); }
+  .lf .invalid { border-color: var(--red) !important; box-shadow: 0 0 0 4px rgba(255,122,122,.12) !important; }
+  .phone-row { display: grid; grid-template-columns: 128px 1fr; gap: 10px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .reveal-field { animation: fieldIn .35s ease; }
+  @keyframes fieldIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  .ist-note { font-size: 13px; color: var(--text-dim); margin-top: 8px; display: flex; gap: 6px; align-items: center; }
+  .ist-badge { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; color: #07140A; background: var(--teal); border-radius: 6px; padding: 1px 6px; }
+  .ferr { color: var(--red); font-size: 14px; margin-top: 12px; min-height: 0; font-weight: 500; }
+  .ferr:empty { display: none; }
+  .ferr.shake { animation: shake .35s ease; }
+  @keyframes shake { 20%,60% { transform: translateX(-5px); } 40%,80% { transform: translateX(5px); } }
+  .lf-nav { display: flex; gap: 12px; margin-top: 24px; }
+  .lf-nav .btn-primary { flex: 1; }
+  .lf-nav .btn-secondary { flex: none; padding: 0 20px; }
+  .lf-nav .btn-secondary svg { width: 18px; height: 18px; }
+  .spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(7,20,10,.3); border-top-color: #07140A; animation: rot .7s linear infinite; }
+  @keyframes rot { to { transform: rotate(360deg); } }
+  .hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+  .lf-fine { font-size: 12.5px; color: var(--text-dim); margin-top: 14px; }
+  .lf-fine a { color: var(--teal); }
+
+  .thanks { text-align: left; }
+  .thanks .ok-badge { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--teal), var(--lime-2)); box-shadow: 0 0 0 10px rgba(182,242,61,.1); animation: badgeIn .55s cubic-bezier(.3,1.6,.5,1); }
+  .thanks .ok-badge svg { width: 32px; height: 32px; stroke: #07140A; fill: none; stroke-width: 3; }
+  @keyframes badgeIn { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+  .thanks h3 { font-size: 26px; font-weight: 800; margin-top: 20px; }
+  .thanks .lead { color: var(--text-muted); margin-top: 8px; }
+  .sum { margin: 18px 0 0; padding: 0; display: grid; gap: 0; border-radius: 16px; border: 1px solid var(--glass-brd); overflow: hidden; }
+  .sum div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 11px 14px; font-size: 14.5px; border-top: 1px solid var(--line); }
+  .sum div:first-child { border-top: 0; }
+  .sum dt { color: var(--text-dim); font-weight: 600; }
+  .sum dd { margin: 0; word-break: break-word; }
+  .warn-box { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: rgba(255,182,72,.08); border: 1px solid rgba(255,182,72,.3); color: var(--amber); font-size: 14.5px; }
+  .thanks .btns { display: grid; gap: 12px; margin-top: 20px; }
+
+  .trust-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 18px; font-size: 14px; color: var(--text-muted); }
+  .trust-row span { display: inline-flex; align-items: center; gap: 7px; }
+  .trust-row svg { width: 16px; height: 16px; stroke: var(--teal); fill: none; stroke-width: 2.4; }
+
+  /* ---------- Proof (data-driven; hidden while arrays are empty) ---------- */
+  .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .p-card { padding: 24px; border-radius: var(--radius); display: flex; flex-direction: column; gap: 12px; }
+  .p-card img { border-radius: 12px; border: 1px solid var(--line); width: 100%; height: auto; }
+  .p-card .p-text { color: var(--off-white); font-size: 16px; }
+  .p-card .p-who { font-size: 14px; color: var(--text-dim); }
+  .p-card .p-who b { color: var(--off-white); }
+  .p-card .p-metric { font-size: 24px; font-weight: 800; color: var(--teal); letter-spacing: -0.01em; }
+  .p-card .p-src { font-size: 12.5px; color: var(--text-dim); }
+  .p-card h3 { font-size: 18px; font-weight: 700; }
+
+  /* ---------- Fit ---------- */
+  .fit { background: var(--navy-mid); }
+  .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .fit-col { padding: 30px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--navy-card); }
+  .fit-col.yes { border-color: var(--card-border); }
+  .fit-col.no { border-color: rgba(255,122,122,.18); }
+  .fit-col h3 { font-size: 22px; font-weight: 800; }
+  .fit-col ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
+  .fit-col li { display: flex; gap: 11px; font-size: 16px; color: var(--text-muted); }
+  .fit-col li b { color: var(--off-white); font-weight: 600; }
+  .fit-col li svg { flex: none; width: 20px; height: 20px; margin-top: 2px; fill: none; stroke-width: 2.4; }
+  .fit-col.yes li svg { stroke: var(--teal); }
+  .fit-col.no li svg { stroke: var(--red); }
+
+  /* ---------- FAQ ---------- */
+  .faq-list { max-width: 860px; margin: 0 auto; display: grid; gap: 12px; }
+  .faq details { border-radius: 14px; background: var(--navy-card); border: 1px solid var(--line); }
+  .faq details[open] { border-color: var(--card-border); }
+  .faq summary { list-style: none; cursor: pointer; padding: 20px 56px 20px 22px; font-weight: 700; font-size: 17.5px; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font-size: 26px; font-weight: 400; color: var(--teal); transition: transform .25s ease; }
+  .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+  .faq .ans { padding: 0 22px 22px; color: var(--text-muted); font-size: 16px; }
+  .faq .ans p + p { margin-top: 10px; }
+
+  /* ---------- Closing CTA ---------- */
+  .closing-cta { background: var(--navy-mid); padding: 120px 0; text-align: center; overflow: hidden; }
+  .closing-cta h2 { font-size: clamp(32px, 5vw, 58px); max-width: 900px; margin: 16px auto 0; }
+  .closing-cta p { color: var(--text-muted); max-width: 640px; margin: 18px auto 0; font-size: 18px; }
+  .cta-glow { position: relative; display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px; }
+  .cta-glow::before { content: ""; position: absolute; left: 50%; top: 50%; width: 640px; height: 640px; transform: translate(-50%,-50%); background: radial-gradient(circle, var(--teal-glow) 0%, transparent 70%); pointer-events: none; z-index: 0; }
+  .cta-glow > * { position: relative; z-index: 1; }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--line); padding: 50px 0 40px; font-size: 15px; color: var(--text-muted); background: #060E1E; }
+  .foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 32px; }
+  footer h4 { margin: 0 0 12px; color: var(--off-white); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+  footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  footer a { color: var(--off-white); text-decoration: none; border-bottom: 1px solid rgba(244,247,238,.25); }
+  footer a:hover { color: var(--teal); border-color: var(--teal); }
+  .disclaimer { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 13px; color: var(--text-dim); display: grid; gap: 8px; }
+
+  /* ---------- Sticky mobile CTA bar ---------- */
+  .sticky-bar { display: none; }
+  .sticky-bar.is-hidden { transform: translateY(120%); opacity: 0; pointer-events: none; }
+  .sticky-bar { transition: transform .25s ease, opacity .25s ease; }
+
+  .anim .hero-in { opacity: 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1040px) {
+    .why-strip { grid-template-columns: repeat(2, 1fr); }
+    .timeline { grid-template-columns: 1fr; gap: 0; max-width: 620px; }
+    .timeline::before, .tl-fill { top: 34px; bottom: 34px; left: 33px; right: auto; width: 2px; height: auto; }
+    .tl-fill { transform-origin: center top; }
+    .tl-step { display: grid; grid-template-columns: 68px 1fr; gap: 18px; text-align: left; padding-bottom: 18px; }
+    .tl-dot { margin: 0; }
+    .tl-card { margin-top: 0; min-height: 0; }
+  }
+  @media (max-width: 900px) {
+    section { padding: 80px 0; }
+    .hero-grid { grid-template-columns: 1fr; gap: 64px; }
+    .hero-visual { max-width: 460px; margin: 0 auto 10px; width: 100%; }
+    .features-grid, .pain-grid, .proof-grid, .svc-grid { grid-template-columns: repeat(2, 1fr); }
+    .book-wrap { grid-template-columns: 1fr; gap: 28px; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .scroll-down { display: none; }
+    .why-strip { transform: none; padding-top: 28px; }
+  }
+  @media (max-width: 580px) {
+    body { font-size: 16px; padding-bottom: 84px; }
+    section { padding: 64px 0; }
+    .container { padding: 0 18px; }
+    .hero { padding: 92px 0 56px; min-height: 0; }
+    .topbar { padding: 16px 0; }
+    .topbar .top-cta { padding: 8px 12px; font-size: 14px; white-space: nowrap; }
+    .logo { font-size: 17px; white-space: nowrap; }
+    .book-copy ul { display: none; }
+    .hero h1 { font-size: clamp(31px, 8.6vw, 40px); margin-top: 14px; }
+    .hero h1 .strike { white-space: normal; }
+    .hero .subtitle { font-size: 16.5px; margin-top: 16px; }
+    .seg-chips { margin-top: 16px; }
+    .hero-ctas { flex-direction: column; gap: 12px; margin-top: 22px; }
+    .hero-ctas a { width: 100%; }
+    .btn-primary, .btn-secondary { font-size: 17px; }
+    .features-grid, .pain-grid, .proof-grid, .fit-grid, .why-strip, .foot-grid, .svc-grid { grid-template-columns: 1fr; }
+    .hero-shapes-mid { display: none; }
+    .vis-stage { transform: rotateY(-8deg) rotateX(6deg); }
+    .chat { position: relative; width: 230px; right: auto; bottom: auto; margin: -26px -4px 0 auto; transform: translateZ(40px); }
+    .audit-card { padding: 16px; }
+    .ac-row { padding: 9px 10px; font-size: 13.5px; }
+    .vis-caption { margin-top: 14px; }
+    .why-item { padding: 16px; }
+    .sec-head { margin-bottom: 32px; }
+    .sec-head p { font-size: 16.5px; }
+    .feature-card, .svc, .fit-col { padding: 22px; }
+    .book { padding-top: 56px; }
+    .book-copy h2 { font-size: 30px; }
+    .lf { padding: 20px 16px; border-radius: 20px; }
+    .lf::before { border-radius: 21px; }
+    .opts, .opts.two { grid-template-columns: 1fr; gap: 10px; }
+    .opts.two.keep { grid-template-columns: 1fr 1fr; }
+    .opt { min-height: 60px; padding: 12px 14px; }
+    .row2 { grid-template-columns: 1fr; }
+    .phone-row { grid-template-columns: 124px 1fr; }
+    #f-cc { padding-left: 12px; padding-right: 30px; background-position: right 10px center; }
+    .sum div { grid-template-columns: 1fr; gap: 2px; }
+    .closing-cta { padding: 80px 0; }
+    .cta-glow { flex-direction: column; width: 100%; }
+    .cta-glow a { width: 100%; }
+    .cta-glow::before { width: 420px; height: 420px; }
+    .sticky-bar {
+      display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: rgba(6, 14, 30, .94); border-top: 1px solid var(--card-border);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    }
+    .sticky-bar .btn-primary { flex: 1; min-height: 52px; font-size: 16.5px; padding: 0 14px; }
+    .sticky-bar .wa-mini { flex: none; width: 52px; min-height: 52px; padding: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+
+  /* ---------- v4 additions ---------- */
+  @media (min-width: 901px) { .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); } }
+  @media (min-width: 581px) { .hero h1 { font-size: clamp(36px, 5vw, 64px); } }
+  .hero h1 .strike { white-space: normal; }
+  .hero-shapes-mid .shape-c, .hero-shapes-mid .shape-d { display: none; }
+  .familiar { margin-top: 22px; padding: 16px 18px; border-radius: 16px; background: rgba(255,122,122,.05); border: 1px solid rgba(255,122,122,.18); max-width: 560px; }
+  .familiar-t { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+  .familiar ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+  .familiar li { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: var(--off-white); }
+  .familiar .fx { flex: none; width: 24px; height: 24px; border-radius: 7px; background: rgba(255,122,122,.14); display: grid; place-items: center; }
+  .familiar .fx svg { width: 13px; height: 13px; stroke: var(--red); stroke-width: 3; fill: none; }
+  .fee-line { margin-top: 16px; font-size: 15px; font-weight: 600; color: var(--teal); }
+  .svc-price { margin-top: auto; padding-top: 16px; font-size: 15px; color: var(--text-muted); border-top: 1px solid var(--line); margin-bottom: 0; position: relative; }
+  .svc ul + .svc-price, .svc .svc-link + .svc-price { margin-top: 18px; }
+  .svc-price b { color: var(--teal); font-size: 19px; font-weight: 800; }
+  .svc-price span { font-size: 13px; color: var(--text-dim); }
+  .svc-price.quote { color: var(--text-dim); font-size: 14px; }
+  .exp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .exp-card { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border-radius: var(--radius); }
+  .exp-card .exp-ic { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(182,242,61,.1); color: var(--teal); }
+  .exp-card .exp-ic svg { width: 22px; height: 22px; }
+  .exp-card { align-items: center; }
+  .exp-card h3 { font-size: 17px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+  .exp-card p { font-size: 14.5px; color: var(--text-muted); margin-top: 4px; }
+  .cal-box { margin-top: 16px; border-radius: 16px; overflow: hidden; background: #fff; min-height: 120px; position: relative; }
+  .cal-box .calendly-inline-widget { width: 100%; }
+  .cal-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; color: #3a4252; font-size: 15px; font-weight: 600; min-height: 120px; }
+  .spin.dark { border-color: rgba(10,22,40,.2); border-top-color: #0A1628; }
+  .cal-fallback { margin-top: 14px; display: grid; gap: 10px; color: var(--text-muted); font-size: 15px; }
+  .cal-alt { margin-top: 12px; font-size: 13.5px; color: var(--text-dim); }
+  .cal-alt a { color: var(--teal); }
+  @media (max-width: 580px) {
+    .familiar { padding: 14px; margin-top: 16px; }
+    .familiar li { font-size: 15.5px; }
+    .fee-line { font-size: 14px; text-align: center; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .cal-panel .cal-box { margin-left: -8px; margin-right: -8px; }
+  }
+
+  /* ===== FX: extra animation + 3D ===== */
+  .scroll-prog { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 9999; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--teal), var(--lime-2)); box-shadow: 0 0 12px rgba(182,242,61,.6); pointer-events: none; }
+  .hero { position: relative; }
+  .hero > .container { position: relative; z-index: 2; }
+  #fx-globe { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: .55; }
+  .fx-rings { position: absolute; left: 50%; top: 50%; width: 460px; height: 460px; margin: -230px 0 0 -230px; transform-style: preserve-3d; pointer-events: none; z-index: -1; }
+  .fx-rings i { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(182,242,61,.22); box-shadow: 0 0 24px rgba(182,242,61,.08) inset; }
+  .fx-rings i:nth-child(1) { animation: ring1 18s linear infinite; }
+  .fx-rings i:nth-child(2) { inset: 40px; border-color: rgba(45,212,191,.22); animation: ring2 24s linear infinite; }
+  .fx-rings i:nth-child(3) { inset: 90px; border-style: dashed; border-color: rgba(182,242,61,.18); animation: ring3 30s linear infinite; }
+  @keyframes ring1 { from { transform: rotateX(70deg) rotateZ(0); } to { transform: rotateX(70deg) rotateZ(360deg); } }
+  @keyframes ring2 { from { transform: rotateY(65deg) rotateZ(0); } to { transform: rotateY(65deg) rotateZ(-360deg); } }
+  @keyframes ring3 { from { transform: rotateX(30deg) rotateY(40deg) rotateZ(0); } to { transform: rotateX(30deg) rotateY(40deg) rotateZ(360deg); } }
+  .audit-card { animation: floatA 6s ease-in-out infinite; }
+  .chat { animation: floatB 5s ease-in-out infinite; }
+  @keyframes floatA { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+  @keyframes floatB { 0%,100% { translate: 0 0; } 50% { translate: 0 -16px; } }
+  .tilt { transform-style: preserve-3d; will-change: transform; transition: transform .18s ease-out, box-shadow .3s ease; position: relative; }
+  .tilt.tilting { box-shadow: 0 30px 60px -25px rgba(0,0,0,.7), 0 0 0 1px rgba(182,242,61,.18); }
+  .tilt .glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease; background: radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(182,242,61,.16), transparent 45%); z-index: 3; }
+  .tilt.tilting .glare { opacity: 1; }
+  .btn-primary { position: relative; overflow: hidden; }
+  .btn-primary .shine { position: absolute; top: 0; left: -60%; width: 40%; height: 100%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); animation: shine 3.6s ease-in-out infinite; }
+  @keyframes shine { 0%,60% { left: -60%; } 100% { left: 130%; } }
+  .btn-primary:hover { box-shadow: 0 12px 34px -8px rgba(182,242,61,.55); }
+  @media (max-width: 900px) { .fx-rings { width: 300px; height: 300px; margin: -150px 0 0 -150px; } #fx-globe { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) {
+    .fx-rings i, .audit-card, .chat, .btn-primary .shine { animation: none !important; }
+    #fx-globe { display: none; }
+  }
+
+  .social-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+  .soc { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; color: var(--off-white); background: var(--glass); border: 1px solid var(--glass-brd); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+  .soc:hover { transform: translateY(-2px); }
+  .soc.tg:hover { border-color: #2AABEE; box-shadow: 0 8px 24px -10px rgba(42,171,238,.6); }
+  .soc.ig:hover { border-color: #E1306C; box-shadow: 0 8px 24px -10px rgba(225,48,108,.6); }
+</style>
+</head>
+<body>
+
+<!-- Inline SVG sprite (icons) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z" fill="currentColor"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M16 3v3M8 3v3M3 10h18M8 14h3"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="container">
+    <a class="logo" href="#top" aria-label="Digital Agency">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#07140A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/></svg></span>
+      Digital Agency
+    </a>
+    <a class="top-cta js-wa" data-src="topbar" href="https://wa.me/916393869908?text=Hi%2C%20I%27m%20interested%20in%20ads" target="_blank" rel="noopener">Free consultation</a>
+  </div>
+</header>
+
+<div class="scroll-prog" id="scroll-prog" aria-hidden="true"></div>
+<main id="top">
+
+<!-- ================= 1. HERO ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <canvas id="fx-globe" aria-hidden="true"></canvas>
+  <div class="hero-shapes-back" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span></div>
+  <div class="hero-shapes-mid" aria-hidden="true"><span class="shape shape-c"></span><span class="shape shape-d"></span><span class="shape shape-e"></span></div>
+
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow hero-in">For CFD brokers, FX firms &amp; advisories</span>
+        <h1 id="hero-title" class="hero-in">Stop paying for finance leads that <span class="strike">never pick up the phone.</span></h1>
+
+        <div class="familiar hero-in" aria-label="Sound familiar?">
+          <p class="familiar-t">Sound familiar?</p>
+          <ul>
+            <li><span class="fx"><svg><use href="#i-x"/></svg></span>Ad account disabled again?</li>
+            <li><span class="fx"><svg><use href="#i-x"/></svg></span>Ads rejected because you're in finance?</li>
+            <li><span class="fx"><svg><use href="#i-x"/></svg></span>Leads waiting hours for a WhatsApp reply?</li>
+          </ul>
+        </div>
+
+        <p class="subtitle hero-in">I'm Sumit from <strong>Digital Agency</strong>. We run Meta ads, funnels and WhatsApp follow-up for trading, broker and advisory businesses, set up within Meta's financial ad policies. Start with a <strong>free consultation</strong>.</p>
+        <div class="hero-ctas hero-in">
+          <a class="btn-primary btn-wa js-wa" data-src="cta" href="https://wa.me/916393869908?text=Hi%2C%20I%27m%20interested%20in%20ads" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg> Get my free consultation
+          </a>
+          <a class="btn-secondary btn-wa js-wa" data-src="hero" href="https://wa.me/916393869908?text=Hi%2C%20I%27m%20interested%20in%20ads" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg> Chat on WhatsApp
+          </a>
+        </div>
+        <p class="fee-line hero-in">Fee starts from ₹25,000/month · Free first consultation</p>
+        <!-- Trust numbers: owner confirmed 29 Oct 2026 -->
+        <div class="hero-note hero-in">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><use href="#i-check"/></svg>5+ years running Meta ads</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><use href="#i-check"/></svg>₹7.8 Cr+ in ad spend managed</span>
+        </div>
+      </div>
+
+      <div class="hero-visual hero-in" aria-hidden="true">
+        <div class="fx-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="vis-stage">
+          <div class="audit-card">
+            <div class="ac-head"><span class="ac-title">Lead system check</span><span class="ac-tag">Preview</span></div>
+            <div class="ac-row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3Z"/></svg></span><span class="lbl">Ad account health</span><span class="pill bad">Disabled?</span></div>
+            <div class="ac-row"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="lbl">Finance ad policy</span><span class="pill warn">Rejected?</span></div>
+            <div class="ac-row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></span><span class="lbl">Pixel + CAPI tracking</span><span class="pill chk">Check</span></div>
+            <div class="ac-row"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><span class="lbl">Lead quality</span><span class="pill warn">Fake leads?</span></div>
+            <div class="ac-row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg></span><span class="lbl">WhatsApp follow-up speed</span><span class="pill bad">Late reply?</span></div>
+          </div>
+          <div class="chat">
+            <div class="chat-top"><span class="dot"><svg><use href="#i-wa"/></svg></span>Digital Agency</div>
+            <div class="bub me">Hi, I'm interested in ads</div>
+            <div class="bub them">Hi! Tell us about your business and what's going wrong right now.</div>
+            <div class="bub them typing"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="vis-caption">Illustration only. Every account is checked individually.</div>
+      </div>
+    </div>
+  </div>
+  <svg class="scroll-down hero-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</section>
+
+<!-- ================= WHY DIGITAL AGENCY (true facts only) ================= -->
+<section class="why" aria-label="Why Digital Agency">
+  <div class="container">
+    <div class="why-strip">
+      <div class="why-item glass reveal">
+        <span class="wi"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg></span>
+        <div><h3>Our own WhatsApp API product</h3><p>Relay (<a href="https://relayapi.co.in" target="_blank" rel="noopener">relayapi.co.in</a>) is built by us.</p></div>
+      </div>
+      <div class="why-item glass reveal">
+        <span class="wi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/><path d="M8 21h8"/></svg></span>
+        <div><h3>Meta Ads Mastery course</h3><p>The Hindi course we teach: 94 videos, 18 modules.</p></div>
+      </div>
+      <div class="why-item glass reveal">
+        <span class="wi"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <div><h3>Daily reporting</h3><p>A daily update: what was spent, what came in, what's next.</p></div>
+      </div>
+      <div class="why-item glass reveal">
+        <span class="wi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+        <div><h3>Support in English &amp; Hindi</h3><p>Whichever you're comfortable with.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. PAIN ================= -->
+<section class="pain" aria-labelledby="pain-title">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Is this happening to you?</span>
+      <h2 id="pain-title">Your ads are running. <span class="hl">New clients aren't coming in.</span></h2>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span><div><h3>Budget is burning</h3><p>You pay for ads every month, but the leads are so poor they never turn into clients.</p></div></div>
+      <div class="pain-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span><div><h3>Wrong or fake leads</h3><p>The form is filled, the number is wrong. Or they say "I never filled anything."</p></div></div>
+      <div class="pain-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span><div><h3>Ad account disabled or rejected</h3><p>Ads get rejected, the account gets disabled, and it's not clear what to do next.</p></div></div>
+      <div class="pain-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span><div><h3>No WhatsApp follow-up</h3><p>A lead comes in, the reply goes out hours later. By then they've spoken to someone else.</p></div></div>
+      <div class="pain-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span><div><h3>No tracking</h3><p>Pixel or CAPI isn't set up properly, so Meta can't tell which leads were real.</p></div></div>
+      <div class="pain-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span><div><h3>Everything depends on one freelancer</h3><p>They're busy, you wait. No report, no plan, and they hold your account access.</p></div></div>
+    </div>
+    <p class="pain-close">We check <strong>tracking, forms, targeting and follow-up</strong> along with the ads, because that's usually where the leak is.</p>
+  </div>
+</section>
+
+<!-- ================= 3. SERVICES (6) + PRICING ================= -->
+<section class="services" id="services" aria-labelledby="svc-title">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Services &amp; pricing</span>
+      <h2 id="svc-title">From the ad to the <span class="hl">WhatsApp reply</span>, one team.</h2>
+      <p>Need one service or the full system? Both work. Tick what you need in the form.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <div class="svc-top"><span class="si"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></span><span class="tag">Core</span></div>
+        <h3>Meta Ads</h3>
+        <p>Full Facebook and Instagram ads management.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Strategy, creatives, campaign setup</li>
+          <li><svg><use href="#i-check"/></svg>Pixel / CAPI tracking</li>
+          <li><svg><use href="#i-check"/></svg>Daily optimisation + reporting</li>
+        </ul>
+        <p class="svc-price">From <b>₹25,000/month</b> <span>service fee</span></p>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-top"><span class="si"><svg viewBox="0 0 24 24"><path d="M4 4h16l-6 8v6l-4 2v-8L4 4Z"/></svg></span><span class="tag">Systems</span></div>
+        <h3>AI Funnels &amp; Automations</h3>
+        <p>A system from the first click to follow-up.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Funnel + lead form flow</li>
+          <li><svg><use href="#i-check"/></svg>Auto-replies and reminders</li>
+          <li><svg><use href="#i-check"/></svg>Less manual follow-up</li>
+        </ul>
+        <p class="svc-price quote">Quote after a quick call</p>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-top"><span class="si"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span><span class="tag">Web</span></div>
+        <h3>Website Design</h3>
+        <p>Pages built for ad traffic.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Landing pages and websites</li>
+          <li><svg><use href="#i-check"/></svg>Mobile-first, fast loading</li>
+          <li><svg><use href="#i-check"/></svg>Connected to forms + WhatsApp</li>
+        </ul>
+        <p class="svc-price quote">Quote after a quick call</p>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-top"><span class="si"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><span class="tag">Creative</span></div>
+        <h3>Video Editing</h3>
+        <p>Videos for ads and reels.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Strong hook, clean cuts</li>
+          <li><svg><use href="#i-check"/></svg>Captions and text overlays</li>
+          <li><svg><use href="#i-check"/></svg>Sized for each ad format</li>
+        </ul>
+        <p class="svc-price quote">Quote after a quick call</p>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-top"><span class="si"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="tag">Support</span></div>
+        <h3>Ad Assets</h3>
+        <p>Business Manager, ad account and page setup and support.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>BM, ad account and page setup</li>
+          <li><svg><use href="#i-check"/></svg>Access, roles and permissions</li>
+          <li><svg><use href="#i-check"/></svg>Account health and policy guidance</li>
+        </ul>
+        <p class="svc-price quote">Quote after a quick call</p>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-top"><span class="si"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg></span><span class="tag">Our product</span></div>
+        <h3>WhatsApp API (Relay)</h3>
+        <p>Instant WhatsApp follow-up on every enquiry.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>WhatsApp Business API</li>
+          <li><svg><use href="#i-check"/></svg>Instant enquiry follow-up</li>
+          <li><svg><use href="#i-check"/></svg>Built by us: Relay</li>
+        </ul>
+        <p class="svc-link">Product: <a href="https://relayapi.co.in" target="_blank" rel="noopener">relayapi.co.in</a></p>
+        <p class="svc-price quote">Quote after a quick call</p>
+      </article>
+    </div>
+    <div class="price-note">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+      <span><b style="color:var(--off-white)">Meta Ads management: service fee starts from ₹25,000/month.</b> Funnels &amp; AI, website, video and ad assets: quote after a quick call.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. WHAT WE CHECK (features) ================= -->
+<section class="features" id="audit" aria-labelledby="audit-title">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">What we check in the free consultation</span>
+      <h2 id="audit-title">We'll show you <span class="hl">where the money is leaking.</span></h2>
+      <p>After the call you'll know what works, what's broken and what to fix first. Work with us or do it yourself, your choice.</p>
+    </div>
+    <div class="features-grid">
+      <article class="feature-card">
+        <span class="num">01</span>
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+        <h3>Pixel / CAPI tracking</h3>
+        <p>Are Pixel and Conversions API sending the right events? With bad tracking, Meta finds the wrong people.</p>
+      </article>
+      <article class="feature-card">
+        <span class="num">02</span>
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></div>
+        <h3>Lead form type</h3>
+        <p>Instant form, higher-intent form, WhatsApp or website. Which setup cuts fake leads for you.</p>
+      </article>
+      <article class="feature-card">
+        <span class="num">03</span>
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+        <h3>Targeting</h3>
+        <p>Audience, countries and placements. Are your ads reaching the right people?</p>
+      </article>
+      <article class="feature-card">
+        <span class="num">04</span>
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8.5" r="1.5"/></svg></div>
+        <h3>Creatives</h3>
+        <p>Hook, offer and message. Do your ads stop the right person, or just get scrolled past?</p>
+      </article>
+      <article class="feature-card">
+        <span class="num">05</span>
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/><path d="M12 8v4l2.5 1.5"/></svg></div>
+        <h3>WhatsApp follow-up speed</h3>
+        <p>How long until the first reply after an enquiry, and is there a follow-up process at all?</p>
+      </article>
+      <article class="feature-card">
+        <span class="num">06</span>
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Account health</h3>
+        <p>Policy health of your ad account and Business Manager, plus rejected ads.</p>
+      </article>
+    </div>
+    <div class="after-cta">
+      <a class="btn-primary btn-wa js-wa" data-src="cta" href="https://wa.me/916393869908?text=Hi%2C%20I%27m%20interested%20in%20ads" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Get my free consultation</a>
+      <small>A short form, then we connect at a time that suits you.</small>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. WORK PROCESS ================= -->
+<section class="process" aria-labelledby="proc-title">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Work process</span>
+      <h2 id="proc-title">How we work.</h2>
+      <p>From the form to daily reporting, here's how it runs.</p>
+    </div>
+    <div class="timeline" id="timeline">
+      <span class="tl-fill" aria-hidden="true"></span>
+      <div class="tl-step reveal">
+        <div class="tl-dot"><b>1</b><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+        <div class="tl-card glass"><h3>Fill the form</h3><p>Services, business type, your current issue and a time to connect.</p></div>
+      </div>
+      <div class="tl-step reveal">
+        <div class="tl-dot"><b>2</b><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div>
+        <div class="tl-card glass"><h3>Call / Google Meet</h3><p>We talk at the time you picked and understand your setup and goals.</p></div>
+      </div>
+      <div class="tl-step reveal">
+        <div class="tl-dot"><b>3</b><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div>
+        <div class="tl-card glass"><h3>Free audit + plan</h3><p>What's working, what's broken, and a clear plan for what's next.</p></div>
+      </div>
+      <div class="tl-step reveal">
+        <div class="tl-dot"><b>4</b><svg viewBox="0 0 24 24"><path d="M5 19c2-6 6-10 14-14-2 8-6 12-14 14Z"/><path d="M9 15l-3-3"/></svg></div>
+        <div class="tl-card glass"><h3>Setup + launch</h3><p>Tracking, creatives, campaigns, funnel and WhatsApp follow-up.</p></div>
+      </div>
+      <div class="tl-step reveal">
+        <div class="tl-dot"><b>5</b><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <div class="tl-card glass"><h3>Daily optimisation + reporting</h3><p>Checked and optimised every day, with a clear report: spend, results, next step.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. BOOKING FORM (multi-step) ================= -->
+<section class="book" id="book" aria-labelledby="book-title">
+  <div class="container">
+    <div class="book-wrap">
+      <div class="book-copy">
+        <span class="eyebrow">Free consultation</span>
+        <h2 id="book-title" style="margin-top:14px">One tap. <span class="hl">Straight to WhatsApp.</span></h2>
+        <p>Tell us your business and what is going wrong. We reply on WhatsApp and take it from there.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Direct chat with the team, no forms</li>
+          <li><svg><use href="#i-check"/></svg>Indian and international numbers both work</li>
+          <li><svg><use href="#i-check"/></svg>Call or Google Meet can be fixed right in the chat</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="lf glass" style="text-align:center">
+          <div class="ok-badge" aria-hidden="true" style="margin:0 auto 14px"><svg viewBox="0 0 24 24" style="width:34px;height:34px;color:var(--wa)"><use href="#i-wa"/></svg></div>
+          <h3 class="q">Tap once. Chat with us on WhatsApp.</h3>
+          <p class="helper">No form, no waiting. Message us your business and your problem, we reply in working hours.</p>
+          <a class="btn-primary btn-wa js-wa" data-src="book_main" href="https://wa.me/916393869908?text=Hi%2C%20I%27m%20interested%20in%20ads" style="margin-top:22px;width:100%"><svg aria-hidden="true"><use href="#i-wa"/></svg> Start free consultation on WhatsApp</a>
+        </div>
+        <div class="trust-row">
+          <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Free consultation</span>
+          <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>No obligation</span>
+          <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Reply within working hours</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. PROOF (data-driven from PROOF config) ================= -->
+<!-- [OWNER] Our experience: owner confirmed 29 Oct 2026 = "5+ years running Meta ads" and "₹7.8 Cr+ in ad spend managed".
+     Any other figure (more clients, results, etc.) must be confirmed by the owner before it goes here. -->
+<section class="proof" id="experience" aria-labelledby="exp-title">
+  <div class="container">
+    <div class="sec-head"><span class="eyebrow">Our experience</span><h2 id="exp-title">Who you'll be <span class="hl">working with.</span></h2></div>
+    <div class="exp-grid" id="exp-grid"></div>
+  </div>
+</section>
+<section class="proof" id="reviews" aria-labelledby="rev-title" hidden>
+  <div class="container">
+    <div class="sec-head"><span class="eyebrow">Reviews</span><h2 id="rev-title">What clients say.</h2></div>
+    <div class="proof-grid" id="rev-grid"></div>
+  </div>
+</section>
+<section class="proof" id="results" aria-labelledby="res-title" hidden>
+  <div class="container">
+    <div class="sec-head"><span class="eyebrow">Results</span><h2 id="res-title">Real work, <span class="hl">real numbers.</span></h2><p>Every result shows its source.</p></div>
+    <div class="proof-grid" id="res-grid"></div>
+  </div>
+</section>
+
+<!-- ================= 8. WHO IT'S FOR / NOT FOR ================= -->
+<section class="fit" aria-labelledby="fit-title">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Honest filter</span>
+      <h2 id="fit-title">Who this is for, <span class="hl">and who it isn't.</span></h2>
+    </div>
+    <div class="fit-grid">
+      <div class="fit-col yes reveal">
+        <h3>A good fit if</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>You run a <b>CFD broker, advisory or FX international</b> business and want quality leads</span></li>
+          <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>You run <b>another business</b> (D2C, real estate, education, travel) that wants enquiries from Meta ads</span></li>
+          <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>You're ready to follow up leads on WhatsApp or by phone</span></li>
+        </ul>
+      </div>
+      <div class="fit-col no reveal">
+        <h3>Not a fit if</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><use href="#i-x"/></svg><span>You want overnight results or a "guaranteed" outcome</span></li>
+          <li><svg viewBox="0 0 24 24"><use href="#i-x"/></svg><span>Leads will come in but no one will call or message them</span></li>
+          <li><svg viewBox="0 0 24 24"><use href="#i-x"/></svg><span>You want ads that break Meta policy or make misleading claims</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9. FAQ ================= -->
+<section class="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="sec-head center">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-title">Questions before the call.</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Is the consultation really free?</summary>
+        <div class="ans"><p>Yes. The first consultation and audit are free, with no obligation. Whether you work with us afterwards is entirely your decision.</p></div>
+      </details>
+      <details>
+        <summary>How much do you charge?</summary>
+        <div class="ans"><p>Meta Ads management: service fee starts from ₹25,000/month. The exact fee depends on your scope, and we'll make it clear on the call.</p><p>Funnels &amp; AI automations, website, video editing and ad assets: quote after a quick call.</p></div>
+      </details>
+      <details>
+        <summary>Do you guarantee leads or sales?</summary>
+        <div class="ans"><p>No. Nobody can honestly guarantee leads or sales from Meta ads, because results also depend on your offer, market, price and follow-up.</p><p>What we do take responsibility for: correct setup and tracking, daily optimisation and clear reporting, so you always know where the money is going.</p></div>
+      </details>
+      <details>
+        <summary>Are trading and financial ads allowed on Meta?</summary>
+        <div class="ans"><p>Yes, within the rules. Meta's policies for financial and trading products are strict: some products need extra permission or licence proof, some countries don't allow these ads at all, and claims like "guaranteed returns" are never allowed.</p><p>We first check what's allowed for your product and target countries, then build campaigns inside those rules.</p></div>
+      </details>
+      <details>
+        <summary>I'm outside India. Can we still talk?</summary>
+        <div class="ans"><p>Yes. Choose your country code in the form and pick Google Meet. You'll book a slot in a calendar and get the Meet link by email. For phone calls, our time slots are in IST (GMT+5:30).</p></div>
+      </details>
+      <details>
+        <summary>What is Relay, and do I need the WhatsApp API?</summary>
+        <div class="ans"><p>Relay (relayapi.co.in) is our own WhatsApp Business API product. It lets you follow up on WhatsApp the moment an enquiry comes in. Whether you need it depends on your lead volume and team, and we'll tell you on the call.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10. CLOSING CTA ================= -->
+<section class="closing-cta" aria-labelledby="close-title">
+  <div class="container">
+    <span class="eyebrow">Before you spend more</span>
+    <h2 id="close-title">Find out where your money <span class="hl">is leaking first.</span></h2>
+    <p>Just one tap on WhatsApp and the first consultation is free. After that, you decide what's next.</p>
+    <div class="cta-glow">
+      <a class="btn-primary btn-wa js-wa" data-src="cta" href="https://wa.me/916393869908?text=Hi%2C%20I%27m%20interested%20in%20ads" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Get my free consultation</a>
+      <a class="btn-secondary btn-wa js-wa" data-src="closing" href="https://wa.me/916393869908?text=Hi%2C%20I%27m%20interested%20in%20ads" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Chat on WhatsApp</a>
+    </div>
+    <p class="fee-line" style="margin-top:18px">Fee starts from ₹25,000/month · Free first consultation</p>
+    <div class="social-row">
+      <a class="soc tg" href="https://t.me/+pmfqId6z9Y81OGE1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.4l-4.8-1.5c-1-.3-1-1 .2-1.5L20.5 3.3c.9-.3 1.6.2 1.4 1.3Z"/></svg> See our work on Telegram</a>
+      <a class="soc ig" href="https://www.instagram.com/sumitxmeta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> @sumitxmeta</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" style="border:0">
+          <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#07140A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/></svg></span>
+          Digital Agency
+        </a>
+        <p style="margin-top:12px">Digital marketing agency based in India. Meta ads, AI funnels, WhatsApp Business API (Relay), websites, video and ad account support.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>WhatsApp: <a class="js-wa" data-src="footer" href="https://wa.me/916393869908?text=Hi%2C%20I%27m%20interested%20in%20ads" target="_blank" rel="noopener">+91 63938 69908</a></li>
+          <li>Email: <a href="mailto:hello@digitalagency315.com">hello@digitalagency315.com</a></li>
+          <li>Telegram: <a href="https://t.me/+pmfqId6z9Y81OGE1" target="_blank" rel="noopener">Join our channel</a></li>
+          <li>Instagram: <a href="https://www.instagram.com/sumitxmeta" target="_blank" rel="noopener">@sumitxmeta</a></li>
+          <li>Website: <a href="https://digitalagency315.com" target="_blank" rel="noopener">digitalagency315.com</a></li>
+          <!-- [OWNER] Add the business address here (visible contact helps Meta review). -->
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          
+          <!-- [OWNER] Add Terms & Privacy link -->
+          <li>Product: <a href="https://relayapi.co.in" target="_blank" rel="noopener">Relay</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p><b>Meta disclaimer:</b> This site is not part of the Facebook website or Meta Platforms, Inc. Additionally, this site is not endorsed by Facebook/Meta in any way. FACEBOOK and INSTAGRAM are trademarks of Meta Platforms, Inc.</p>
+      <p>Results vary for every business. This page does not guarantee any leads, sales or returns.</p>
+      <p>&copy; <span id="yr"></span> Digital Agency</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky mobile CTA (hides while hero CTAs or the form are on screen) -->
+<div class="sticky-bar" id="sticky-bar" role="region" aria-label="Quick contact">
+  <a class="btn-primary btn-wa js-wa" data-src="cta" href="https://wa.me/916393869908?text=Hi%2C%20I%27m%20interested%20in%20ads" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Get my free consultation</a>
+  <a class="btn-secondary wa-mini btn-wa js-wa" data-src="sticky" href="https://wa.me/916393869908?text=Hi%2C%20I%27m%20interested%20in%20ads" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+</div>
+
+<script>
+(function () {
+  var WA_NUMBER = '916393869908';
+  var WA_HELLO = "Hi, I'm interested in ads";
+  var yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* ---------- Tracking: guarded so the page works without a pixel ---------- */
+  function track(ev, params, eventId) {
+    eventId = eventId || ('ev-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8));
+    try {
+      if (typeof window.fbq === 'function') window.fbq('track', ev, params || {}, { eventID: eventId });
+      try { if (typeof window.__gzCapi === 'function') window.__gzCapi(ev, params, eventId); } catch (e) {}
+    } catch (e) { /* never block */ }
+  }
+  function trackLead(channel, src, eventId) { track('Lead', { content_name: channel, content_category: src || 'page' }, eventId); }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.js-wa');
+    if (a) {
+      var src = a.getAttribute('data-src') || 'page';
+      var human = e.isTrusted === true && window.__gzHuman === true && !navigator.webdriver && !/bot|crawl|spider|headless|facebookexternalhit/i.test(navigator.userAgent);
+      var longEnough = (Date.now() - (window.__gzT0 || Date.now())) > 3000, seen = false;
+      try { seen = localStorage.getItem('gz_ev_sent') === '1'; } catch (er) {}
+      if (human && longEnough && !seen && !window.__gzPending) {
+        // Count the lead only if WhatsApp really opened (page goes to background within 6s)
+        window.__gzPending = true;
+        var fired = false;
+        var fire = function () {
+          if (fired) return; fired = true;
+          trackLead('whatsapp_chat', src);
+          track('Subscribe', { content_name: 'whatsapp_chat', content_category: src });
+          track('CompleteRegistration', { content_name: 'whatsapp_chat', content_category: src });
+          try { localStorage.setItem('gz_ev_sent', '1'); } catch (er) {}
+        };
+        var onHide = function () { if (document.visibilityState === 'hidden') { fire(); document.removeEventListener('visibilitychange', onHide); } };
+        document.addEventListener('visibilitychange', onHide);
+        window.addEventListener('pagehide', fire, { once: true });
+        setTimeout(function () { document.removeEventListener('visibilitychange', onHide); window.removeEventListener('pagehide', fire); window.__gzPending = false; }, 6000);
+      }
+    }
+  });
+
+  /* ---------- PROOF rendering (a section stays hidden while its array is empty) ---------- */
+  function img(p) { return p && p.screenshot ? '<img loading="lazy" decoding="async" src="' + esc(p.screenshot) + '" alt="' + esc((p.business || p.name || p.title || 'Proof') + ' screenshot') + '">' : ''; }
+  function renderProof(key, sectionId, gridId, tpl) {
+    var sec = $(sectionId), list = (typeof PROOF !== 'undefined' ? PROOF : {})[key];
+    if (!Array.isArray(list) || !list.length) { sec.hidden = true; return; }
+    $(gridId).innerHTML = list.map(tpl).join('');
+    sec.hidden = false;
+  }
+  try {
+    renderProof('experience', 'experience', 'exp-grid', function (r) {
+      return '<article class="exp-card glass reveal"><span class="exp-ic"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><div><h3>' + esc(r.title) + '</h3>' + (r.text ? '<p>' + esc(r.text) + '</p>' : '') + '</div>' + img(r) + '</article>';
+    });
+    renderProof('reviews', 'reviews', 'rev-grid', function (r) {
+      return '<article class="p-card glass reveal">' + img(r) + '<p class="p-text">&ldquo;' + esc(r.text) + '&rdquo;</p><p class="p-who"><b>' + esc(r.name) + '</b>' + (r.business ? ', ' + esc(r.business) : '') + '</p></article>';
+    });
+    renderProof('results', 'results', 'res-grid', function (r) {
+      return '<article class="p-card glass reveal">' + img(r) + (r.metric ? '<p class="p-metric">' + esc(r.metric) + '</p>' : '') + '<h3>' + esc(r.title) + '</h3>' + (r.business ? '<p class="p-who">' + esc(r.business) + '</p>' : '') + (r.source ? '<p class="p-src">Source: ' + esc(r.source) + '</p>' : '') + '</article>';
+    });
+  } catch (e) { /* proof stays as-is */ }
+
+  /* ---------- Sticky bar: hide while hero CTAs or the form are on screen ---------- */
+  var sb = $('sticky-bar'), watch = [document.querySelector('.hero-ctas'), $('book')].filter(Boolean);
+  if (sb && watch.length && 'IntersectionObserver' in window) {
+    var vis = new Map();
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { vis.set(x.target, x.isIntersecting); });
+      var hide = Array.from(vis.values()).some(Boolean);
+      sb.classList.toggle('is-hidden', hide);
+      sb.setAttribute('aria-hidden', hide ? 'true' : 'false');
+    });
+    watch.forEach(function (w) { io.observe(w); });
+  }
+
+  /* ---------- Animations (GSAP optional; graceful fallback) ---------- */
+  function showAll() { clearTimeout(window.__revealFallback); document.documentElement.classList.remove('anim'); }
+  function init() {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!window.gsap || reduce) { showAll(); return; }
+    var gsap = window.gsap;
+
+    // 1. Hero entrance: gsap.set() first (FOUC prevention)
+    gsap.set('.hero-in', { opacity: 0, y: 30 });
+    gsap.set('.familiar li', { opacity: 0, x: -14 });
+    showAll();
+    var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    tl.to('.hero .eyebrow', { opacity: 1, y: 0, duration: 0.45 })
+      .to('.hero h1', { opacity: 1, y: 0, duration: 0.6 }, '-=0.25')
+      .to('.familiar', { opacity: 1, y: 0, duration: 0.4 }, '-=0.3')
+      .to('.familiar li', { opacity: 1, x: 0, duration: 0.4, stagger: 0.12 }, '-=0.15')
+      .to('.hero .subtitle', { opacity: 1, y: 0, duration: 0.5 }, '-=0.3')
+      .to('.hero-ctas, .fee-line, .hero-note', { opacity: 1, y: 0, duration: 0.45, stagger: 0.07 }, '-=0.3')
+      .to('.hero-visual', { opacity: 1, y: 0, duration: 0.7 }, '-=0.5')
+      .to('.scroll-down', { opacity: 1, y: 0, duration: 0.35 }, '-=0.2');
+
+    // 2. Mouse parallax (desktop pointer only)
+    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var hero = document.querySelector('.hero');
+    if (finePointer && hero) {
+      hero.addEventListener('mousemove', function (e) {
+        var x = (e.clientX / window.innerWidth - 0.5) * 2;
+        var y = (e.clientY / window.innerHeight - 0.5) * 2;
+        gsap.to('.hero-shapes-back', { x: x * 45, y: y * 22, duration: 0.8 });
+        gsap.to('.hero-shapes-mid',  { x: x * 22, y: y * 11, duration: 0.8 });
+        gsap.to('.hero .container',  { x: x * 8,  y: y * 5,  duration: 0.8 });
+        gsap.to('.vis-stage', { rotateY: -14 + x * 8, rotateX: 8 - y * 6, duration: 0.8 });
+      });
+    }
+
+    // 3. Scroll reveals (the form is never hidden by animation)
+    if (window.ScrollTrigger) {
+      gsap.registerPlugin(window.ScrollTrigger);
+      gsap.set('.feature-card', { opacity: 0, y: 55, rotateX: 18, transformPerspective: 900 });
+      window.ScrollTrigger.batch('.feature-card', {
+        start: 'top 88%', once: true,
+        onEnter: function (batch) { gsap.to(batch, { opacity: 1, y: 0, rotateX: 0, duration: 0.7, stagger: 0.1, ease: 'power2.out', clearProps: 'transform' }); }
+      });
+      gsap.set('.reveal', { opacity: 0, y: 34 });
+      window.ScrollTrigger.batch('.reveal', {
+        start: 'top 90%', once: true,
+        onEnter: function (batch) { gsap.to(batch, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: 'power2.out', clearProps: 'transform' }); }
+      });
+      var vertical = window.matchMedia('(max-width: 1040px)').matches;
+      gsap.fromTo('.tl-fill', vertical ? { scaleY: 0 } : { scaleX: 0 }, Object.assign(vertical ? { scaleY: 1 } : { scaleX: 1 }, {
+        ease: 'none', scrollTrigger: { trigger: '#timeline', start: 'top 80%', end: 'bottom 60%', scrub: true }
+      }));
+      // Safety net: after fast flick-scrolls or jump links, never leave a card hidden
+      window.ScrollTrigger.addEventListener('scrollEnd', function () {
+        var vh = window.innerHeight;
+        document.querySelectorAll('.reveal, .feature-card').forEach(function (el) {
+          if (el.getBoundingClientRect().top < vh && getComputedStyle(el).opacity === '0') {
+            gsap.to(el, { opacity: 1, y: 0, rotateX: 0, duration: 0.4, clearProps: 'transform' });
+          }
+        });
+      });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
+
+<script>
+/* ===== FX: 3D globe, card tilt, button shine, scroll progress, heading reveal ===== */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // scroll progress
+  var bar = document.getElementById('scroll-prog');
+  function prog() { var d = document.documentElement; var m = d.scrollHeight - d.clientHeight; if (bar) bar.style.transform = 'scaleX(' + (m > 0 ? d.scrollTop / m : 0) + ')'; }
+  window.addEventListener('scroll', prog, { passive: true }); prog();
+
+  // button shine
+  document.querySelectorAll('.btn-primary').forEach(function (b) { var s = document.createElement('span'); s.className = 'shine'; s.setAttribute('aria-hidden', 'true'); b.appendChild(s); });
+
+  if (reduce) return;
+
+  // 3D rotating dot globe in hero
+  var cv = document.getElementById('fx-globe');
+  if (cv && cv.getContext) {
+    var ctx = cv.getContext('2d'), pts = [], N = 420, W, H, R, cx, cy, a = 0, mx = 0, my = 0, run = true;
+    for (var i = 0; i < N; i++) { var y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), t = i * 2.399963; pts.push([Math.cos(t) * r, y, Math.sin(t) * r]); }
+    function size() { var dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); R = Math.min(W, H) * (W < 900 ? 0.42 : 0.38); cx = W < 900 ? W * 0.5 : W * 0.72; cy = H * 0.5; }
+    size(); window.addEventListener('resize', size);
+    window.addEventListener('mousemove', function (e) { mx = (e.clientX / window.innerWidth - .5); my = (e.clientY / window.innerHeight - .5); }, { passive: true });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { run = en[0].isIntersecting; if (run) requestAnimationFrame(draw); }).observe(cv);
+    function draw() {
+      if (!run) return;
+      ctx.clearRect(0, 0, W, H); a += 0.0025;
+      var ry = a + mx * 0.6, rx = 0.35 + my * 0.4, cY = Math.cos(ry), sY = Math.sin(ry), cX = Math.cos(rx), sX = Math.sin(rx);
+      for (var i = 0; i < N; i++) {
+        var p = pts[i], x = p[0] * cY - p[2] * sY, z = p[0] * sY + p[2] * cY, y = p[1] * cX - z * sX; z = p[1] * sX + z * cX;
+        var s = 1 / (1.9 - z), px = cx + x * R * s * 1.2, py = cy + y * R * s * 1.2, al = (z + 1) / 2;
+        ctx.fillStyle = 'rgba(' + (al > .5 ? '182,242,61' : '45,212,191') + ',' + (0.12 + al * 0.6).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(px, py, 0.6 + al * 1.6, 0, 6.2832); ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+
+  // 3D tilt + glare on cards (mouse only)
+  if (fine) {
+    document.querySelectorAll('.feature-card, .why-item, .svc, .pain-item, .tl-card, .p-card, .exp-card, .fit-col').forEach(function (el) {
+      el.classList.add('tilt');
+      var g = document.createElement('span'); g.className = 'glare'; g.setAttribute('aria-hidden', 'true'); el.appendChild(g);
+      el.addEventListener('mousemove', function (e) {
+        var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.classList.add('tilting');
+        el.style.transform = 'perspective(900px) rotateX(' + ((0.5 - y) * 10).toFixed(2) + 'deg) rotateY(' + ((x - 0.5) * 12).toFixed(2) + 'deg) translateZ(6px)';
+        el.style.setProperty('--mx', (x * 100) + '%'); el.style.setProperty('--my', (y * 100) + '%');
+      });
+      el.addEventListener('mouseleave', function () { el.classList.remove('tilting'); el.style.transform = ''; });
+    });
+  }
+
+  // headings flip-in on scroll (after GSAP loads)
+  window.addEventListener('load', function () {
+    if (!window.gsap || !window.ScrollTrigger) return;
+    var gsap = window.gsap; gsap.registerPlugin(window.ScrollTrigger);
+    gsap.utils.toArray('section:not(.hero) h2').forEach(function (h) {
+      gsap.from(h, { opacity: 0, y: 30, rotateX: -40, transformPerspective: 800, transformOrigin: '50% 100%', duration: 0.8, ease: 'power3.out', clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
+    });
+  });
+})();
+</script>
+</body>
+</html>
