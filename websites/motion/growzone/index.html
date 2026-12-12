@@ -160,30 +160,48 @@ footer a:hover{color:var(--fg)}
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <p class="label">Digital growth agency · India</p>
+  <section class="film" id="film" aria-label="GrowZone Media in four shots" style="--n:4;--film-font:var(--sans);--film-weight:600">
+  <div class="film-stage">
+    <video class="film-v on" muted playsinline preload="auto" poster="media/f1.jpg" aria-hidden="true"><source src="media/f1.mp4" type="video/mp4"></video>
+    <video class="film-v" muted playsinline preload="none" poster="media/f2.jpg" aria-hidden="true"><source src="media/f2.mp4" type="video/mp4"></video>
+    <video class="film-v" muted playsinline preload="none" poster="media/f3.jpg" aria-hidden="true"><source src="media/f3.mp4" type="video/mp4"></video>
+    <video class="film-v" muted playsinline preload="none" poster="media/f4.jpg" aria-hidden="true"><source src="media/f4.mp4" type="video/mp4"></video>
+    <div class="film-shade"></div>
+    <div class="film-cap on"><div class="film-in">
+      <p class="film-k">Digital growth agency · India</p>
       <h1>Ads, content and funnels that work as <em>one system.</em></h1>
-      <div class="hero-sub">
-        <p>GrowZone Media runs your Meta ads, makes the reels, builds the funnel and automates the follow-up, so each part feeds the next instead of working alone.</p>
-        <div class="cta-row">
-          <a class="btn btn-main" href="https://calendly.com/growzonemedia/free-consultation-google-meet" target="_blank" rel="noopener">Book a free consultation
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="btn btn-line" href="#services">See what we do</a>
-        </div>
-      </div>
-      <div class="frame hero-frame" id="heroFrame">
-        <video class="clip" muted loop playsinline preload="metadata" poster="media/hero.jpg"><source src="media/hero.mp4" type="video/mp4"></video>
-        <span class="chip">Plan, create, launch, follow up</span>
-      </div>
-      <div class="strip">
+      <p class="film-p">We run your Meta ads, make the reels, build the funnel and automate the follow-up, so each part feeds the next.</p>
+      <div class="film-cta"><a class="film-btn" href="https://calendly.com/growzonemedia/free-consultation-google-meet" target="_blank" rel="noopener">Book a free consultation</a><a class="film-btn alt" href="#services">See what we do</a></div>
+    </div></div>
+    <div class="film-cap"><div class="film-in">
+      <p class="film-k">02 / 04</p>
+      <p class="film-t">Meta ads</p>
+      <p class="film-p">Campaigns on Facebook and Instagram, built around one clear goal.</p>
+    </div></div>
+    <div class="film-cap"><div class="film-in">
+      <p class="film-k">03 / 04</p>
+      <p class="film-t">Reels &amp; content</p>
+      <p class="film-p">Short videos that sound like your business and double as ad creative.</p>
+    </div></div>
+    <div class="film-cap"><div class="film-in">
+      <p class="film-k">04 / 04</p>
+      <p class="film-t">Funnels &amp; AI follow-up</p>
+      <p class="film-p">Pages that give a click somewhere to go, and replies that go out while the lead is warm.</p>
+    </div></div>
+    <div class="film-seg" aria-hidden="true"><div class="film-in"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><b>Scroll</b></div></div>
+    <span class="film-note">Stock footage for illustration</span>
+  </div>
+</section>
+<section class="hero">
+  <div class="wrap" style="padding-block:0">
+    <div class="strip">
         <span><b>Meta ads</b> on Facebook and Instagram</span>
         <span><b>Reels</b> and content</span>
         <span><b>Funnels</b> and landing pages</span>
         <span><b>AI automation</b> for follow-up</span>
       </div>
-    </div>
-  </section>
+  </div>
+</section>
 
   <section class="sec" id="services">
     <div class="wrap">
@@ -354,6 +372,93 @@ footer a:hover{color:var(--fg)}
   } catch (e) {}
 })();
 </script>
+<style id="film-style">
+/* scroll film: a full-screen stage whose clips are scrubbed by scrolling; static first frame without JS or with reduced motion */
+.film{position:relative;background:#0b0b0d;color:#fff}
+.film-stage{position:relative;height:min(88svh,820px);overflow:hidden;background:#0b0b0d}
+.film-live{height:calc(var(--n) * 115svh)}
+.film-live .film-stage{position:sticky;top:var(--navh,62px);height:calc(100svh - var(--navh,62px))}
+.film-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease;will-change:transform,opacity}
+.film-v.on{opacity:1}
+.film-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.74) 0%,rgba(0,0,0,.34) 38%,rgba(0,0,0,0) 66%);pointer-events:none}
+.film-cap{position:absolute;left:0;right:0;bottom:clamp(54px,9vh,92px);opacity:0;visibility:hidden;transform:translateY(34px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s linear .55s}
+.film-cap.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.film-in{max-width:1200px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.film-in > *{max-width:760px}
+.film-k{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff;opacity:.86;margin:0 0 14px}
+.film h1,.film-t{font-family:var(--film-font,inherit);font-weight:var(--film-weight,500);color:#fff;font-size:clamp(40px,7.4vw,96px);line-height:.98;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.film h1 em,.film h1 i,.film-t em{color:#fff;font-style:italic}
+.film-p{font-size:clamp(16.5px,1.5vw,20px);line-height:1.5;color:#fff;opacity:.92;margin:18px 0 0;max-width:54ch}
+.film-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.film-btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;line-height:1;padding:16px 24px;border-radius:999px;text-decoration:none;background:#fff;color:#111;border:1px solid #fff;white-space:nowrap}
+.film-btn.alt{background:rgba(0,0,0,.28);color:#fff}
+.film-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.film-seg{position:absolute;left:0;right:0;bottom:22px;display:none}
+.film-live .film-seg{display:block}
+.film-seg .film-in{display:flex;gap:8px;align-items:center}
+.film-seg .film-in > *{max-width:none}
+.film-seg span{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.film-seg span i{display:block;height:100%;width:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.film-seg b{flex:none;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.86;padding-left:8px}
+.film-note{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:14px;font-size:11.5px;letter-spacing:.04em;color:#fff;background:rgba(0,0,0,.42);padding:6px 10px;border-radius:999px}
+@media (max-width:560px){.film-btn{flex:1 1 auto}.film-seg b{display:none}}
+</style>
+<script>
+(function(){
+  var film = document.getElementById('film'); if (!film) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // static first frame
+  var stage = film.querySelector('.film-stage');
+  var vids = [].slice.call(film.querySelectorAll('.film-v'));
+  var caps = [].slice.call(film.querySelectorAll('.film-cap'));
+  var segs = [].slice.call(film.querySelectorAll('.film-seg span i'));
+  var N = vids.length; if (!N) return;
+  var head = document.querySelector('header');
+  function navh(){ var h = head ? head.getBoundingClientRect().height : 62; document.documentElement.style.setProperty('--navh', Math.round(h) + 'px'); }
+  navh(); window.addEventListener('resize', navh);
+  film.style.setProperty('--n', N);
+  film.classList.add('film-live');
+  var t = vids.map(function(){ return 0; }), cur = -1, running = false, raf = 0, primed = false;
+  function prime(i){
+    var v = vids[i]; if (!v || v._p) return; v._p = 1;
+    v.preload = 'auto'; try { v.load(); } catch (e) {}
+  }
+  function unlock(){                      // some phones only allow seeking after a muted play()
+    if (primed) return; primed = true;
+    vids.forEach(function(v){ try { var p = v.play(); if (p && p.then) p.then(function(){ v.pause(); }).catch(function(){}); else v.pause(); } catch (e) {} });
+  }
+  window.addEventListener('touchstart', unlock, { passive: true, once: true });
+  window.addEventListener('scroll', unlock, { passive: true, once: true });
+  function frame(){
+    raf = 0; if (!running) return;
+    var r = film.getBoundingClientRect(), sh = stage.getBoundingClientRect().height;
+    var span = r.height - sh, top = parseFloat(getComputedStyle(stage).top) || 0;
+    var p = span > 0 ? Math.min(0.9999, Math.max(0, (top - r.top) / span)) : 0;
+    var idx = Math.min(N - 1, Math.floor(p * N)), local = p * N - idx;
+    if (idx !== cur) {
+      cur = idx;
+      vids.forEach(function(v, i){ v.classList.toggle('on', i === idx); });
+      caps.forEach(function(c, i){ c.classList.toggle('on', i === idx); });
+      prime(idx); prime(idx + 1);
+    }
+    segs.forEach(function(s, i){ s.style.transform = 'scaleX(' + (i < idx ? 1 : i === idx ? local : 0) + ')'; });
+    var v = vids[idx], d = (v.duration && isFinite(v.duration)) ? v.duration : 5;
+    var target = local * (d - 0.1);
+    t[idx] += (target - t[idx]) * 0.2;
+    if (v.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - t[idx]) > 0.03) { try { v.currentTime = t[idx]; } catch (e) {} }
+    v.style.transform = 'scale(' + (1.14 - 0.14 * local).toFixed(4) + ')';
+    raf = requestAnimationFrame(frame);
+  }
+  function sync(on){
+    var want = on && !document.hidden;
+    if (want && !running) { running = true; raf = requestAnimationFrame(frame); }
+    else if (!want && running) { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
+  }
+  var inView = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ inView = e[0].isIntersecting; sync(inView); }).observe(film);
+  document.addEventListener('visibilitychange', function(){ sync(inView); });
+  prime(0); prime(1); sync(true);
+})();
+</script>
 <script>window.MK={"words": ["Meta ads", "Reels", "Content", "Funnels", "AI automation", "Follow-up"]};</script>
 <style id="mk-style">
 /* motion kit: word-by-word headline intro, scrolling word band, scroll-filled headings, slide-up reveals, video wipes */
@@ -471,7 +576,7 @@ footer a:hover{color:var(--fg)}
     });
 
     // video frames wipe open
-    [].slice.call(main.querySelectorAll('video')).forEach(function(v){
+    [].slice.call(main.querySelectorAll('video')).forEach(function(v){ if (v.closest('.film')) return;
       var f = v.parentElement; if (!f || f === main) return;
       f.classList.add('mk-m'); io.observe(f);
     });
