@@ -354,3 +354,130 @@ footer a:hover{color:var(--fg)}
   } catch (e) {}
 })();
 </script>
+<script>window.MK={"words": ["Meta ads", "Reels", "Content", "Funnels", "AI automation", "Follow-up"]};</script>
+<style id="mk-style">
+/* motion kit: word-by-word headline intro, scrolling word band, scroll-filled headings, slide-up reveals, video wipes */
+.mk-w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .18em;margin:0 -.08em -.18em}
+.mk-wi{display:inline-block}
+.mk-intro .mk-wi{animation:mk-up 1.05s cubic-bezier(.16,.84,.24,1) both;animation-delay:calc(var(--i) * 75ms + 150ms)}
+@keyframes mk-up{from{transform:translateY(118%) rotate(5deg)}to{transform:none}}
+.mk-fill .mk-wi{opacity:var(--o,1);transition:opacity .2s linear}
+.mk-r{opacity:.15;transform:translateY(42px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.mk-r.mk-in{opacity:1;transform:none}
+.mk-m{clip-path:inset(18% 14% 18% 14% round 28px);transition:clip-path 1.3s cubic-bezier(.2,.7,.2,1)}
+.mk-m.mk-in{clip-path:inset(0 0 0 0)}
+.mk-mq{overflow:hidden;white-space:nowrap;border-block:1px solid var(--mk-line,rgba(0,0,0,.15));padding-block:.28em;margin-top:clamp(28px,5vw,64px);font-size:clamp(46px,10vw,124px);line-height:1.05;color:var(--mk-ink,inherit);user-select:none;-webkit-user-select:none}
+.mk-mq-in{display:flex;width:max-content;animation:mk-mq var(--mk-dur,28s) linear infinite;will-change:transform}
+.mk-mq-set{display:flex;align-items:center;flex:none}
+.mk-mq-set span{padding-inline:.22em}
+.mk-mq-set span:nth-child(4n+3){color:transparent;-webkit-text-stroke:1.5px var(--mk-ink,#000)}
+.mk-mq-set i{font-style:normal;font-size:.36em;color:var(--mk-acc,currentColor)}
+@keyframes mk-mq{to{transform:translateX(-50%)}}
+.mk-bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--mk-acc,#000);z-index:20;pointer-events:none}
+</style>
+<script>
+(function(){
+  var cfg = window.MK || {};
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var main = document.querySelector('main') || document.body;
+  var h1 = main.querySelector('h1');
+  var hero = main.querySelector('section');
+  function clamp(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
+
+  function split(el, cls){
+    var i = 0, words = [];
+    (function walk(n){
+      [].slice.call(n.childNodes).forEach(function(c){
+        if (c.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          c.nodeValue.split(/(\s+)/).forEach(function(p){
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'); w.className = 'mk-w';
+            var wi = document.createElement('span'); wi.className = 'mk-wi';
+            wi.style.setProperty('--i', i++); wi.textContent = p;
+            w.appendChild(wi); frag.appendChild(w); words.push(wi);
+          });
+          n.replaceChild(frag, c);
+        } else if (c.nodeType === 1 && !/^(BR|SVG|VIDEO|IMG)$/i.test(c.tagName)) { walk(c); }
+      });
+    })(el);
+    el.classList.add(cls);
+    return words;
+  }
+
+  try {
+    // colours and type borrowed from the page's own headline
+    var ink = 'currentColor', acc = 'currentColor', fam = '', wgt = '';
+    if (h1) {
+      var cs = getComputedStyle(h1); ink = cs.color; fam = cs.fontFamily; wgt = cs.fontWeight;
+      var em = h1.querySelector('em,i,span[class]'); if (em) acc = getComputedStyle(em).color;
+      split(h1, 'mk-intro');
+    }
+    document.documentElement.style.setProperty('--mk-ink', ink);
+    document.documentElement.style.setProperty('--mk-acc', acc);
+    var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(ink);
+    if (m) document.documentElement.style.setProperty('--mk-line', 'rgba(' + m[1] + ',' + m[2] + ',' + m[3] + ',.16)');
+
+    // scrolling word band under the hero
+    if (cfg.words && cfg.words.length && hero) {
+      var mq = document.createElement('div'); mq.className = 'mk-mq'; mq.setAttribute('aria-hidden', 'true');
+      if (fam) mq.style.fontFamily = fam; if (wgt) mq.style.fontWeight = wgt;
+      var set = '<div class="mk-mq-set">' + cfg.words.map(function(w){ return '<span>' + w + '</span><i>●</i>'; }).join('') + '</div>';
+      mq.innerHTML = '<div class="mk-mq-in">' + set + set + set + set + '</div>';
+      hero.insertAdjacentElement('afterend', mq);
+    }
+
+    // headings fill in word by word as they scroll up the screen
+    var heads = [].slice.call(main.querySelectorAll('h2')).map(function(h){ return { el: h, words: split(h, 'mk-fill') }; });
+
+    // progress bar
+    var bar = document.createElement('div'); bar.className = 'mk-bar'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+
+    var ticking = false;
+    function update(){
+      ticking = false;
+      var vh = window.innerHeight, max = document.documentElement.scrollHeight - vh;
+      bar.style.transform = 'scaleX(' + (max > 0 ? clamp(window.scrollY / max) : 0) + ')';
+      heads.forEach(function(h){
+        var r = h.el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200 || !r.height) return;
+        var p = clamp((vh * 0.95 - r.top) / (vh * 0.45)), n = h.words.length;
+        for (var i = 0; i < n; i++) h.words[i].style.setProperty('--o', (0.16 + 0.84 * clamp(p * (n + 1.5) - i)).toFixed(2));
+      });
+    }
+    function onScroll(){ if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+
+    if (!('IntersectionObserver' in window)) return;
+
+    // slide-up reveals with a stagger between siblings
+    function ok(el){ return !el.closest('nav,[role="tablist"],.mk-mq,header') && !(hero && hero.contains(el)) && !el.querySelector('video') && el.tagName !== 'VIDEO'; }
+    var picked = [];
+    [].slice.call(main.querySelectorAll('article,li,details,tr,figure,form,dl>div,blockquote')).filter(ok).forEach(function(el){ picked.push(el); });
+    [].slice.call(main.querySelectorAll('p,h3')).filter(ok).forEach(function(el){ picked.push(el); });
+    var setp = new Set(picked);
+    picked = picked.filter(function(el){ for (var a = el.parentElement; a && a !== main; a = a.parentElement) if (setp.has(a)) return false; return true; });
+    var counts = new Map();
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('mk-in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -7% 0px' });
+    picked.forEach(function(el){
+      var k = counts.get(el.parentElement) || 0; counts.set(el.parentElement, k + 1);
+      el.style.setProperty('--d', Math.min(k, 5) * 80 + 'ms');
+      el.classList.add('mk-r'); io.observe(el);
+    });
+
+    // video frames wipe open
+    [].slice.call(main.querySelectorAll('video')).forEach(function(v){
+      var f = v.parentElement; if (!f || f === main) return;
+      f.classList.add('mk-m'); io.observe(f);
+    });
+  } catch (e) {
+    // if anything goes wrong, drop the hidden starting states so the page stays readable
+    [].slice.call(document.querySelectorAll('.mk-r,.mk-m')).forEach(function(el){ el.classList.add('mk-in'); });
+  }
+})();
+</script>
