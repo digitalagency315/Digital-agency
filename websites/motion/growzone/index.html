@@ -417,7 +417,8 @@ footer a:hover{color:var(--fg)}
   navh(); window.addEventListener('resize', navh);
   film.style.setProperty('--n', N);
   film.classList.add('film-live');
-  var t = vids.map(function(){ return 0; }), cur = -1, running = false, raf = 0, primed = false;
+  var t = vids.map(function(){ return 0; }), cur = -1, running = false, raf = 0, primed = false, lastScroll = -1e9;
+  window.addEventListener('scroll', function(){ lastScroll = performance.now(); }, { passive: true });
   function prime(i){
     var v = vids[i]; if (!v || v._p) return; v._p = 1;
     v.preload = 'auto'; try { v.load(); } catch (e) {}
@@ -436,22 +437,27 @@ footer a:hover{color:var(--fg)}
     var idx = Math.min(N - 1, Math.floor(p * N)), local = p * N - idx;
     if (idx !== cur) {
       cur = idx;
-      vids.forEach(function(v, i){ v.classList.toggle('on', i === idx); });
+      vids.forEach(function(v, i){ v.classList.toggle('on', i === idx); if (i !== idx && !v.paused) v.pause(); });
       caps.forEach(function(c, i){ c.classList.toggle('on', i === idx); });
       prime(idx); prime(idx + 1);
     }
     segs.forEach(function(s, i){ s.style.transform = 'scaleX(' + (i < idx ? 1 : i === idx ? local : 0) + ')'; });
     var v = vids[idx], d = (v.duration && isFinite(v.duration)) ? v.duration : 5;
     var target = local * (d - 0.1);
-    t[idx] += (target - t[idx]) * 0.2;
-    if (v.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - t[idx]) > 0.03) { try { v.currentTime = t[idx]; } catch (e) {} }
+    if (performance.now() - lastScroll < 280) {          // scrolling: the scroll position drives the frame
+      if (!v.paused) { v.pause(); t[idx] = v.currentTime; }
+      t[idx] += (target - t[idx]) * 0.2;
+      if (v.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - t[idx]) > 0.03) { try { v.currentTime = t[idx]; } catch (e) {} }
+    } else if (v.paused) {                               // resting: the shot plays by itself
+      v.loop = true; try { var pl = v.play(); if (pl && pl.catch) pl.catch(function(){}); } catch (e) {}
+    }
     v.style.transform = 'scale(' + (1.14 - 0.14 * local).toFixed(4) + ')';
     raf = requestAnimationFrame(frame);
   }
   function sync(on){
     var want = on && !document.hidden;
     if (want && !running) { running = true; raf = requestAnimationFrame(frame); }
-    else if (!want && running) { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
+    else if (!want && running) { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; vids.forEach(function(v){ if (!v.paused) v.pause(); }); }
   }
   var inView = true;
   if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ inView = e[0].isIntersecting; sync(inView); }).observe(film);
