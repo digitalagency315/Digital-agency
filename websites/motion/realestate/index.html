@@ -1,0 +1,586 @@
+<title>Neemchhaya Residences</title>
+<meta name="claude:search" content="Sample website for Neemchhaya Residences, a fictional residential project of 2, 3 and 4 BHK homes in Baner, Pune by Orrivale Homes. It shows sample prices and carpet areas, amenities, distances, a 3 BHK floor plan, a scroller of sample interior clips and an enquiry form. All details are illustrative and the footage is stock.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout concept: an architect's brochure on warm stone paper — left-aligned asymmetric grids, hairline rules, serif display, one neem-green accent, clean video in rounded frames. */
+:root{
+  --bg:#f4f0e7;
+  --paper:#fbf9f3;
+  --stone:#e9e3d5;
+  --fg:#17221c;
+  --mute:#56615a;
+  --line:#d3ccba;
+  --accent:#2c6a4d;
+  --accent-ink:#1f5039;
+  --on-accent:#fbf9f3;
+  --frame:#d9d3c3;
+  --foot:#17221c;
+  --foot-fg:#ece7da;
+  --foot-mute:#a9b3ab;
+  --focus:#1c5fc4;
+  --display:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --body:"Instrument Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.04;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 .98rem/1 var(--body);padding:.95em 1.5em;border-radius:999px;border:1px solid var(--fg);background:var(--fg);color:var(--paper);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+.btn.line{background:transparent;color:var(--fg)}
+.btn.line:hover{background:var(--stone);border-color:var(--fg)}
+.btn[disabled]{opacity:.4;cursor:default}
+.link{font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:.3em;white-space:nowrap}
+.link:hover{color:var(--accent-ink)}
+
+.eyebrow{font:600 .78rem/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink)}
+.note{font-size:.88rem;color:var(--mute)}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:1.5rem;min-height:64px}
+.brand{font:500 1.35rem/1 var(--display);letter-spacing:-.01em;text-decoration:none;white-space:nowrap;min-width:0}
+.brand span{color:var(--mute);font:500 .78rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;margin-left:.7rem}
+.nav ul{list-style:none;display:flex;gap:1.7rem;margin:0 0 0 auto;padding:0;font-size:.95rem}
+.nav ul a{text-decoration:none;color:var(--mute);padding:.4em 0}
+.nav ul a:hover{color:var(--fg)}
+.nav .btn{padding:.7em 1.2em;font-size:.92rem}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+@media (max-width:900px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+@media (max-width:420px){.brand span{display:none}}
+
+/* hero */
+.hero{padding-block:clamp(2rem,5vw,3.6rem) clamp(2.5rem,6vw,4.5rem)}
+.hero-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.6rem 4rem;align-items:end}
+.hero-top > *{min-width:0}
+h1{font-size:clamp(2.7rem,6.5vw,5.3rem);margin-top:1rem}
+h1 em{font-style:italic;color:var(--accent)}
+.sub{font-size:clamp(1.05rem,1.5vw,1.2rem);color:var(--mute);max-width:30rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.frame{position:relative;overflow:hidden;background:var(--frame);border-radius:20px}
+.clip{display:block;width:100%;height:100%;object-fit:cover}
+.hero-frame{aspect-ratio:16/9;margin-top:clamp(1.8rem,4vw,2.8rem);transform-origin:50% 0;will-change:transform}
+.chip{position:absolute;left:14px;bottom:14px;background:var(--paper);color:var(--fg);font:500 .78rem/1 var(--body);padding:.6em .9em;border-radius:999px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2.5rem;margin:1.6rem 0 0;padding:0;list-style:none}
+.facts li{min-width:0;border-top:1px solid var(--fg);padding-top:.8rem}
+.facts span{display:block;font:600 .74rem/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.facts b{display:block;font:400 clamp(1.2rem,2.2vw,1.6rem)/1.2 var(--display);margin-top:.3rem}
+@media (max-width:860px){.hero-top{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){
+  .hero-frame{aspect-ratio:4/5}
+  .hero-frame .clip{object-position:68% 50%}
+  .facts{grid-template-columns:minmax(0,1fr);gap:.9rem}
+}
+
+/* sections */
+main > section{scroll-margin-top:72px}
+.sec{padding-block:clamp(3.5rem,8vw,6.5rem);border-top:1px solid var(--line)}
+.sec.paper{background:var(--paper)}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:2.2rem 4rem;align-items:start}
+.split > *{min-width:0}
+.head{display:grid;gap:.9rem}
+.head.wide{max-width:46rem;margin-bottom:2.4rem}
+h2{font-size:clamp(2rem,4.2vw,3.2rem)}
+.lede{color:var(--mute);max-width:34rem}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* residences ledger */
+.ledger{border-top:1px solid var(--fg)}
+.row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr) auto;gap:1rem 2.5rem;align-items:baseline;padding:1.7rem 0;border-bottom:1px solid var(--line)}
+.row > *{min-width:0}
+.row h3{font-size:clamp(2.1rem,4.4vw,3.2rem)}
+.row h3 small{display:block;font:400 .95rem/1.45 var(--body);letter-spacing:0;color:var(--mute);margin-top:.5rem}
+.fig{font:400 1.45rem/1.2 var(--display)}
+.fig span{display:block;font:600 .74rem/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:.35rem}
+.tag{font-style:normal;color:var(--accent-ink);border:1px solid var(--accent);border-radius:999px;padding:.15em .6em;margin-left:.4em;letter-spacing:.1em}
+@media (max-width:860px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row h3{grid-column:1/-1}.row .link{grid-column:1/-1;justify-self:start}}
+
+/* amenities */
+.amen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem;margin:0;padding:0;list-style:none;counter-reset:a}
+.amen li{min-width:0;counter-increment:a;display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:.6rem;padding:1.15rem 0;border-top:1px solid var(--line)}
+.amen li::before{content:counter(a,decimal-leading-zero);font:500 .82rem/1.9 var(--body);color:var(--accent-ink)}
+.amen b{display:block;font:400 1.25rem/1.25 var(--display)}
+.amen span{color:var(--mute);font-size:.95rem}
+@media (max-width:560px){.amen{grid-template-columns:minmax(0,1fr)}}
+
+/* location */
+.addr{margin-top:1.6rem;padding-top:1.1rem;border-top:1px solid var(--line);font-size:.98rem}
+.dist{list-style:none;margin:0;padding:0;border-top:1px solid var(--fg)}
+.dist li{display:flex;align-items:baseline;justify-content:space-between;gap:1.2rem;padding:.95rem 0;border-bottom:1px solid var(--line)}
+.dist .place{min-width:0}
+.dist .km{font:400 1.3rem/1 var(--display);white-space:nowrap}
+
+/* plan */
+.plan{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:2rem 4rem;align-items:start}
+.plan > *{min-width:0}
+.plan-fig{margin:0}
+.plan-box{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(.4rem,2vw,1.6rem)}
+.plan-fig svg{display:block;width:100%;height:auto}
+.plan-fig figcaption{font-size:.85rem;color:var(--mute);margin-top:.8rem}
+.pl{font-size:12.5px;font-weight:600}
+.pp{font-size:11px;font-weight:500}
+.pd{font-size:11px}
+.rooms{width:100%;border-collapse:collapse;font-size:.98rem}
+.rooms caption{text-align:left;font:400 1.5rem/1.2 var(--display);padding-bottom:.9rem}
+.rooms th,.rooms td{text-align:left;padding:.7rem 0;border-top:1px solid var(--line);font-weight:500}
+.rooms tr:first-child th,.rooms tr:first-child td{border-top-color:var(--fg)}
+.rooms td{text-align:right;white-space:nowrap;color:var(--mute)}
+.draw{stroke-dasharray:1;stroke-dashoffset:0}
+@media (max-width:900px){.plan{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.pl{font-size:16px}.pp{font-size:13px}.pd{display:none}}
+
+/* gallery */
+.gal-bar{display:flex;align-items:end;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;margin-bottom:2rem}
+.gal-bar .head{max-width:40rem}
+.gal-btns{display:flex;gap:.5rem}
+.gal-btns .btn{padding:.8em 1.2em}
+.scroller{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-width:thin;overscroll-behavior-x:contain;padding-left:max(16px,env(safe-area-inset-left,0px),calc((100% - 1180px)/2 + 16px));padding-right:max(16px,env(safe-area-inset-right,0px));scroll-padding-left:max(16px,env(safe-area-inset-left,0px),calc((100% - 1180px)/2 + 16px))}
+.scroller figure{flex:0 0 min(84%,32rem);margin:0;scroll-snap-align:start;min-width:0}
+.scroller .frame{aspect-ratio:4/3}
+.scroller figcaption{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:.6rem;padding-top:.9rem}
+.scroller figcaption i{font:500 .82rem/1.9 var(--body);font-style:normal;color:var(--accent-ink)}
+.scroller figcaption b{display:block;font:400 1.3rem/1.2 var(--display)}
+.scroller figcaption span{font-size:.93rem;color:var(--mute)}
+.stock{margin-top:1.2rem}
+
+/* enquiry */
+.contact{margin:1.8rem 0 0;display:grid;gap:0;font-size:.98rem;border-top:1px solid var(--fg)}
+.contact div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.contact dt{font:600 .74rem/1.9 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.contact dd{margin:0;overflow-wrap:anywhere}
+.enq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2.5rem 4rem;align-items:start}
+.enq > *{min-width:0}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(1.1rem,3vw,2rem)}
+.f{display:grid;gap:.4rem;min-width:0}
+.f.full{grid-column:1/-1}
+label{font-weight:600;font-size:.9rem}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.75em .85em;width:100%;min-width:0}
+input:hover,select:hover,textarea:hover{border-color:var(--mute)}
+textarea{min-height:6.5rem;resize:vertical}
+.form-end{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem}
+.done{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:20px;padding:clamp(1.3rem,3vw,2rem)}
+.done h3{font-size:1.9rem}
+.done p{margin-top:.7rem;color:var(--mute)}
+.done .btn{margin-top:1.3rem}
+@media (max-width:900px){.enq{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
+
+.rera{border-top:1px solid var(--line);padding-block:1.5rem;font-size:.9rem;color:var(--mute)}
+.rera p{max-width:62rem}
+.rera b{color:var(--fg)}
+footer{background:var(--foot);color:var(--foot-mute);padding-block:2.2rem;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;align-items:baseline}
+footer strong{color:var(--foot-fg);font:400 1.2rem/1 var(--display)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Neemchhaya Residences, back to top">Neemchhaya<span>Residences</span></a>
+    <ul>
+      <li><a href="#residences">Residences</a></li>
+      <li><a href="#amenities">Amenities</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#plan">Floor plan</a></li>
+      <li><a href="#gallery">Interiors</a></li>
+    </ul>
+    <a class="btn" href="#enquire">Enquire</a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">Baner, Pune · 2, 3 &amp; 4 BHK</p>
+          <h1 id="h-hero">Homes with light on <em>two sides.</em></h1>
+        </div>
+        <div>
+          <p class="sub">Neemchhaya Residences is planned around a neem-shaded court. Four homes to a floor, so every living room sits on a corner.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#enquire">Book a site visit</a>
+            <a class="btn line" href="#residences">See residences</a>
+          </div>
+        </div>
+      </div>
+      <div class="frame hero-frame" id="heroFrame">
+        <video class="clip" id="heroVideo" muted loop playsinline preload="metadata" poster="media/hero.jpg" aria-label="An apartment tower against slow-moving clouds"><source src="media/hero.mp4" type="video/mp4"></video>
+        <span class="chip">Stock footage for illustration.</span>
+      </div>
+      <ul class="facts">
+        <li><span>Configurations</span><b>2, 3 &amp; 4 BHK</b></li>
+        <li><span>Carpet area</span><b>742 to 1,560 sq ft</b></li>
+        <li><span>Developer</span><b>Orrivale Homes (fictional)</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec paper" id="residences" aria-labelledby="h-res">
+    <div class="wrap">
+      <div class="head wide">
+        <p class="eyebrow">Residences</p>
+        <h2 id="h-res">Three sizes. Every home gets two open sides.</h2>
+        <p class="lede">Each floor has four homes, so every living room sits on a corner with cross-ventilation. Areas below are RERA carpet areas.</p>
+      </div>
+      <div class="ledger">
+        <article class="row">
+          <h3>2 BHK <small>Two bedrooms, two baths, one balcony</small></h3>
+          <p class="fig"><span>Carpet area</span>742 sq ft</p>
+          <p class="fig"><span>Price <i class="tag">Sample</i></span>₹98 L onwards*</p>
+          <a class="link" href="#enquire" data-config="2 BHK">Ask about 2 BHK</a>
+        </article>
+        <article class="row">
+          <h3>3 BHK <small>Three bedrooms, three baths, utility, balcony</small></h3>
+          <p class="fig"><span>Carpet area</span>1,084 sq ft</p>
+          <p class="fig"><span>Price <i class="tag">Sample</i></span>₹1.42 Cr onwards*</p>
+          <a class="link" href="#enquire" data-config="3 BHK">Ask about 3 BHK</a>
+        </article>
+        <article class="row">
+          <h3>4 BHK <small>Four bedrooms, study nook, two balconies</small></h3>
+          <p class="fig"><span>Carpet area</span>1,560 sq ft</p>
+          <p class="fig"><span>Price <i class="tag">Sample</i></span>₹2.15 Cr onwards*</p>
+          <a class="link" href="#enquire" data-config="4 BHK">Ask about 4 BHK</a>
+        </article>
+      </div>
+      <p class="note" style="margin-top:1.1rem;max-width:44rem">*Sample prices for this demo only. They are not an offer. Taxes, stamp duty and registration would be extra on a real project.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="amenities" aria-labelledby="h-amen">
+    <div class="wrap split">
+      <div class="head">
+        <p class="eyebrow">Amenities</p>
+        <h2 id="h-amen">Things you will use on a Tuesday.</h2>
+        <p class="lede">We skipped the long brochure list. These are the shared spaces planned for daily life.</p>
+      </div>
+      <ul class="amen">
+        <li><div><b>Neem court</b><span>A shaded central garden with benches and a walking loop.</span></div></li>
+        <li><div><b>Lap pool</b><span>A straight pool for swimming, plus a shallow kids' pool beside it.</span></div></li>
+        <li><div><b>Gym and yoga deck</b><span>Indoor gym on the podium with an open deck for morning yoga.</span></div></li>
+        <li><div><b>Co-working room</b><span>Desks, two call booths and a meeting table for work-from-home days.</span></div></li>
+        <li><div><b>Community hall</b><span>For birthdays, pujas and society meetings, with a pantry attached.</span></div></li>
+        <li><div><b>Children's play lawn</b><span>Soft-floor play area in clear view of the lobby seating.</span></div></li>
+        <li><div><b>EV-ready parking</b><span>Basement parking with charging points provisioned per home.</span></div></li>
+        <li><div><b>Rainwater harvesting</b><span>Recharge pits and treated water for the gardens.</span></div></li>
+        <li><div><b>Single-gate security</b><span>One staffed entry, video door phones and lift access cards.</span></div></li>
+        <li><div><b>Roof terrace</b><span>Shared seating above the top floor.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec paper" id="location" aria-labelledby="h-loc">
+    <div class="wrap split">
+      <div>
+        <div class="head">
+          <p class="eyebrow">Location</p>
+          <h2 id="h-loc">Baner side, close to the daily run.</h2>
+          <p class="lede">School drop, office, groceries and the highway are all a short drive. Distances are by road and approximate.</p>
+        </div>
+        <p class="addr"><b>Neemchhaya Residences</b><br>Plot 00, Sample Lane, off Baner Road, Pune 4110XX<br><span class="note">Illustrative address. This project does not exist.</span></p>
+      </div>
+      <ul class="dist">
+        <li><span class="place">Daily market and grocery street</span><span class="km">0.6 km</span></li>
+        <li><span class="place">Primary school</span><span class="km">0.8 km</span></li>
+        <li><span class="place">Metro station</span><span class="km">1.2 km</span></li>
+        <li><span class="place">Multi-speciality hospital</span><span class="km">2.4 km</span></li>
+        <li><span class="place">Mumbai–Bengaluru highway access</span><span class="km">3.1 km</span></li>
+        <li><span class="place">IT park, Hinjawadi side</span><span class="km">7.5 km</span></li>
+        <li><span class="place">Pune railway station</span><span class="km">13 km</span></li>
+        <li><span class="place">Pune airport</span><span class="km">19 km</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="plan" aria-labelledby="h-plan">
+    <div class="wrap">
+      <div class="head wide">
+        <p class="eyebrow">Floor plan</p>
+        <h2 id="h-plan">3 BHK, 1,084 sq ft carpet.</h2>
+        <p class="lede">A corner home. Living and dining open to a deep balcony; bedrooms sit along the quiet side.</p>
+      </div>
+      <div class="plan">
+        <figure class="plan-fig">
+          <div class="plan-box">
+          <svg viewBox="0 0 476 432" role="img" aria-labelledby="plan-t plan-d" font-family="Instrument Sans, Segoe UI, Arial, sans-serif">
+            <title id="plan-t">Sample 3 BHK floor plan</title>
+            <desc id="plan-d">Living and dining at top left with the kitchen beside it, utility and a common bath at top right, a balcony at bottom left, and three bedrooms along the bottom joined by a passage.</desc>
+            <g transform="translate(36,34)">
+              <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e6eddf"/><line x1="0" y1="0" x2="0" y2="8" stroke="#bfd0bb" stroke-width="2"/></pattern></defs>
+              <rect x="0" y="0" width="408" height="368" fill="#fbf9f3"/>
+              <rect x="0" y="164" width="104" height="204" fill="url(#hatch)"/>
+              <rect x="104" y="164" width="304" height="32" fill="#efeadd"/>
+              <rect x="300" y="74" width="108" height="90" fill="#e9e3d5"/>
+              <g fill="none" stroke="#17221c" stroke-width="2.5" stroke-linecap="square">
+                <rect x="0" y="0" width="408" height="368" stroke-width="4.5"/>
+                <path d="M200 0V164M300 0V164M300 74H408M0 164H40M72 164H408M104 164V368M104 196H130M158 196H228M256 196H326M354 196H408M202 196V368M300 196V368"/>
+              </g>
+              <g fill="none" stroke="#8a938c" stroke-width="1.2">
+                <path d="M130 196a28 28 0 0 1 28 28M228 196a28 28 0 0 1 28 28M326 196a28 28 0 0 1 28 28M40 164a32 32 0 0 0 32 -32"/>
+              </g>
+              <rect class="draw" pathLength="1" x="-7" y="-7" width="422" height="382" fill="none" stroke="#2c6a4d" stroke-width="1.5"/>
+              <g fill="#17221c" text-anchor="middle" class="pl">
+                <text x="100" y="78">Living &amp; dining</text>
+                <text x="250" y="78">Kitchen</text>
+                <text x="354" y="34">Utility</text>
+                <text x="354" y="114">Bath</text>
+                <text x="52" y="262">Balcony</text>
+                <text x="153" y="282">Bed 2</text>
+                <text x="251" y="282">Bed 3</text>
+                <text x="354" y="282">Master</text>
+              </g>
+              <text class="pp" x="256" y="184" text-anchor="middle" fill="#56615a">Passage</text>
+              <g fill="#56615a" text-anchor="middle" class="pd">
+                <text x="100" y="95">20'0" × 13'0"</text>
+                <text x="250" y="95">9'0" × 13'0"</text>
+                <text x="354" y="50">7'6" × 6'0"</text>
+                <text x="354" y="130">7'6" × 7'0"</text>
+                <text x="52" y="279">8'0" × 16'0"</text>
+                <text x="153" y="299">11'0" × 12'0"</text>
+                <text x="251" y="299">10'6" × 12'0"</text>
+                <text x="354" y="299">12'0" × 14'0"</text>
+              </g>
+              <g stroke="#56615a" stroke-width="1" fill="none">
+                <path d="M0 -20H408M0 -25V-15M408 -25V-15M-22 0V368M-27 0H-17M-27 368H-17"/>
+              </g>
+              <g fill="#56615a" text-anchor="middle" class="pp">
+                <rect x="172" y="-29" width="64" height="18" fill="#f4f0e7" stroke="none"/>
+                <text x="204" y="-16">34'0"</text>
+                <g transform="translate(-22,184) rotate(-90)"><rect x="-30" y="-10" width="60" height="18" fill="#f4f0e7"/><text x="0" y="4">30'6"</text></g>
+              </g>
+              <g transform="translate(386,346)" fill="none" stroke="#17221c" stroke-width="1.5"><path d="M0 8V-10M-4 -5L0 -11L4 -5"/></g>
+              <text x="370" y="351" font-size="11" fill="#17221c" font-weight="600">N</text>
+            </g>
+          </svg>
+          </div>
+          <figcaption>Illustrative sample plan. Not to scale. Dimensions are for demonstration only.</figcaption>
+        </figure>
+        <table class="rooms">
+          <caption>Room sizes</caption>
+          <tbody>
+            <tr><th scope="row">Living &amp; dining</th><td>20'0" × 13'0"</td></tr>
+            <tr><th scope="row">Kitchen</th><td>9'0" × 13'0"</td></tr>
+            <tr><th scope="row">Utility</th><td>7'6" × 6'0"</td></tr>
+            <tr><th scope="row">Master bedroom</th><td>12'0" × 14'0"</td></tr>
+            <tr><th scope="row">Bedroom 2</th><td>11'0" × 12'0"</td></tr>
+            <tr><th scope="row">Bedroom 3</th><td>10'6" × 12'0"</td></tr>
+            <tr><th scope="row">Common bath</th><td>7'6" × 7'0"</td></tr>
+            <tr><th scope="row">Balcony</th><td>8'0" × 16'0"</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec paper" id="gallery" aria-labelledby="h-gal">
+    <div class="wrap gal-bar">
+      <div class="head">
+        <p class="eyebrow">Sample interiors</p>
+        <h2 id="h-gal">The kind of light we are planning for.</h2>
+        <p class="lede">Four short clips to set the mood. Swipe, or use the buttons and arrow keys.</p>
+      </div>
+      <div class="gal-btns">
+        <button class="btn line" type="button" id="gal-prev" aria-controls="gal">Prev</button>
+        <button class="btn" type="button" id="gal-next" aria-controls="gal">Next</button>
+      </div>
+    </div>
+    <div class="scroller" id="gal" tabindex="0" role="region" aria-label="Sample interior clips">
+      <figure>
+        <div class="frame"><video class="clip" muted loop playsinline preload="metadata" poster="media/bedroom.jpg" aria-label="A bright bedroom opening to a balcony"><source src="media/bedroom.mp4" type="video/mp4"></video></div>
+        <figcaption><i>01</i><div><b>Master bedroom</b><span>Sliding doors to the balcony, morning sun on the floor.</span></div></figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><video class="clip" muted loop playsinline preload="metadata" poster="media/kitchen.jpg" aria-label="A kitchen with daylight falling across tiled walls"><source src="media/kitchen.mp4" type="video/mp4"></video></div>
+        <figcaption><i>02</i><div><b>Kitchen</b><span>A long counter, with the utility tucked behind.</span></div></figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><video class="clip" muted loop playsinline preload="metadata" poster="media/room.jpg" aria-label="A bedroom with a full-height curtained window"><source src="media/room.mp4" type="video/mp4"></video></div>
+        <figcaption><i>03</i><div><b>Second bedroom</b><span>Full-height window on the quiet side.</span></div></figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><video class="clip" muted loop playsinline preload="metadata" poster="media/terrace.jpg" aria-label="A sunlit balcony with cane chairs and a planter"><source src="media/terrace.mp4" type="video/mp4"></video></div>
+        <figcaption><i>04</i><div><b>Balcony</b><span>Deep enough for two chairs and evening chai.</span></div></figcaption>
+      </figure>
+    </div>
+    <div class="wrap"><p class="note stock">Stock footage for illustration. These are not photographs of this project.</p></div>
+  </section>
+
+  <section class="sec" id="enquire" aria-labelledby="h-enq">
+    <div class="wrap enq">
+      <div>
+        <div class="head">
+          <p class="eyebrow">Enquire</p>
+          <h2 id="h-enq">Come see it. Chai is on us.</h2>
+          <p class="lede">Tell us which size you are looking at. A sales person would call back with the plan and price sheet.</p>
+        </div>
+        <dl class="contact">
+          <div><dt>Sales lounge</dt><dd>Open 10 am to 7 pm, all days (sample timing)</dd></div>
+          <div><dt>Phone</dt><dd>+91 00000 00000 (sample)</dd></div>
+          <div><dt>Email</dt><dd>hello@neemchhaya.example (sample)</dd></div>
+        </dl>
+      </div>
+      <div>
+        <form id="enq-form" novalidate>
+          <div class="f">
+            <label for="enq-name">Name</label>
+            <input id="enq-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="f">
+            <label for="enq-phone">Phone</label>
+            <input id="enq-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+          </div>
+          <div class="f full">
+            <label for="enq-config">Configuration</label>
+            <select id="enq-config" name="config">
+              <option>2 BHK</option>
+              <option selected>3 BHK</option>
+              <option>4 BHK</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="f full">
+            <label for="enq-msg">Message (optional)</label>
+            <textarea id="enq-msg" name="message" placeholder="Preferred day for a visit, floor preference, anything else"></textarea>
+          </div>
+          <div class="form-end">
+            <button class="btn" type="submit" id="enq-submit">Send enquiry</button>
+            <p class="note" id="enq-hint" role="status">Sample form. Nothing is sent anywhere.</p>
+          </div>
+        </form>
+        <div class="done" id="enq-done" hidden tabindex="-1">
+          <h3 id="enq-done-title">Thanks.</h3>
+          <p id="enq-done-text">This is a sample form — nothing was sent.</p>
+          <button class="btn line" type="button" id="enq-again">Fill it again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="rera">
+  <div class="wrap">
+    <p><b>RERA No.: SAMPLE-0000</b> (illustrative, not a real registration). Neemchhaya Residences and Orrivale Homes are fictional names created for this demo. Video clips are stock footage for illustration. Areas, prices and distances are samples and not an offer or a promise.</p>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <p><strong>Neemchhaya Residences</strong> · Baner, Pune (illustrative)</p>
+    <p>Sample website by GrowZone Media. Details are illustrative.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+
+  /* ---------- clips: play when visible, pause when not; posters only for reduced motion ---------- */
+  if (!reduce && 'IntersectionObserver' in window) {
+    var visible = [];
+    var play = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target, i = visible.indexOf(v);
+        if (en.isIntersecting && en.intersectionRatio >= 0.25) {
+          if (i < 0) visible.push(v);
+          if (!document.hidden) play(v);
+        } else {
+          if (i >= 0) visible.splice(i, 1);
+          v.pause();
+        }
+      });
+    }, { threshold: [0, 0.25, 0.5] });
+    each('video.clip', function (v) { io.observe(v); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) each('video.clip', function (v) { v.pause(); });
+      else visible.forEach(play);
+    });
+  }
+
+  /* ---------- enquiry form ---------- */
+  var form = document.getElementById('enq-form');
+  var done = document.getElementById('enq-done');
+  var hint = document.getElementById('enq-hint');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('enq-name').value.trim();
+    var phone = document.getElementById('enq-phone').value.trim();
+    if (!name || !phone) {
+      hint.textContent = 'Please add your name and phone number.';
+      document.getElementById(name ? 'enq-phone' : 'enq-name').focus();
+      return;
+    }
+    var cfg = document.getElementById('enq-config').value;
+    document.getElementById('enq-done-title').textContent = 'Thanks, ' + name + '.';
+    document.getElementById('enq-done-text').textContent =
+      'This is a sample form — nothing was sent. On a live site, the sales team would call ' + phone + ' about the ' + cfg + ' homes.';
+    form.hidden = true;
+    done.hidden = false;
+    done.focus({ preventScroll: true });
+  });
+  document.getElementById('enq-again').addEventListener('click', function () {
+    form.reset();
+    hint.textContent = 'Sample form. Nothing is sent anywhere.';
+    done.hidden = true;
+    form.hidden = false;
+    document.getElementById('enq-name').focus({ preventScroll: true });
+  });
+  each('[data-config]', function (a) {
+    a.addEventListener('click', function () {
+      document.getElementById('enq-config').value = a.getAttribute('data-config');
+    });
+  });
+
+  /* ---------- gallery scroller ---------- */
+  var gal = document.getElementById('gal');
+  var prev = document.getElementById('gal-prev');
+  var next = document.getElementById('gal-next');
+  function step() {
+    var f = gal.querySelector('figure');
+    return f ? f.getBoundingClientRect().width + 20 : 300;
+  }
+  function move(dir) { gal.scrollBy({ left: dir * step(), behavior: reduce ? 'auto' : 'smooth' }); }
+  function galState() {
+    prev.disabled = gal.scrollLeft < 4;
+    next.disabled = gal.scrollLeft > gal.scrollWidth - gal.clientWidth - 4;
+  }
+  prev.addEventListener('click', function () { move(-1); });
+  next.addEventListener('click', function () { move(1); });
+  gal.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+  });
+  gal.addEventListener('scroll', galState, { passive: true });
+  window.addEventListener('resize', galState);
+  galState();
+
+  /* ---------- subtle motion on media and decor only; without GSAP the page is static ---------- */
+  if (window.gsap && window.ScrollTrigger && !reduce) {
+    try {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.to('#progress', { scaleX: 1, ease: 'none',
+        scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+      gsap.fromTo('#heroFrame', { scale: 0.94, borderRadius: 32 }, { scale: 1, borderRadius: 20, ease: 'none',
+        scrollTrigger: { trigger: '#heroFrame', start: 'top 70%', end: 'top 12%', scrub: 0.4 } });
+      gsap.fromTo('#heroVideo', { scale: 1.08 }, { scale: 1, ease: 'none',
+        scrollTrigger: { trigger: '#heroFrame', start: 'top bottom', end: 'bottom top', scrub: 0.4 } });
+      each('.draw', function (el) {
+        gsap.fromTo(el, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+      });
+    } catch (err) { /* stays static */ }
+  }
+})();
+</script>

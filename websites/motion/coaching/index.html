@@ -1,0 +1,509 @@
+<title>Tarini Welkar coaching</title>
+<meta name="claude:search" content="Sample demo website for Tarini Welkar, a fictional business and career coach in Pune and online. A thin route line is drawn on scroll through five stations: Stuck, Clarity, Plan, Action and Growth. Includes three coaching programs with sample rupee prices, a short bio, FAQ and a sample booking form.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout concept: a coach's notebook. Paper page, ink type, one terracotta accent; headline above a clean video frame, then left-aligned asymmetric columns ruled by hairlines, with one thin route line threading five stations. */
+:root{
+  --bg:#f5f0e6;
+  --paper-2:#ebe4d4;
+  --card:#fbf8f2;
+  --fg:#1c1a17;
+  --fg-2:#5a544a;
+  --line:#d8cfbc;
+  --accent:#ab4526;
+  --accent-deep:#8c3519;
+  --on-accent:#fffaf2;
+  --foot-bg:#1c1a17;
+  --foot-fg:#efe8da;
+  --foot-dim:#a9a193;
+  --display:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --body:"Instrument Sans","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:700px){.wrap{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+.lab{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:var(--display);font-weight:400;font-optical-sizing:auto;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,54px);line-height:1.06;letter-spacing:-.02em}
+h2 em,h1 em{font-style:italic;color:var(--accent)}
+section{scroll-margin-top:68px}
+.sec{padding-block:clamp(64px,9vw,120px)}
+.rule{border-top:1px solid var(--line)}
+.sec-head h2{margin-top:14px}
+.sec-head .lede{margin-top:16px;color:var(--fg-2);max-width:44ch}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 15.5px/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);padding:15px 24px;border-radius:999px;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.btn:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--fg)}
+.btn.ghost:hover{background:var(--fg);color:var(--bg)}
+.btn.small{padding:11px 18px;font-size:14.5px}
+
+/* media */
+.frame{position:relative;overflow:hidden;border-radius:14px;background:var(--paper-2);aspect-ratio:4/3}
+.clip{display:block;width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;left:12px;bottom:12px;background:var(--card);color:var(--fg);font-size:12px;font-weight:500;letter-spacing:.02em;line-height:1;padding:8px 12px;border-radius:999px}
+figcaption{margin-top:12px;font-size:14px;color:var(--fg-2)}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+.brand{font-family:var(--display);font-size:21px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;min-width:0}
+.brand i{color:var(--accent)}
+.nav ul{display:none;gap:30px;margin-left:auto;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none;color:var(--fg-2);padding:6px 0}
+.nav ul a:hover{color:var(--fg)}
+.nav .btn{margin-left:auto}
+@media (min-width:760px){.nav ul{display:flex}.nav .btn{margin-left:0}}
+
+/* hero */
+.hero{padding-block:clamp(36px,5vw,64px) clamp(56px,8vw,96px)}
+.hero-top{display:grid;gap:22px}
+.hero h1{font-size:clamp(42px,7vw,92px);line-height:.98;letter-spacing:-.03em;margin-top:16px;font-weight:300}
+.hero-side{min-width:0}
+.hero .sub{font-size:clamp(17px,1.5vw,19px);color:var(--fg-2);max-width:40ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-frame{aspect-ratio:4/5;margin-top:clamp(28px,4vw,44px);border-radius:18px;transform-origin:50% 0}
+.facts{display:grid;margin-top:18px;font-size:14.5px;color:var(--fg-2)}
+.facts li{padding:12px 0;border-bottom:1px solid var(--line);min-width:0}
+.facts b{display:block;font-weight:600;color:var(--fg)}
+@media (min-width:700px){
+  .hero-frame{aspect-ratio:16/9}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+  .facts li{border-bottom:0;border-top:1px solid var(--line);padding:14px 0 0}
+}
+@media (min-width:900px){
+  .hero-top{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:end}
+  .hero-side{padding-bottom:10px}
+}
+
+/* route */
+.route-grid{display:grid;gap:40px}
+.route-media{min-width:0}
+.stations{position:relative;min-width:0}
+.rail,.rail i{position:absolute;left:5px;top:16px;bottom:0;width:1px;background:var(--line)}
+.rail i{left:-.5px;top:0;width:2px;background:var(--accent);transform-origin:50% 0;display:block}
+.station{position:relative;padding:0 0 44px 40px}
+.station::before{content:"";position:absolute;left:0;top:10px;width:11px;height:11px;border-radius:50%;background:var(--accent);border:1.5px solid var(--accent);box-shadow:0 0 0 5px var(--bg);transition:background .3s ease}
+.stations.anim .station:not(.on)::before{background:var(--bg);border-color:var(--line)}
+.station .num{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--fg-2)}
+.station h3{font-size:clamp(30px,3.6vw,42px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 10px}
+.station p{max-width:46ch;color:var(--fg-2)}
+.terminus{padding-bottom:0}
+.terminus::before{border-radius:2px}
+.terminus::after{content:"";position:absolute;left:0;top:30px;bottom:0;width:12px;background:var(--bg)}
+.terminus h3{font-size:clamp(24px,2.6vw,30px);font-style:italic;margin:4px 0 16px}
+@media (min-width:900px){
+  .route-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 88px;grid-template-areas:"head st" "media st";grid-template-rows:auto 1fr}
+  .route .sec-head{grid-area:head}
+  .route-media{grid-area:media;margin-top:44px;align-self:start;position:sticky;top:92px}
+  .stations{grid-area:st;padding-top:8px}
+  .station{padding:0 0 60px 56px}
+  .terminus{padding-bottom:0}
+}
+
+/* programs */
+.programs{background:var(--card)}
+.prog-head{display:grid;gap:14px;margin-bottom:clamp(32px,5vw,56px)}
+@media (min-width:900px){.prog-head{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:end}.prog-head .lede{margin:0 0 6px}}
+.board{display:grid;border-top:1px solid var(--fg)}
+.prog{min-width:0;padding:26px 0 32px;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+.prog .code{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-2)}
+.prog .code i{font-style:normal;color:var(--accent)}
+.prog h3{font-size:34px;line-height:1.05;letter-spacing:-.02em;margin:18px 0 10px}
+.prog .for{color:var(--fg-2);max-width:38ch}
+.prog dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;margin:22px 0 18px;font-size:15.5px}
+.prog dt{color:var(--fg-2)}
+.prog dd{font-weight:500}
+.prog ul{margin-bottom:26px;font-size:15.5px}
+.prog li{padding:9px 0 9px 20px;border-top:1px solid var(--line);position:relative}
+.prog li::before{content:"";position:absolute;left:0;top:20px;width:9px;height:1px;background:var(--accent)}
+.price{margin-top:auto;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.price strong{font-family:var(--display);font-weight:400;font-size:44px;letter-spacing:-.02em;line-height:1}
+.price span{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-2)}
+.fine{margin-top:26px;font-size:14.5px;color:var(--fg-2);max-width:62ch}
+@media (min-width:900px){
+  .board{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .prog{padding:28px 32px 8px;border-bottom:0;border-right:1px solid var(--line)}
+  .prog:first-child{padding-left:0}
+  .prog:last-child{border-right:0;padding-right:0}
+  .prog.main{box-shadow:0 -3px 0 var(--accent)}
+  .prog .for{min-height:4.8em}
+}
+
+/* about */
+.about-grid{display:grid;gap:36px}
+.mono{min-width:0;width:min(100%,380px);aspect-ratio:4/5;background:var(--paper-2);border-radius:14px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;justify-content:space-between}
+.mono .tw{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(120px,17vw,190px);line-height:.8;letter-spacing:-.06em;color:var(--fg)}
+.mono .tw span{color:var(--accent)}
+.mono dl{border-top:1px solid var(--fg);padding-top:14px;font-size:14.5px;display:grid;gap:4px}
+.mono dt{font-weight:600}
+.mono dd{color:var(--fg-2)}
+.about-copy{min-width:0}
+.about-copy h2{margin:14px 0 22px}
+.about-copy p{max-width:54ch}
+.about-copy p+p{margin-top:14px}
+.about-copy .big{font-family:var(--display);font-size:clamp(20px,2vw,24px);line-height:1.4}
+.nots{margin-top:32px;border-top:1px solid var(--line);padding-top:18px;max-width:54ch}
+.nots h3{font-family:var(--body);font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.nots li{color:var(--fg-2);padding:3px 0}
+@media (min-width:900px){.about-grid{grid-template-columns:380px minmax(0,1fr);gap:96px;align-items:start}}
+
+/* faq */
+.faq{background:var(--card)}
+.faq-grid{display:grid;gap:32px}
+@media (min-width:900px){.faq-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:88px}}
+.faq-list{min-width:0;border-bottom:1px solid var(--line)}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;font-family:var(--display);font-size:clamp(19px,2vw,23px);line-height:1.25}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;font-family:var(--body);font-size:22px;font-weight:400;line-height:1;color:var(--accent)}
+details[open] summary::after{content:"\2013"}
+details p{padding:0 40px 22px 0;color:var(--fg-2);max-width:60ch}
+
+/* book */
+.book-grid{display:grid;gap:40px}
+@media (min-width:900px){.book-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:88px;align-items:start}}
+.book-copy{min-width:0}
+.book-copy h2{margin:14px 0 16px}
+.contact{margin-top:30px;font-size:16px;border-bottom:1px solid var(--line)}
+.contact div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding:12px 0}
+.contact dt{color:var(--fg-2);font-size:14.5px;padding-top:1px}
+.contact dd{overflow-wrap:anywhere}
+.book-media{margin-top:32px}
+.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3.2vw,40px)}
+form{display:grid;gap:18px}
+.row{display:grid;gap:18px}
+@media (min-width:560px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.field{display:grid;gap:7px;min-width:0}
+label{font-size:14px;font-weight:600}
+input,select,textarea{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 13px}
+textarea{min-height:110px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:var(--fg-2)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+form .btn{justify-self:start}
+.note{font-size:14px;color:var(--fg-2)}
+#bk-err{color:var(--accent-deep);font-weight:500}
+.done h3{font-size:34px;letter-spacing:-.02em;line-height:1.1;margin:12px 0}
+.done p{margin-bottom:22px;max-width:44ch}
+
+footer{background:var(--foot-bg);color:var(--foot-dim);padding-block:44px 52px;font-size:14.5px}
+footer .wrap{display:grid;gap:22px}
+footer .name{font-family:var(--display);font-size:26px;color:var(--foot-fg);letter-spacing:-.01em}
+footer .legal{display:grid;gap:4px}
+@media (min-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:end}footer .legal{text-align:right}}
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Tarini Welkar, home">Tarini Welkar<i>.</i></a>
+    <ul>
+      <li><a href="#route">The route</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn small" href="#book">Book a call</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <p class="lab">Business &amp; career coaching · Pune and online</p>
+        <h1>Stuck is a station, <em>not the last stop.</em></h1>
+      </div>
+      <div class="hero-side">
+        <p class="sub">I'm Tarini. I help working professionals and small business owners work out where they want to go next, and what to do on Monday about it.</p>
+        <div class="cta">
+          <a class="btn" href="#book">Book a first conversation</a>
+          <a class="btn ghost" href="#route">See the route</a>
+        </div>
+      </div>
+    </div>
+    <div class="frame hero-frame" id="heroFrame">
+      <video class="clip" id="heroVideo" muted loop playsinline preload="metadata" poster="media/hero.jpg" aria-label="Close-up of a hand writing in a spiral notebook"><source src="media/hero.mp4" type="video/mp4"></video>
+      <span class="chip">Stock footage for illustration.</span>
+    </div>
+    <ul class="facts">
+      <li><b>One-on-one sessions</b>No groups, no batches</li>
+      <li><b>English and Hindi</b>Whichever you think in</li>
+      <li><b>Video or in person</b>Pune on weekdays, online everywhere</li>
+    </ul>
+  </div>
+</section>
+
+<section class="route sec rule" id="route">
+  <div class="wrap route-grid">
+    <div class="sec-head">
+      <p class="lab">The route</p>
+      <h2>Five stations. Board at <em>any of them.</em></h2>
+      <p class="lede">Most people arrive somewhere in the middle. We find where you are, then move one station at a time.</p>
+    </div>
+    <figure class="route-media">
+      <div class="frame"><video class="clip par" muted loop playsinline preload="metadata" poster="media/plan.jpg" aria-label="Hands holding a tablet over printed charts on a desk"><source src="media/plan.mp4" type="video/mp4"></video></div>
+      <figcaption>The plan fits on one page, with dates on it. Stock footage for illustration.</figcaption>
+    </figure>
+    <ol class="stations" id="stations">
+      <li class="rail" aria-hidden="true"><i id="railFill"></i></li>
+      <li class="station"><p class="num">01</p><h3>Stuck</h3>
+        <p>The job is fine on paper, or the business is busy but going nowhere. We start by saying out loud what is not working, without fixing it yet.</p></li>
+      <li class="station"><p class="num">02</p><h3>Clarity</h3>
+        <p>We separate what you want from what you think you should want. You leave with a short written statement of the direction you are choosing.</p></li>
+      <li class="station"><p class="num">03</p><h3>Plan</h3>
+        <p>The direction becomes a one-page plan with dates, money and people on it. If a step does not fit your real week, it comes off the page.</p></li>
+      <li class="station"><p class="num">04</p><h3>Action</h3>
+        <p>You do the work between sessions: the conversation, the application, the price change. We review what happened and adjust the next step.</p></li>
+      <li class="station"><p class="num">05</p><h3>Growth</h3>
+        <p>The new routine starts to hold without me. We set a simple review habit so you can keep correcting course on your own.</p></li>
+      <li class="station terminus"><p class="num">NEXT STOP</p><h3>A 30-minute first conversation.</h3>
+        <a class="btn small" href="#book">Pick a time</a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="programs sec rule" id="programs">
+  <div class="wrap">
+    <div class="sec-head prog-head">
+      <div><p class="lab">Programs</p><h2>Three ways to travel.</h2></div>
+      <p class="lede">Choose by how far you want to go right now. All prices shown are sample figures for this demo.</p>
+    </div>
+    <div class="board">
+      <article class="prog">
+        <p class="code"><span>Line A</span><i>Short hop</i></p>
+        <h3>Clarity Sprint</h3>
+        <p class="for">For one decision you keep postponing: stay or switch, hire or wait.</p>
+        <dl><dt>Duration</dt><dd>2 weeks</dd><dt>Sessions</dt><dd>2 × 75 minutes</dd></dl>
+        <ul><li>A pre-session question sheet</li><li>Options mapped on one page</li><li>Written summary after each session</li></ul>
+        <p class="price"><strong>₹6,500</strong><span>Sample price</span></p>
+      </article>
+      <article class="prog main">
+        <p class="code"><span>Line B</span><i>Full route</i></p>
+        <h3>Career Route</h3>
+        <p class="for">For professionals planning a role change, a return to work or a move into leading people.</p>
+        <dl><dt>Duration</dt><dd>8 weeks</dd><dt>Sessions</dt><dd>6 × 60 minutes</dd></dl>
+        <ul><li>All five stations, at your pace</li><li>One-page plan with dates</li><li>Practice for hard conversations</li><li>Short check-ins by message between sessions</li></ul>
+        <p class="price"><strong>₹24,000</strong><span>Sample price</span></p>
+      </article>
+      <article class="prog">
+        <p class="code"><span>Line C</span><i>Owner's desk</i></p>
+        <h3>Business Desk</h3>
+        <p class="for">For owners of small businesses who do everything themselves and want that to change.</p>
+        <dl><dt>Duration</dt><dd>12 weeks</dd><dt>Sessions</dt><dd>8 × 75 minutes</dd></dl>
+        <ul><li>Review of where your week goes</li><li>Pricing and delegation worksheets</li><li>A 90-day plan you write yourself</li><li>One mid-way review with a partner or manager, if you want</li></ul>
+        <p class="price"><strong>₹48,000</strong><span>Sample price</span></p>
+      </article>
+    </div>
+    <p class="fine">Coaching supports your decisions. It does not promise a specific job, salary or business result, and nobody honest can.</p>
+  </div>
+</section>
+
+<section class="sec rule" id="about">
+  <div class="wrap about-grid">
+    <div class="mono">
+      <p class="tw" aria-hidden="true">T<span>w</span></p>
+      <dl><dt>Tarini Welkar</dt><dd>Business &amp; career coach · Pune</dd></dl>
+    </div>
+    <div class="about-copy">
+      <p class="lab">About</p>
+      <h2>A coach who asks, then <em>waits for the answer.</em></h2>
+      <p class="big">I'm Tarini Welkar. I work one-on-one with mid-career professionals and people running small businesses, from a quiet room in Pune or over video.</p>
+      <p>My sessions are conversations with homework, not lectures. I will not tell you what to do with your life. I will help you put your options on paper, test them against your real week, and take the next step.</p>
+      <p>I keep the practice small on purpose, so I can read your notes before every session.</p>
+      <div class="nots">
+        <h3>What this is not</h3>
+        <ul>
+          <li>Not therapy or medical advice.</li>
+          <li>Not a placement or recruitment service.</li>
+          <li>Not a promise of a promotion or a number.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq sec rule" id="faq">
+  <div class="wrap faq-grid">
+    <div class="sec-head">
+      <p class="lab">FAQ</p>
+      <h2>Before you board.</h2>
+      <p class="lede">Five questions people usually ask on the first call.</p>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>What happens in the first conversation?</summary>
+        <p>It is 30 minutes. You tell me what is going on, I ask a few questions, and we decide together whether coaching is the right kind of help. There is no pitch at the end.</p>
+      </details>
+      <details>
+        <summary>How is coaching different from mentoring or therapy?</summary>
+        <p>A mentor shares their own path. A therapist works with mental health. A coach helps you think clearly and act on your own decisions. If I feel another kind of help suits you better, I will say so.</p>
+      </details>
+      <details>
+        <summary>Do you work with people outside Pune?</summary>
+        <p>Yes. Most sessions happen over video. In-person sessions are available in Pune on weekdays.</p>
+      </details>
+      <details>
+        <summary>What do I need to do between sessions?</summary>
+        <p>Usually one or two small tasks: a conversation, a draft, a number to find out. Plan for about an hour a week. The work between sessions is where most of the change happens.</p>
+      </details>
+      <details>
+        <summary>Can I pause or stop a program?</summary>
+        <p>Yes. Life happens. You can pause a program once and pick it up later. If you want to stop, tell me and we close with a summary session.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sec rule" id="book">
+  <div class="wrap book-grid">
+    <div class="book-copy">
+      <p class="lab">Book</p>
+      <h2>Start with <em>thirty minutes.</em></h2>
+      <p class="lede">Tell me a little about where you are. I will reply with two or three time options.</p>
+      <dl class="contact">
+        <div><dt>Email</dt><dd>hello@tariniwelkar.example (sample)</dd></div>
+        <div><dt>Phone</dt><dd>+91 00000 00000 (sample)</dd></div>
+        <div><dt>Hours</dt><dd>Monday to Friday, 10 am to 7 pm IST</dd></div>
+        <div><dt>Place</dt><dd>Pune, and online everywhere</dd></div>
+      </dl>
+      <figure class="book-media">
+        <div class="frame"><video class="clip par" muted loop playsinline preload="metadata" poster="media/laptop.jpg" aria-label="Hands typing on a laptop"><source src="media/laptop.mp4" type="video/mp4"></video></div>
+        <figcaption>Most sessions happen over video. Stock footage for illustration.</figcaption>
+      </figure>
+    </div>
+    <div class="card">
+      <form id="bk-form" novalidate>
+        <div class="row">
+          <div class="field"><label for="bk-name">Your name</label><input id="bk-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="bk-email">Email</label><input id="bk-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="bk-goal">What brings you here?</label>
+            <select id="bk-goal" name="goal">
+              <option>I feel stuck in my current role</option>
+              <option>I'm planning a career change</option>
+              <option>I'm returning to work after a break</option>
+              <option>I'm stepping into a leadership role</option>
+              <option>I run a business and want to grow it</option>
+              <option>Something else</option>
+            </select></div>
+          <div class="field"><label for="bk-time">Preferred time</label>
+            <select id="bk-time" name="time">
+              <option>Weekday mornings</option>
+              <option>Weekday afternoons</option>
+              <option>Weekday evenings</option>
+              <option>Saturday morning</option>
+            </select></div>
+        </div>
+        <div class="field"><label for="bk-msg">Anything you'd like me to know (optional)</label><textarea id="bk-msg" name="message"></textarea></div>
+        <p class="note" id="bk-err" role="alert" hidden>Please add your name and a valid email so I can reply.</p>
+        <button class="btn" type="submit">Request a conversation</button>
+        <p class="note">Sample form for this demo. Nothing is sent or stored.</p>
+      </form>
+      <div class="done" id="bk-done" role="status" tabindex="-1" hidden>
+        <p class="lab">Request noted</p>
+        <h3 id="bk-done-title">Thanks.</h3>
+        <p id="bk-done-text"></p>
+        <button class="btn ghost small" type="button" id="bk-again">Fill the form again</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="name">Tarini Welkar</p>
+      <p>Business &amp; career coaching · Pune and online</p>
+    </div>
+    <div class="legal">
+      <p>Stock footage for illustration.</p>
+      <p>Sample website by GrowZone Media. Details are illustrative.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* clips: play when at least 25% visible, pause otherwise; posters only for reduced motion */
+  var clips = Array.prototype.slice.call(document.querySelectorAll('video.clip'));
+  if(!reduced && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var v = en.target;
+        v._vis = en.isIntersecting && en.intersectionRatio >= 0.25;
+        if(v._vis && !document.hidden){ var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+        else v.pause();
+      });
+    }, {threshold:[0, 0.25, 0.5]});
+    clips.forEach(function(v){ io.observe(v); });
+    document.addEventListener('visibilitychange', function(){
+      clips.forEach(function(v){
+        if(document.hidden) v.pause();
+        else if(v._vis){ var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+      });
+    });
+  }
+
+  /* booking form */
+  var form = document.getElementById('bk-form'), done = document.getElementById('bk-done'), err = document.getElementById('bk-err');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nameEl = document.getElementById('bk-name'), email = document.getElementById('bk-email');
+    var name = nameEl.value.trim();
+    if(!name || !email.value.trim() || !email.checkValidity()){
+      err.hidden = false;
+      (name ? email : nameEl).focus();
+      return;
+    }
+    err.hidden = true;
+    document.getElementById('bk-done-title').textContent = 'Thanks, ' + name + '.';
+    document.getElementById('bk-done-text').textContent = 'This is a sample form — nothing was sent. On a live site, Tarini would reply with time options for ' + document.getElementById('bk-time').value.toLowerCase() + '.';
+    form.hidden = true; done.hidden = false;
+    done.focus({preventScroll:true});
+  });
+  document.getElementById('bk-again').addEventListener('click', function(){
+    done.hidden = true; form.hidden = false; form.reset();
+    document.getElementById('bk-name').focus({preventScroll:true});
+  });
+
+  /* motion: media and the route line only; the page is complete without it */
+  if(!window.gsap || !window.ScrollTrigger || reduced) return;
+  try{
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.fromTo('#heroFrame', {scale:0.94, borderRadius:30}, {scale:1, borderRadius:14, ease:'none',
+      scrollTrigger:{trigger:'#heroFrame', start:'top 95%', end:'top 22%', scrub:true}});
+    gsap.utils.toArray('.clip.par').forEach(function(v){
+      gsap.fromTo(v, {yPercent:-5, scale:1.12}, {yPercent:5, scale:1.12, ease:'none',
+        scrollTrigger:{trigger:v.parentNode, start:'top bottom', end:'bottom top', scrub:true}});
+    });
+    var box = document.getElementById('stations');
+    box.classList.add('anim');
+    gsap.fromTo('#railFill', {scaleY:0}, {scaleY:1, ease:'none',
+      scrollTrigger:{trigger:box, start:'top 62%', end:'bottom 62%', scrub:0.4}});
+    gsap.utils.toArray('#stations .station').forEach(function(s){
+      ScrollTrigger.create({trigger:s, start:'top 62%',
+        onEnter:function(){ s.classList.add('on'); },
+        onLeaveBack:function(){ s.classList.remove('on'); }});
+    });
+  }catch(e){
+    var b = document.getElementById('stations'); if(b) b.classList.remove('anim');
+  }
+})();
+</script>

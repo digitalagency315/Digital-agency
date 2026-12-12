@@ -1,0 +1,620 @@
+<title>Chaunk Darwaza restaurant</title>
+<meta name="claude:search" content="Sample website for Chaunk Darwaza, a fictional Indian thali restaurant in Indore. It is laid out like a printed menu card with a kitchen video, six signature dishes, a tabbed menu with veg and non-veg marks and rupee prices, opening hours, address and a table reservation form. All details are illustrative.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+/* Layout concept: a printed menu card on ivory stock. Double rules open each section, small-caps labels sit in a narrow left margin column, prices hang off dotted leaders, and clean kitchen video sits in plain rounded frames. */
+:root{
+  --bg:#f5f0e3; --card:#fbf8ef; --fg:#1d1511; --soft:#5b4f46; --line:#1d151133; --hair:#1d15111f;
+  --accent:#a8281c; --accent-ink:#fffaf0; --frame:#e4dcc8;
+  --veg:#1f7a36; --nonveg:#8a3d1d; --foot:#1d1511; --foot-fg:#efe7d6; --foot-soft:#b9ad9b;
+  --display:"Bodoni Moda","Bodoni 72","Didot","Playfair Display",Georgia,"Times New Roman",serif;
+  --body:"Instrument Sans","Helvetica Neue","Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1200px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:760px){.wrap{padding-left:max(36px,env(safe-area-inset-left,0px));padding-right:max(36px,env(safe-area-inset-right,0px))}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.caps{font-size:.74rem;line-height:1.4;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.num{font-variant-numeric:tabular-nums lining-nums}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.06;letter-spacing:-.01em;text-wrap:balance}
+h2 i,h1 i{font-style:italic;font-weight:400;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 .78rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:1.25em 1.7em;border:1px solid var(--fg);border-radius:2px;background:var(--fg);color:var(--bg);text-decoration:none;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--fg)}
+.btn.ghost:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.stock{font-size:.82rem;color:var(--soft)}
+
+.progress{position:fixed;left:0;top:0;z-index:40;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
+.brand{font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+.brand i{color:var(--accent);font-weight:500}
+.nav nav{margin-left:auto}
+.nav ul{display:flex;gap:30px}
+.nav ul a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+.nav ul a:hover{border-color:var(--accent);color:var(--accent)}
+.nav .btn{padding:1em 1.3em}
+@media (max-width:719px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero .wrap{padding-block:clamp(22px,3.4vw,40px) clamp(48px,7vw,88px)}
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-bottom:12px;border-bottom:3px double var(--fg);color:var(--soft)}
+.mast span:first-child{color:var(--accent)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7.4fr) minmax(0,4.6fr);gap:20px 56px;align-items:end;padding-block:clamp(24px,3.6vw,44px) clamp(26px,3.4vw,40px)}
+.hero-grid>*{min-width:0}
+.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(2.75rem,7.3vw,6rem);line-height:.98;letter-spacing:-.018em;text-wrap:balance}
+.hero .sub{font-size:1.06rem;color:var(--soft);max-width:30em}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-width:899px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.frame{position:relative;overflow:hidden;border-radius:10px;background:var(--frame)}
+.frame .clip{display:block;width:100%;height:100%;object-fit:cover}
+.hero-frame{aspect-ratio:16/9;border-radius:14px;transform-origin:50% 0;will-change:transform}
+@media (max-width:699px){.hero-frame{aspect-ratio:4/5}}
+.pill{position:absolute;left:14px;bottom:14px;background:var(--card);color:var(--fg);padding:.6em 1em;border-radius:999px;max-width:calc(100% - 28px)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(22px,3vw,34px);border-block:1px solid var(--line)}
+.facts li{padding:16px 0 16px 22px;border-left:1px solid var(--line);min-width:0}
+.facts li:first-child{padding-left:0;border-left:0}
+.facts .caps{display:block;color:var(--soft);margin-bottom:4px}
+.facts b{font-family:var(--display);font-weight:500;font-size:clamp(1.15rem,2.1vw,1.55rem);line-height:1.2}
+@media (max-width:599px){.facts{grid-template-columns:minmax(0,1fr)}.facts li{padding:12px 0;border-left:0;border-top:1px solid var(--hair);display:flex;justify-content:space-between;align-items:baseline;gap:16px}.facts li:first-child{border-top:0}.facts .caps{margin:0}}
+
+/* section frame: label in the margin, content beside */
+.sec{padding-block:clamp(56px,8vw,104px);scroll-margin-top:64px}
+.sec-head{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,9.6fr);gap:10px 40px;padding-top:18px;border-top:3px double var(--fg);margin-bottom:clamp(26px,3.6vw,44px)}
+.sec-head>*{min-width:0}
+.sec-head .caps{color:var(--accent);padding-top:.7em}
+.sec-head .lead{color:var(--soft);max-width:36em;margin-top:14px}
+@media (max-width:799px){.sec-head{grid-template-columns:minmax(0,1fr)}.sec-head .caps{padding-top:0}}
+
+/* signature dishes */
+.sig{padding-bottom:clamp(40px,5vw,64px)}
+.sig-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sig-row>div:first-child{min-width:0;flex:1 1 320px}
+.arrows{display:flex;gap:8px}
+.arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s}
+.arrow:hover{background:var(--fg);color:var(--bg)}
+.arrow svg{width:18px;height:18px}
+.scroller{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-bottom:18px;
+  --gut:max(16px,env(safe-area-inset-left,0px));scroll-padding-left:var(--gut);padding-left:var(--gut);padding-right:var(--gut)}
+@media (min-width:760px){.scroller{--gut:max(36px,calc((100vw - 1200px)/2 + 36px))}}
+.dish{flex:0 0 min(78vw,300px);scroll-snap-align:start;display:flex;flex-direction:column;min-width:0;padding:22px 26px 6px 0;margin-right:26px;border-top:1px solid var(--fg);border-right:1px solid var(--hair);min-height:280px}
+.dish:last-child{border-right:0;margin-right:0}
+.dish .no{display:flex;justify-content:space-between;align-items:center;color:var(--soft)}
+.dish h3{font-family:var(--display);font-weight:500;font-size:1.85rem;line-height:1.08;letter-spacing:-.005em;margin-block:34px 12px;text-wrap:balance}
+.dish p.d{color:var(--soft);font-size:.97rem;flex:1}
+.dish .tail{display:flex;align-items:baseline;gap:10px;margin-top:22px}
+.dish .tail .caps{color:var(--soft)}
+.leader{flex:1 1 16px;min-width:16px;border-bottom:1.5px dotted var(--soft);transform:translateY(-.28em);opacity:.7}
+.price{font-weight:600;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.dish .price{font-size:1.2rem;color:var(--accent)}
+
+/* veg / non-veg mark */
+.mark{position:relative;flex:none;display:inline-grid;place-items:center;width:15px;height:15px;border:1.5px solid var(--veg);background:var(--card);border-radius:1px}
+.mark::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--veg)}
+.mark.nv{border-color:var(--nonveg)}
+.mark.nv::after{background:var(--nonveg)}
+
+/* kitchen media row */
+.kitchen{padding-top:clamp(40px,5vw,64px)}
+.media-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3.5fr) minmax(0,3.5fr);gap:28px;align-items:start}
+.media-row figure{min-width:0}
+.media-row .frame{aspect-ratio:4/5}
+.media-row figure:first-child .frame{aspect-ratio:5/4.6}
+.media-row figure:nth-child(2){margin-top:72px}
+.media-row figcaption{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
+.media-row figcaption .caps{color:var(--accent);padding-top:.25em}
+.media-row figcaption p{font-size:.97rem;color:var(--soft)}
+.media-row figcaption b{display:block;font-family:var(--display);font-weight:500;font-size:1.3rem;line-height:1.2;color:var(--fg)}
+.kitchen .stock{margin-top:22px}
+@media (max-width:799px){
+  .media-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+  .media-row figure:first-child{grid-column:1/-1}
+  .media-row figure:first-child .frame{aspect-ratio:4/3}
+  .media-row figure:nth-child(2){margin-top:0}
+  .media-row figure:nth-child(n+2) figcaption{grid-template-columns:minmax(0,1fr)}
+}
+
+/* menu card */
+.menu-card{background:var(--card);border:1px solid var(--fg);outline:1px solid var(--fg);outline-offset:-7px;padding:clamp(30px,5vw,64px) clamp(24px,5vw,64px)}
+.menu-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px;text-align:left;margin-bottom:26px}
+.menu-top>div{min-width:0;flex:1 1 300px}
+.menu-top .caps{color:var(--accent);margin-bottom:10px}
+.legend{display:flex;gap:18px;font-size:.9rem;color:var(--soft);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.tabs{display:flex;gap:clamp(18px,3vw,36px);overflow-x:auto;border-block:1px solid var(--fg);scrollbar-width:none;padding-inline:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;font:600 .76rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;padding:1.35em 0 1.25em;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--soft);cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab:focus-visible{outline-offset:-3px}
+.panel{padding-top:12px}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(36px,6vw,80px)}
+@media (max-width:820px){.items{grid-template-columns:minmax(0,1fr)}}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;padding-block:17px;border-bottom:1px solid var(--hair);align-items:start}
+.item .mark{margin-top:.52em}
+.item .row{display:flex;align-items:baseline;gap:10px}
+.item h3{font-family:var(--display);font-weight:500;font-size:1.3rem;line-height:1.25;min-width:0}
+.item p{font-size:.94rem;color:var(--soft);margin-top:2px;max-width:34em}
+.item .price{font-size:1.02rem}
+.menu-foot{margin-top:24px;font-size:.86rem;color:var(--soft)}
+
+/* visit */
+.visit-grid{display:grid;grid-template-columns:minmax(0,6.6fr) minmax(0,5.4fr);gap:36px 64px;align-items:start}
+.visit-grid>*{min-width:0}
+@media (max-width:860px){.visit-grid{grid-template-columns:minmax(0,1fr)}}
+.visit h3{font-family:var(--display);font-weight:500;font-size:1.5rem;line-height:1.2;margin-bottom:8px}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums lining-nums;border-top:1px solid var(--fg)}
+.hours th,.hours td{text-align:left;padding:14px 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}
+.hours th{font-weight:600;padding-right:16px;width:44%}
+.hours td{color:var(--soft)}
+.hours tr.closed td{color:var(--accent);font-weight:600}
+.note{font-size:.9rem;color:var(--soft);margin-top:12px}
+.addr{margin-top:44px}
+.addr .big{font-size:1.1rem;line-height:1.55;border-top:1px solid var(--fg);padding-top:14px}
+.addr .way{color:var(--soft);margin-top:12px;max-width:34em}
+.addr dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.addr dt{color:var(--soft);padding-top:.25em}
+.addr dd{overflow-wrap:anywhere}
+.visit figure .frame{aspect-ratio:4/5}
+@media (max-width:860px){.visit figure .frame{aspect-ratio:4/3}}
+.visit figcaption{margin-top:12px}
+
+/* reserve */
+.reserve{background:var(--card);border-top:1px solid var(--line)}
+.res-grid{display:grid;grid-template-columns:minmax(0,4.6fr) minmax(0,7.4fr);gap:36px 72px;align-items:start}
+.res-grid>*{min-width:0}
+@media (max-width:860px){.res-grid{grid-template-columns:minmax(0,1fr)}}
+.res-copy{padding-top:18px;border-top:3px double var(--fg)}
+.res-copy .caps{color:var(--accent);margin-bottom:14px}
+.res-copy p.t{color:var(--soft);margin-top:14px;max-width:28em}
+form,.done{padding-top:22px;border-top:1px solid var(--fg)}
+form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+@media (max-width:520px){form .row{grid-template-columns:minmax(0,1fr)}}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:22px;min-width:0}
+label{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--soft)}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-bottom-color:var(--fg);border-radius:2px;padding:.72em .8em;width:100%;min-width:0;min-height:48px}
+textarea{resize:vertical;min-height:92px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:1px}
+.hint{font-size:.88rem;color:var(--soft);margin-top:14px}
+#res-error{color:var(--accent);font-weight:600;margin:0 0 16px}
+.done h3{font-family:var(--display);font-weight:500;font-size:2.1rem;line-height:1.1;margin-bottom:12px}
+.done p{margin-bottom:8px;max-width:34em}
+.done p+p{color:var(--soft)}
+.done .btn{margin-top:14px}
+
+footer{background:var(--foot);color:var(--foot-fg);padding-block:44px 40px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;align-items:end}
+footer strong{display:block;font-family:var(--display);font-weight:500;font-size:1.9rem;line-height:1.1;margin-bottom:8px}
+footer p{color:var(--foot-soft);font-size:.92rem}
+footer .r{text-align:right}
+@media (max-width:699px){footer .wrap{grid-template-columns:minmax(0,1fr)}footer .r{text-align:left}}
+</style>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Chaunk <i>Darwaza</i></a>
+    <nav aria-label="Main">
+      <ul class="caps">
+        <li><a href="#dishes">Dishes</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#reserve">Reserve</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="wrap">
+    <p class="mast caps"><span>Thali room · Old Indore</span><span class="num">Lunch &amp; dinner · Closed Mondays</span></p>
+    <div class="hero-grid">
+      <h1>Garam thali, <i>seedha</i> chulhe se.</h1>
+      <div>
+        <p class="sub">Five katoris, hand-rolled roti and rice that arrives steaming. The tempering is done at your table side, so you hear the chaunk before you taste it.</p>
+        <div class="cta">
+          <a class="btn" href="#reserve">Reserve a table</a>
+          <a class="btn ghost" href="#menu">See the menu</a>
+        </div>
+      </div>
+    </div>
+    <div class="frame hero-frame" id="heroFrame">
+      <video class="clip" id="heroVideo" muted loop playsinline preload="metadata" poster="media/hero.jpg" aria-label="Koftas simmering in red gravy, stirred with a spoon"><source src="media/hero.mp4" type="video/mp4"></video>
+      <span class="pill caps">Stock footage for illustration</span>
+    </div>
+    <ul class="facts">
+      <li><span class="caps">Lunch</span><b class="num">12:00 to 3:30</b></li>
+      <li><span class="caps">Dinner</span><b class="num">7:00 to 11:00</b></li>
+      <li><span class="caps">Mondays</span><b>Closed</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sig" id="dishes" aria-labelledby="sig-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="caps">Signature plates</p>
+      <div class="sig-row">
+        <div>
+          <h2 id="sig-h">Six plates the kitchen is <i>known for</i></h2>
+          <p class="lead">Swipe sideways, or use the arrows.</p>
+        </div>
+        <div class="arrows">
+          <button class="arrow" type="button" id="sig-prev" aria-label="Previous dishes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="arrow" type="button" id="sig-next" aria-label="Next dishes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="scroller" id="sig-scroller" tabindex="0" aria-label="Signature dishes, scroll sideways">
+    <li class="dish">
+      <p class="no caps num"><span>No. 01</span><span class="mark"><span class="vh">Veg</span></span></p>
+      <h3>Darwaza Dal</h3>
+      <p class="d">Whole black urad simmered overnight on coals, finished with white butter and a ghee chaunk.</p>
+      <p class="tail"><span class="caps">Katori</span><span class="leader" aria-hidden="true"></span><span class="price">₹320</span></p>
+    </li>
+    <li class="dish">
+      <p class="no caps num"><span>No. 02</span><span class="mark"><span class="vh">Veg</span></span></p>
+      <h3>Sarafa Paneer Tikka</h3>
+      <p class="d">Thick paneer in hung curd and kasuri methi, charred in the tandoor. Mint chutney on the side.</p>
+      <p class="tail"><span class="caps">Tandoor</span><span class="leader" aria-hidden="true"></span><span class="price">₹360</span></p>
+    </li>
+    <li class="dish">
+      <p class="no caps num"><span>No. 03</span><span class="mark nv"><span class="vh">Non-veg</span></span></p>
+      <h3>Dum Gosht Biryani</h3>
+      <p class="d">Long-grain rice and mutton sealed under dough and cooked on dum. Served with burani raita.</p>
+      <p class="tail"><span class="caps">Handi</span><span class="leader" aria-hidden="true"></span><span class="price">₹480</span></p>
+    </li>
+    <li class="dish">
+      <p class="no caps num"><span>No. 04</span><span class="mark nv"><span class="vh">Non-veg</span></span></p>
+      <h3>Kokum Fish Curry</h3>
+      <p class="d">River fish in a sour kokum and coconut gravy, tempered with mustard seed and curry leaf.</p>
+      <p class="tail"><span class="caps">Curry</span><span class="leader" aria-hidden="true"></span><span class="price">₹520</span></p>
+    </li>
+    <li class="dish">
+      <p class="no caps num"><span>No. 05</span><span class="mark"><span class="vh">Veg</span></span></p>
+      <h3>Bharwan Baingan</h3>
+      <p class="d">Baby brinjal stuffed with peanut, sesame and jaggery masala, slow-cooked in its own steam.</p>
+      <p class="tail"><span class="caps">Sabzi</span><span class="leader" aria-hidden="true"></span><span class="price">₹290</span></p>
+    </li>
+    <li class="dish">
+      <p class="no caps num"><span>No. 06</span><span class="mark"><span class="vh">Veg</span></span></p>
+      <h3>Kesar Phirni</h3>
+      <p class="d">Ground rice and milk set in a clay bowl, with saffron strands and crushed pistachio.</p>
+      <p class="tail"><span class="caps">Meetha</span><span class="leader" aria-hidden="true"></span><span class="price">₹180</span></p>
+    </li>
+  </ul>
+</section>
+
+<section class="sec kitchen" id="kitchen" aria-labelledby="kit-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="caps">From the kitchen</p>
+      <div>
+        <h2 id="kit-h">Made by hand, <i>cooked to order</i></h2>
+        <p class="lead">Nothing on the thali comes out of a packet. The atta is kneaded in-house, vegetables are cut for each service, and every gravy starts from a fresh masala.</p>
+      </div>
+    </div>
+    <div class="media-row">
+      <figure>
+        <div class="frame" data-par><video class="clip" muted loop playsinline preload="metadata" poster="media/dough.jpg" aria-label="Hands kneading dough"><source src="media/dough.mp4" type="video/mp4"></video></div>
+        <figcaption><span class="caps">i.</span><p><b>Atta</b>Kneaded by hand before lunch and again before dinner, for phulka, missi roti and naan.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="frame" data-par><video class="clip" muted loop playsinline preload="metadata" poster="media/vegetables.jpg" aria-label="Fresh vegetables on a wooden board"><source src="media/vegetables.mp4" type="video/mp4"></video></div>
+        <figcaption><span class="caps">ii.</span><p><b>Sabzi</b>Two seasonal vegetables go on the thali, so the sabzi changes with the mandi.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="frame" data-par><video class="clip" muted loop playsinline preload="metadata" poster="media/tomato.jpg" aria-label="A knife slicing a tomato"><source src="media/tomato.mp4" type="video/mp4"></video></div>
+        <figcaption><span class="caps">iii.</span><p><b>Masala</b>Onion, tomato and whole spices, cut and ground for each batch.</p></figcaption>
+      </figure>
+    </div>
+    <p class="stock">Stock footage for illustration.</p>
+  </div>
+</section>
+
+<section class="sec menu" id="menu" aria-labelledby="menu-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="menu-card">
+      <div class="menu-top">
+        <div>
+          <p class="caps">The menu card</p>
+          <h2 id="menu-h">Order by the katori, or take the <i>whole thali</i></h2>
+        </div>
+        <p class="legend"><span><span class="mark" aria-hidden="true"></span>Veg</span><span><span class="mark nv" aria-hidden="true"></span>Non-veg</span></p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Menu sections" id="menu-tabs">
+        <button class="tab" role="tab" type="button" id="tab-starters" aria-controls="panel-starters" aria-selected="true">Starters</button>
+        <button class="tab" role="tab" type="button" id="tab-mains" aria-controls="panel-mains" aria-selected="false" tabindex="-1">Mains</button>
+        <button class="tab" role="tab" type="button" id="tab-breads" aria-controls="panel-breads" aria-selected="false" tabindex="-1">Breads &amp; Rice</button>
+        <button class="tab" role="tab" type="button" id="tab-desserts" aria-controls="panel-desserts" aria-selected="false" tabindex="-1">Desserts</button>
+        <button class="tab" role="tab" type="button" id="tab-drinks" aria-controls="panel-drinks" aria-selected="false" tabindex="-1">Drinks</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-starters" aria-labelledby="tab-starters" tabindex="0">
+        <ul class="items">
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Sarafa Paneer Tikka</h3><span class="leader" aria-hidden="true"></span><span class="price">₹360</span></div><p>Tandoor-charred paneer, mint chutney.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Bhutte ka Kees</h3><span class="leader" aria-hidden="true"></span><span class="price">₹210</span></div><p>Grated corn cooked in milk with mustard and green chilli.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Dahi ke Kebab</h3><span class="leader" aria-hidden="true"></span><span class="price">₹280</span></div><p>Hung curd patties, crisp outside, soft inside.</p></div></li>
+          <li class="item"><span class="mark nv"><span class="vh">Non-veg</span></span><div><div class="row"><h3>Murgh Malai Seekh</h3><span class="leader" aria-hidden="true"></span><span class="price">₹390</span></div><p>Minced chicken with cream and cardamom, off the skewer.</p></div></li>
+          <li class="item"><span class="mark nv"><span class="vh">Non-veg</span></span><div><div class="row"><h3>Ajwaini Fish Tikka</h3><span class="leader" aria-hidden="true"></span><span class="price">₹440</span></div><p>Boneless fish in carom seed and mustard oil marinade.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Garadu Chaat</h3><span class="leader" aria-hidden="true"></span><span class="price">₹190</span></div><p>Fried winter yam with lime and house jeeravan masala.</p></div></li>
+        </ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-mains" aria-labelledby="tab-mains" tabindex="0" hidden>
+        <ul class="items">
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Chaunk Thali</h3><span class="leader" aria-hidden="true"></span><span class="price">₹449</span></div><p>Dal, two sabzi, raita, rice, two roti, papad and one sweet.</p></div></li>
+          <li class="item"><span class="mark nv"><span class="vh">Non-veg</span></span><div><div class="row"><h3>Shikari Thali</h3><span class="leader" aria-hidden="true"></span><span class="price">₹599</span></div><p>The Chaunk Thali with mutton curry in place of one sabzi.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Darwaza Dal</h3><span class="leader" aria-hidden="true"></span><span class="price">₹320</span></div><p>Black urad cooked overnight, white butter on top.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Bharwan Baingan</h3><span class="leader" aria-hidden="true"></span><span class="price">₹290</span></div><p>Stuffed baby brinjal in peanut and sesame masala.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Palak Paneer</h3><span class="leader" aria-hidden="true"></span><span class="price">₹330</span></div><p>Fresh spinach, soft paneer, garlic tempering.</p></div></li>
+          <li class="item"><span class="mark nv"><span class="vh">Non-veg</span></span><div><div class="row"><h3>Kokum Fish Curry</h3><span class="leader" aria-hidden="true"></span><span class="price">₹520</span></div><p>Sour kokum and coconut gravy with curry leaf.</p></div></li>
+          <li class="item"><span class="mark nv"><span class="vh">Non-veg</span></span><div><div class="row"><h3>Dhaba Chicken Curry</h3><span class="leader" aria-hidden="true"></span><span class="price">₹410</span></div><p>On-the-bone chicken in onion and tomato masala.</p></div></li>
+          <li class="item"><span class="mark nv"><span class="vh">Non-veg</span></span><div><div class="row"><h3>Laal Maas</h3><span class="leader" aria-hidden="true"></span><span class="price">₹560</span></div><p>Mutton with dried red chilli and smoked ghee. Spicy.</p></div></li>
+        </ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-breads" aria-labelledby="tab-breads" tabindex="0" hidden>
+        <ul class="items">
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Phulka Roti</h3><span class="leader" aria-hidden="true"></span><span class="price">₹30</span></div><p>Whole wheat, puffed on open flame, with ghee.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Butter Naan</h3><span class="leader" aria-hidden="true"></span><span class="price">₹70</span></div><p>Tandoor-baked, brushed with butter.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Missi Roti</h3><span class="leader" aria-hidden="true"></span><span class="price">₹60</span></div><p>Besan and wheat with ajwain and onion.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Jeera Rice</h3><span class="leader" aria-hidden="true"></span><span class="price">₹180</span></div><p>Basmati tossed in ghee and cumin.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Subz Pulao</h3><span class="leader" aria-hidden="true"></span><span class="price">₹240</span></div><p>Seasonal vegetables, whole spices, fried onion.</p></div></li>
+          <li class="item"><span class="mark nv"><span class="vh">Non-veg</span></span><div><div class="row"><h3>Dum Gosht Biryani</h3><span class="leader" aria-hidden="true"></span><span class="price">₹480</span></div><p>Mutton and rice sealed and cooked on dum, with raita.</p></div></li>
+        </ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-desserts" aria-labelledby="tab-desserts" tabindex="0" hidden>
+        <ul class="items">
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Kesar Phirni</h3><span class="leader" aria-hidden="true"></span><span class="price">₹180</span></div><p>Set in clay, with saffron and pistachio.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Garam Gulab Jamun</h3><span class="leader" aria-hidden="true"></span><span class="price">₹140</span></div><p>Two pieces, served warm in light syrup.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Malpua Rabdi</h3><span class="leader" aria-hidden="true"></span><span class="price">₹220</span></div><p>Fried pancake soaked in syrup, thick rabdi on top.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Moong Dal Halwa</h3><span class="leader" aria-hidden="true"></span><span class="price">₹200</span></div><p>Slow-roasted in ghee. Rich, so one bowl is plenty.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Matka Kulfi</h3><span class="leader" aria-hidden="true"></span><span class="price">₹160</span></div><p>Reduced milk frozen in a small clay pot.</p></div></li>
+        </ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-drinks" aria-labelledby="tab-drinks" tabindex="0" hidden>
+        <ul class="items">
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Masala Soda</h3><span class="leader" aria-hidden="true"></span><span class="price">₹90</span></div><p>Lime, black salt and roasted cumin over soda.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Fresh Lime</h3><span class="leader" aria-hidden="true"></span><span class="price">₹80</span></div><p>Sweet, salted or mixed. Water or soda.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Chaas</h3><span class="leader" aria-hidden="true"></span><span class="price">₹70</span></div><p>Thin buttermilk with ginger, coriander and a cumin chaunk.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Kesar Lassi</h3><span class="leader" aria-hidden="true"></span><span class="price">₹130</span></div><p>Thick curd lassi with saffron, served in a kulhad.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Aam Panna</h3><span class="leader" aria-hidden="true"></span><span class="price">₹110</span></div><p>Raw mango cooler with mint. Seasonal.</p></div></li>
+          <li class="item"><span class="mark"><span class="vh">Veg</span></span><div><div class="row"><h3>Masala Chai</h3><span class="leader" aria-hidden="true"></span><span class="price">₹50</span></div><p>Ginger and cardamom, brewed strong.</p></div></li>
+        </ul>
+      </div>
+
+      <p class="menu-foot">Prices are sample figures in rupees. Taxes extra. Tell your server about allergies before ordering.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec visit" id="visit" aria-labelledby="visit-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="caps">Visit</p>
+      <div><h2 id="visit-h">Hours and <i>address</i></h2></div>
+    </div>
+    <div class="visit-grid">
+      <div>
+        <h3>Opening hours</h3>
+        <table class="hours">
+          <tbody>
+            <tr class="closed"><th scope="row">Monday</th><td>Closed</td></tr>
+            <tr><th scope="row">Tuesday to Friday</th><td>Lunch 12:00 pm to 3:30 pm<br>Dinner 7:00 pm to 11:00 pm</td></tr>
+            <tr><th scope="row">Saturday and Sunday</th><td>Lunch 12:00 pm to 4:00 pm<br>Dinner 7:00 pm to 11:30 pm</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Last order is taken 30 minutes before closing.</p>
+        <div class="addr">
+          <h3>Find us</h3>
+          <p class="big">Chaunk Darwaza<br>14, Purana Darwaza Lane, near Rajwada<br>Indore, Madhya Pradesh 4520XX</p>
+          <p class="note">Illustrative address for this sample site.</p>
+          <p class="way">Look for the brass door with the thali knocker. Two-wheeler parking is in the lane; cars can use the paid lot at the chowk.</p>
+          <dl>
+            <dt class="caps">Phone</dt><dd class="num">+91 00000 00000 (sample)</dd>
+            <dt class="caps">Email</dt><dd>table@chaunkdarwaza.example (sample)</dd>
+          </dl>
+        </div>
+      </div>
+      <figure>
+        <div class="frame" data-par><video class="clip" muted loop playsinline preload="metadata" poster="media/dining.jpg" aria-label="A bright dining room with set tables"><source src="media/dining.mp4" type="video/mp4"></video></div>
+        <figcaption class="stock">Stock footage for illustration.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec reserve" id="reserve" aria-labelledby="res-h">
+  <div class="wrap res-grid">
+    <div class="res-copy">
+      <p class="caps">Reservations</p>
+      <h2 id="res-h">Hold a <i>table</i></h2>
+      <p class="t">Tell us when you are coming and how many plates to lay. For groups above eight, mention it in the notes and we will join tables.</p>
+      <p class="t">Walk-ins are welcome when there is room.</p>
+    </div>
+    <div>
+      <form id="res-form" novalidate>
+        <div class="row">
+          <div class="field"><label for="res-name">Name</label><input id="res-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="res-phone">Phone</label><input id="res-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="res-date">Date</label><input id="res-date" name="date" type="date" required></div>
+          <div class="field"><label for="res-time">Time</label>
+            <select id="res-time" name="time">
+              <option>12:00 pm</option><option>1:00 pm</option><option>2:00 pm</option><option>3:00 pm</option>
+              <option selected>7:30 pm</option><option>8:30 pm</option><option>9:30 pm</option><option>10:15 pm</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="res-guests">Guests</label>
+          <select id="res-guests" name="guests">
+            <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>More than 8</option>
+          </select>
+        </div>
+        <div class="field"><label for="res-notes">Notes (optional)</label><textarea id="res-notes" name="notes" rows="3"></textarea></div>
+        <p class="hint" id="res-error" role="alert" hidden>Please add your name, phone number and a date.</p>
+        <button class="btn" type="submit" id="res-submit">Request table</button>
+        <p class="hint">Sample form. Nothing is sent anywhere.</p>
+      </form>
+      <div class="done" id="res-done" role="status" tabindex="-1" hidden>
+        <h3>Table noted</h3>
+        <p id="res-done-msg"></p>
+        <p id="res-done-detail"></p>
+        <button class="btn ghost" type="button" id="res-again">Make another request</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong>Chaunk Darwaza</strong>
+      <p>Thali room · Old Indore · Closed Mondays</p>
+    </div>
+    <div class="r">
+      <p>Sample website by GrowZone Media. Details are illustrative.</p>
+      <p>Stock footage for illustration.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id){ return document.getElementById(id); }
+
+  /* ---------- video: play when at least 25% visible, pause otherwise ---------- */
+  var clips = Array.prototype.slice.call(document.querySelectorAll('video.clip'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var v = en.target;
+        v._on = en.isIntersecting && en.intersectionRatio >= 0.25;
+        if (v._on && !document.hidden) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+        else v.pause();
+      });
+    }, {threshold: [0, 0.25, 0.5]});
+    clips.forEach(function(v){ io.observe(v); });
+    document.addEventListener('visibilitychange', function(){
+      clips.forEach(function(v){
+        if (document.hidden) v.pause();
+        else if (v._on) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+      });
+    });
+  }
+
+  /* ---------- dish scroller ---------- */
+  var scroller = $('sig-scroller');
+  function step(dir){
+    var cards = scroller.querySelectorAll('.dish');
+    var w = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 320;
+    scroller.scrollBy({left: dir * w, behavior: reduce ? 'auto' : 'smooth'});
+  }
+  $('sig-prev').addEventListener('click', function(){ step(-1); });
+  $('sig-next').addEventListener('click', function(){ step(1); });
+  scroller.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+
+  /* ---------- menu tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#menu-tabs [role="tab"]'));
+  function selectTab(i, focus){
+    tabs.forEach(function(t, n){
+      var on = n === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tabs[i].focus({preventScroll: true});
+    var list = $('menu-tabs'), t = tabs[i];
+    var left = t.offsetLeft - list.offsetLeft;
+    var over = left + t.offsetWidth - (list.scrollLeft + list.clientWidth);
+    if (over > 0) list.scrollLeft += over + 12;
+    else if (left < list.scrollLeft) list.scrollLeft = left - 12;
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ selectTab(i, false); });
+    t.addEventListener('keydown', function(e){
+      var n = -1;
+      if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = tabs.length - 1;
+      if (n > -1) { e.preventDefault(); selectTab(n, true); }
+    });
+  });
+
+  /* ---------- reservation form ---------- */
+  var form = $('res-form'), done = $('res-done'), dateEl = $('res-date');
+  try {
+    var d = new Date(), pad = function(n){ return (n < 10 ? '0' : '') + n; };
+    dateEl.min = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  } catch (e) {}
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = $('res-name').value.trim(), phone = $('res-phone').value.trim(), date = dateEl.value;
+    var err = $('res-error');
+    if (!name || !phone || !date) {
+      err.hidden = false;
+      (!name ? $('res-name') : !phone ? $('res-phone') : dateEl).focus();
+      return;
+    }
+    err.hidden = true;
+    var nice = date;
+    try {
+      var p = date.split('-');
+      nice = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-IN', {weekday: 'long', day: 'numeric', month: 'long'});
+    } catch (e2) {}
+    $('res-done-msg').textContent = 'Thanks, ' + name + '. This is a sample form — nothing was sent.';
+    $('res-done-detail').textContent = 'You asked for a table for ' + $('res-guests').value.toLowerCase() + ' on ' + nice + ' at ' + $('res-time').value + '.';
+    form.hidden = true;
+    done.hidden = false;
+    done.focus({preventScroll: true});
+  });
+  $('res-again').addEventListener('click', function(){
+    form.reset();
+    done.hidden = true;
+    form.hidden = false;
+    $('res-name').focus({preventScroll: true});
+  });
+
+  /* ---------- subtle motion on media only; page is static without GSAP ---------- */
+  if (!reduce && window.gsap && window.ScrollTrigger) {
+    try {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.to('#progress', {scaleX: 1, ease: 'none',
+        scrollTrigger: {start: 0, end: 'max', scrub: 0.3}});
+      gsap.fromTo('#heroFrame', {scale: 0.94, borderRadius: 26}, {scale: 1, borderRadius: 12, ease: 'none',
+        scrollTrigger: {trigger: '#heroFrame', start: 'top 85%', end: 'top 18%', scrub: 0.5}});
+      Array.prototype.forEach.call(document.querySelectorAll('[data-par] .clip'), function(v){
+        gsap.fromTo(v, {yPercent: -5, scale: 1.12}, {yPercent: 5, scale: 1.12, ease: 'none',
+          scrollTrigger: {trigger: v.parentNode, start: 'top bottom', end: 'bottom top', scrub: true}});
+      });
+    } catch (e) {}
+  }
+})();
+</script>
