@@ -1,5 +1,5 @@
 <title>Brain X Spark</title>
-<meta name="claude:search" content="Website for Brain X Spark, a six-chapter practice course in breath, attention, meditation and focus. A scroll-driven film opens the page, followed by the six chapters, an animated chart of four brain-wave states, the daily practices, questions and an enquiry form. Light lilac page with deep indigo type and amber accents.">
+<meta name="claude:search" content="Website for Brain X Spark, a six-chapter practice course in breath, attention, meditation and focus. A scroll-driven film opens the page, made of AI-generated clips, followed by the six chapters, an animated chart of four brain-wave states, the daily practices, questions and an enquiry form. Light lilac page with deep indigo type and amber accents.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
@@ -167,11 +167,11 @@ footer strong{color:var(--on-night);font:800 1.05rem/1 var(--display)}
     <div class="film-bg" style="--c1:#2b7cff;--c2:#6d4bff" aria-hidden="true"></div>
     <div class="film-bg" style="--c1:#0fa3b1;--c2:#2b3bff" aria-hidden="true"></div>
     <div class="film-bg" style="--c1:#ffd166;--c2:#6d4bff" aria-hidden="true"></div>
-    <video class="film-v on" muted playsinline preload="auto" aria-hidden="true"><source src="media/f1.mp4" type="video/mp4"></video>
-    <video class="film-v" muted playsinline preload="none" aria-hidden="true"><source src="media/f2.mp4" type="video/mp4"></video>
-    <video class="film-v" muted playsinline preload="none" aria-hidden="true"><source src="media/f3.mp4" type="video/mp4"></video>
-    <video class="film-v" muted playsinline preload="none" aria-hidden="true"><source src="media/f4.mp4" type="video/mp4"></video>
-    <video class="film-v" muted playsinline preload="none" aria-hidden="true"><source src="media/f5.mp4" type="video/mp4"></video>
+    <video class="film-v on" muted playsinline preload="auto" poster="media/f1.jpg" aria-hidden="true"><source src="media/f1.mp4" type="video/mp4"></video>
+    <video class="film-v" muted playsinline preload="none" poster="media/f2.jpg" aria-hidden="true"><source src="media/f2.mp4" type="video/mp4"></video>
+    <video class="film-v" muted playsinline preload="none" poster="media/f3.jpg" aria-hidden="true"><source src="media/f3.mp4" type="video/mp4"></video>
+    <video class="film-v" muted playsinline preload="none" poster="media/f4.jpg" aria-hidden="true"><source src="media/f4.mp4" type="video/mp4"></video>
+    <video class="film-v" muted playsinline preload="none" poster="media/f5.jpg" aria-hidden="true"><source src="media/f5.mp4" type="video/mp4"></video>
     <div class="film-shade"></div>
     <div class="film-cap on"><div class="film-in">
       <p class="film-k">A course in six chapters</p>
@@ -202,6 +202,10 @@ footer strong{color:var(--on-night);font:800 1.05rem/1 var(--display)}
     <div class="film-seg" aria-hidden="true"><div class="film-in"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><b>Scroll</b></div></div>
   </div>
 </section>
+  <script>
+  // on a tall phone screen the iceberg shot uses its portrait cut
+  (function(){ try { if (window.innerWidth < 700 && window.innerHeight > window.innerWidth) { var s = document.querySelector('.film-v source[src="media/f4.mp4"]'); if (s) { s.src = 'media/f4p.mp4'; s.parentNode.removeAttribute('poster'); } } } catch (e) {} })();
+  </script>
   <section class="hero">
     <div class="wrap say-row">
       <p class="say">Petrol lies under sand. Gold and diamonds lie in mines. <b>Your power is hidden the same way.</b></p>
@@ -351,7 +355,7 @@ footer strong{color:var(--on-night);font:800 1.05rem/1 var(--display)}
 <footer>
   <div class="wrap">
     <strong>Brain ✕ Spark</strong>
-    <span>A practice course, not medical advice.</span>
+    <span>A practice course, not medical advice. Films on this page are AI-generated for illustration.</span>
   </div>
 </footer>
 
