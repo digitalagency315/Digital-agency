@@ -1,0 +1,711 @@
+<title>Brain X Spark</title>
+<meta name="claude:search" content="Website for Brain X Spark, a six-chapter practice course in breath, attention, meditation and focus. A scroll-driven film opens the page, followed by the six chapters, an animated chart of four brain-wave states, the daily practices, questions and an enquiry form. Light lilac page with deep indigo type and amber accents.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout concept: a quiet lilac page carrying a dark, full-bleed film; wide Syne capitals set tight, one amber "spark" accent, chapters as a lettered ledger A to F beside moving frames. Single light look by choice. */
+:root{
+  --bg:#f1eff7; --paper:#faf9fd; --ink:#15112b; --mute:#5b5772; --line:#d6d1e6;
+  --night:#0c0a1c; --night-2:#1a1440; --on-night:#f3f0ff; --on-night-mute:#b9b3d6;
+  --spark:#f2a516; --spark-ink:#8a5a00; --violet:#4b2fe0; --focus:#1c5fc4;
+  --display:"Syne","Arial Black","Segoe UI",Helvetica,Arial,sans-serif;
+  --body:"Hanken Grotesk","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1;letter-spacing:-.035em;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1200px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font:600 1rem/1 var(--body);padding:1em 1.6em;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .25s,background .25s}
+.btn:hover{background:var(--violet);border-color:var(--violet);transform:translateY(-2px)}
+.btn.spark{background:var(--spark);border-color:var(--spark);color:var(--ink)}
+.btn.spark:hover{background:var(--on-night);border-color:var(--on-night)}
+.eyebrow{font:600 .78rem/1.3 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--violet)}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:1.5rem;min-height:62px}
+.brand{font:800 1.15rem/1 var(--display);letter-spacing:-.02em;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:.35em}
+.brand i{font-style:normal;color:var(--spark-ink);display:inline-block;animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(90deg) scale(1.25)}}
+.nav ul{list-style:none;display:flex;gap:1.7rem;margin:0 0 0 auto;padding:0;font-size:.95rem}
+.nav ul a{text-decoration:none;color:var(--mute);padding:.4em 0}
+.nav ul a:hover{color:var(--ink)}
+.nav .btn{padding:.7em 1.2em;font-size:.92rem}
+@media (max-width:860px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+
+/* film backdrops: a moving painted light until each clip is added */
+.film-bg{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;background:var(--night);overflow:hidden}
+.film-bg.on{opacity:1}
+.film-bg::before,.film-bg::after{content:"";position:absolute;width:90vmax;height:90vmax;border-radius:50%;filter:blur(60px);opacity:.75;animation:drift 16s ease-in-out infinite alternate}
+.film-bg::before{left:-30vmax;top:-40vmax;background:radial-gradient(circle,var(--c1) 0%,transparent 62%)}
+.film-bg::after{right:-35vmax;bottom:-45vmax;background:radial-gradient(circle,var(--c2) 0%,transparent 62%);animation-duration:21s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(14vmax,10vmax,0) scale(1.25)}}
+.film-v{background:transparent}
+#film h1 em{font-style:normal;color:var(--spark)}
+
+/* intro statement */
+.hero{padding-block:clamp(2.4rem,6vw,4.5rem) 0}
+.say{font:700 clamp(1.9rem,5.2vw,4.2rem)/1.04 var(--display);letter-spacing:-.035em;max-width:20ch;text-wrap:balance}
+.say b{color:var(--violet);font-weight:700}
+.say-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:1.5rem 4rem;align-items:end}
+.say-row > *{min-width:0}
+.say-row p.sub{color:var(--mute);max-width:34ch}
+@media (max-width:860px){.say-row{grid-template-columns:minmax(0,1fr)}}
+
+/* sections */
+main > section{scroll-margin-top:72px}
+.sec{padding-block:clamp(3.6rem,9vw,7rem)}
+.sec.paper{background:var(--paper)}
+.head{display:grid;gap:1rem;max-width:48rem;margin-bottom:clamp(2rem,5vw,3.4rem)}
+h2{font-size:clamp(2.2rem,6vw,4.6rem)}
+.lede{color:var(--mute);max-width:36rem;font-size:1.06rem}
+
+/* chapters */
+.chap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.6rem 4.5rem;align-items:center;padding-block:clamp(2rem,5vw,3.6rem);border-top:1px solid var(--line)}
+.chap > *{min-width:0}
+.chap:nth-of-type(even) .frame{order:-1}
+.letter{font:800 clamp(4rem,11vw,8.5rem)/.8 var(--display);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--violet);display:block;margin-bottom:.25em}
+.chap h3{font-size:clamp(1.6rem,3.4vw,2.6rem)}
+.chap p{color:var(--mute);margin-top:.9rem;max-width:34rem}
+.do{margin-top:1.1rem;padding-top:1rem;border-top:1px dashed var(--line);font-size:.96rem;color:var(--ink)}
+.do b{font:600 .74rem/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--spark-ink);display:block;margin-bottom:.3rem}
+.frame{position:relative;overflow:hidden;border-radius:26px;aspect-ratio:4/3;background:linear-gradient(135deg,var(--night-2),var(--night));max-width:100%}
+.frame::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 62%,var(--g,#7a5cff) 78%,transparent 92%);filter:blur(46px);opacity:.8;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.clip.has{opacity:1}
+@media (max-width:860px){.chap{grid-template-columns:minmax(0,1fr)}.chap:nth-of-type(even) .frame{order:0}}
+
+/* waves */
+.waves{background:var(--night);color:var(--on-night)}
+.waves .eyebrow{color:var(--spark)}
+.waves .lede{color:var(--on-night-mute)}
+.wave-list{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.16)}
+.wave{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:.6rem 2.5rem;align-items:center;padding:1.4rem 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.wave > *{min-width:0}
+.wave h3{font-size:clamp(1.7rem,3.6vw,2.6rem)}
+.wave span{display:block;color:var(--on-night-mute);font-size:.96rem;margin-top:.45rem}
+.wave svg{display:block;width:100%;height:76px;overflow:visible}
+.wave path{fill:none;stroke:var(--spark);stroke-width:2.5;stroke-linecap:round}
+@media (max-width:700px){.wave{grid-template-columns:minmax(0,1fr)}}
+
+/* practices */
+.prac{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.prac li{min-width:0;background:var(--paper);padding:clamp(1.3rem,3vw,2.1rem);display:grid;gap:.6rem;align-content:start;transition:background .35s,color .35s}
+.prac li:hover{background:var(--ink);color:var(--on-night)}
+.prac li:hover span{color:var(--on-night-mute)}
+.prac b{font:700 1.4rem/1.1 var(--display);letter-spacing:-.03em}
+.prac span{color:var(--mute);font-size:.96rem}
+@media (max-width:900px){.prac{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.prac{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:2rem 4rem;align-items:start}
+.faq-grid > *{min-width:0}
+details{border-top:1px solid var(--line);padding:1.2rem 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;font:700 1.25rem/1.25 var(--display);letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--violet);font-weight:600;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);margin-top:.8rem;max-width:40rem}
+@media (max-width:860px){.faq-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* enquiry */
+.cta{position:relative;background:var(--night);color:var(--on-night);overflow:hidden;padding-block:clamp(4rem,10vw,8rem)}
+.cta .film-bg{opacity:1}
+.cta .clip{z-index:0}
+.cta::after{content:"";position:absolute;inset:0;background:rgba(8,6,22,.5);pointer-events:none}
+.cta .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:2.5rem 4rem;align-items:center}
+.cta .wrap > *{min-width:0}
+.cta h2{font-size:clamp(2.4rem,7vw,5.4rem)}
+.cta h2 em{font-style:normal;color:var(--spark)}
+.cta .lede{color:var(--on-night-mute);margin-top:1.1rem}
+form,.done{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:26px;padding:clamp(1.2rem,3vw,2rem);display:grid;gap:1rem;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.f{display:grid;gap:.4rem;min-width:0}
+label{font-weight:600;font-size:.9rem}
+input,textarea{font:inherit;color:var(--on-night);background:rgba(8,6,22,.55);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:.8em .9em;width:100%;min-width:0}
+input::placeholder,textarea::placeholder{color:var(--on-night-mute)}
+textarea{min-height:5.5rem;resize:vertical}
+.hint{font-size:.88rem;color:var(--on-night-mute)}
+.done h3{font-size:1.9rem}
+.done p{color:var(--on-night-mute)}
+.done .btn{justify-self:start}
+@media (max-width:900px){.cta .wrap{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:var(--night);color:var(--on-night-mute);padding-block:2rem;font-size:.9rem;border-top:1px solid rgba(255,255,255,.14)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+footer strong{color:var(--on-night);font:800 1.05rem/1 var(--display)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film-bg::before,.film-bg::after,.frame::before,.brand i{animation:none}}
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Brain X Spark, back to top">Brain <i aria-hidden="true">✕</i> Spark</a>
+    <ul>
+      <li><a href="#chapters">Chapters</a></li>
+      <li><a href="#states">States of mind</a></li>
+      <li><a href="#practice">Practice</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+    <a class="btn" href="#enquire">Enquire</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="film" id="film" aria-label="Brain X Spark in five shots" style="--n:5;--film-font:var(--display);--film-weight:700">
+  <div class="film-stage">
+    <div class="film-bg on" style="--c1:#6d4bff;--c2:#f2a516" aria-hidden="true"></div>
+    <div class="film-bg" style="--c1:#f2a516;--c2:#c0392b" aria-hidden="true"></div>
+    <div class="film-bg" style="--c1:#2b7cff;--c2:#6d4bff" aria-hidden="true"></div>
+    <div class="film-bg" style="--c1:#0fa3b1;--c2:#2b3bff" aria-hidden="true"></div>
+    <div class="film-bg" style="--c1:#ffd166;--c2:#6d4bff" aria-hidden="true"></div>
+    <video class="film-v on" muted playsinline preload="auto" aria-hidden="true"><source src="media/f1.mp4" type="video/mp4"></video>
+    <video class="film-v" muted playsinline preload="none" aria-hidden="true"><source src="media/f2.mp4" type="video/mp4"></video>
+    <video class="film-v" muted playsinline preload="none" aria-hidden="true"><source src="media/f3.mp4" type="video/mp4"></video>
+    <video class="film-v" muted playsinline preload="none" aria-hidden="true"><source src="media/f4.mp4" type="video/mp4"></video>
+    <video class="film-v" muted playsinline preload="none" aria-hidden="true"><source src="media/f5.mp4" type="video/mp4"></video>
+    <div class="film-shade"></div>
+    <div class="film-cap on"><div class="film-in">
+      <p class="film-k">A course in six chapters</p>
+      <h1>The power you already <em>carry.</em></h1>
+      <p class="film-p">Brain X Spark is a guided practice of breath, attention and meditation, taught one chapter at a time.</p>
+      <div class="film-cta"><a class="film-btn" href="#enquire">Enquire now</a><a class="film-btn alt" href="#chapters">See the six chapters</a></div>
+    </div></div>
+    <div class="film-cap"><div class="film-in">
+      <p class="film-k">02 / 05</p>
+      <p class="film-t">Energy comes first</p>
+      <p class="film-p">Simple yogasana and pranayama open the course.</p>
+    </div></div>
+    <div class="film-cap"><div class="film-in">
+      <p class="film-k">03 / 05</p>
+      <p class="film-t">Then go quieter</p>
+      <p class="film-p">Exercises that take a busy mind to a deeper, calmer level.</p>
+    </div></div>
+    <div class="film-cap"><div class="film-in">
+      <p class="film-k">04 / 05</p>
+      <p class="film-t">Below the surface</p>
+      <p class="film-p">How the conscious and the subconscious mind work together.</p>
+    </div></div>
+    <div class="film-cap"><div class="film-in">
+      <p class="film-k">05 / 05</p>
+      <p class="film-t">One point of focus</p>
+      <p class="film-p">Gather attention to a single point, then let it spread through the whole body.</p>
+    </div></div>
+    <div class="film-seg" aria-hidden="true"><div class="film-in"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><b>Scroll</b></div></div>
+  </div>
+</section>
+  <section class="hero">
+    <div class="wrap say-row">
+      <p class="say">Petrol lies under sand. Gold and diamonds lie in mines. <b>Your power is hidden the same way.</b></p>
+      <p class="sub">The course is the digging: six chapters of explanation, each followed by exercises you practise yourself.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="chapters" aria-labelledby="h-ch">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">The course</p>
+        <h2 id="h-ch">Six chapters, A to F.</h2>
+        <p class="lede">Each chapter explains one idea and then gives you a practice for it. They are taught in this order.</p>
+      </div>
+      <article class="chap">
+        <div>
+          <span class="letter" aria-hidden="true">A</span>
+          <h3>Bio-electrical energy of the body</h3>
+          <p>What the course means by the body's bio-electrical energy, whether it can be increased, and what the increase is used for.</p>
+          <p class="do"><b>Practice</b>Simple yogasana, pranayama and exercises designed for this chapter.</p>
+        </div>
+        <div class="frame" style="--g:#f2a516"><video class="clip" muted loop playsinline preload="none" aria-hidden="true"><source src="media/m1.mp4" type="video/mp4"></video></div>
+      </article>
+      <article class="chap">
+        <div>
+          <span class="letter" aria-hidden="true">B</span>
+          <h3>The energy centres</h3>
+          <p>The upward flow of energy from the navel region, and the centres the course works with along the way.</p>
+          <p class="do"><b>Practice</b>Exercises to develop each centre.</p>
+        </div>
+        <div class="frame" style="--g:#ff6b4a"><video class="clip" muted loop playsinline preload="none" aria-hidden="true"><source src="media/m2.mp4" type="video/mp4"></video></div>
+      </article>
+      <article class="chap">
+        <div>
+          <span class="letter" aria-hidden="true">C</span>
+          <h3>States of consciousness</h3>
+          <p>The stages of consciousness and the brain-wave states that go with them, and what a deeper meditative level is used for.</p>
+          <p class="do"><b>Practice</b>An exercise to reach a deeper level and work from it.</p>
+        </div>
+        <div class="frame" style="--g:#2b7cff"><video class="clip" muted loop playsinline preload="none" aria-hidden="true"><source src="media/m3.mp4" type="video/mp4"></video></div>
+      </article>
+      <article class="chap">
+        <div>
+          <span class="letter" aria-hidden="true">D</span>
+          <h3>Conscious and subconscious mind</h3>
+          <p>How the two relate to the states of consciousness. The course uses the iceberg as its picture: a small part above the water, most of it below.</p>
+          <p class="do"><b>Practice</b>Guided sessions that build on chapter C.</p>
+        </div>
+        <div class="frame" style="--g:#0fa3b1"><video class="clip" muted loop playsinline preload="none" aria-hidden="true"><source src="media/m4.mp4" type="video/mp4"></video></div>
+      </article>
+      <article class="chap">
+        <div>
+          <span class="letter" aria-hidden="true">E</span>
+          <h3>The physical and the astral body</h3>
+          <p>The course's teaching on the visible body, the astral body and what it calls the master controller, and how the two are linked.</p>
+          <p class="do"><b>Practice</b>Five-element meditation on earth, water, fire, sky and air, with tongue and eye exercises.</p>
+        </div>
+        <div class="frame" style="--g:#b28cff"><video class="clip" muted loop playsinline preload="none" aria-hidden="true"><source src="media/m5.mp4" type="video/mp4"></video></div>
+      </article>
+      <article class="chap">
+        <div>
+          <span class="letter" aria-hidden="true">F</span>
+          <h3>Focusing energy</h3>
+          <p>Attention to each part of the body in turn, energy gathered to one point and then spread back through the whole body.</p>
+          <p class="do"><b>Practice</b>Desire charts: sorting your desires and taking one at a time.</p>
+        </div>
+        <div class="frame" style="--g:#ffd166"><video class="clip" muted loop playsinline preload="none" aria-hidden="true"><source src="media/m6.mp4" type="video/mp4"></video></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec waves" id="states" aria-labelledby="h-st">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Chapter C in one picture</p>
+        <h2 id="h-st">Four states, one mind.</h2>
+        <p class="lede">Brain activity is described in four broad bands, from fast to slow. The course teaches you to move down them on purpose.</p>
+      </div>
+      <div class="wave-list">
+        <div class="wave"><div><h3>Beta</h3><span>Awake and busy: talking, planning, solving.</span></div><svg viewBox="0 0 600 76" preserveAspectRatio="none" aria-hidden="true"><path data-w="0" d="M0 38H600"/></svg></div>
+        <div class="wave"><div><h3>Alpha</h3><span>Relaxed and alert, eyes closed, breathing slow.</span></div><svg viewBox="0 0 600 76" preserveAspectRatio="none" aria-hidden="true"><path data-w="1" d="M0 38H600"/></svg></div>
+        <div class="wave"><div><h3>Theta</h3><span>Deep meditation and the edge of sleep.</span></div><svg viewBox="0 0 600 76" preserveAspectRatio="none" aria-hidden="true"><path data-w="2" d="M0 38H600"/></svg></div>
+        <div class="wave"><div><h3>Delta</h3><span>Deep, dreamless sleep.</span></div><svg viewBox="0 0 600 76" preserveAspectRatio="none" aria-hidden="true"><path data-w="3" d="M0 38H600"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec paper" id="practice" aria-labelledby="h-pr">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">What you practise</p>
+        <h2 id="h-pr">Six practices you take home.</h2>
+        <p class="lede">Nothing here needs equipment. You need a quiet place and the habit of returning to it.</p>
+      </div>
+      <ul class="prac">
+        <li><b>Yogasana</b><span>Simple postures that open each session.</span></li>
+        <li><b>Pranayama</b><span>Breathing exercises for energy and calm.</span></li>
+        <li><b>Five-element meditation</b><span>Earth, water, fire, sky and air, one at a time.</span></li>
+        <li><b>Deeper-level exercise</b><span>A guided way down from a busy mind to a quiet one.</span></li>
+        <li><b>Body-part concentration</b><span>Attention moved through the body, then gathered to a point.</span></li>
+        <li><b>Desire chart</b><span>Your desires written down, sorted, and taken one at a time.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="h-faq">
+    <div class="wrap faq-grid">
+      <div class="head">
+        <p class="eyebrow">Questions</p>
+        <h2 id="h-faq">Before you enquire.</h2>
+      </div>
+      <div>
+        <details open><summary>Do I need any experience?</summary><p>No. The first chapter starts with simple yogasana and breathing, and each chapter builds on the one before.</p></details>
+        <details><summary>Is this a medical treatment?</summary><p>No. Brain X Spark is a practice course in breath, attention and meditation. It does not diagnose or treat any condition and is not a substitute for medical care.</p></details>
+        <details><summary>How is the course taught, and what does it cost?</summary><p>Batch dates, format and fee are shared when you enquire.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="enquire" aria-labelledby="h-enq">
+    <div class="film-bg on" style="--c1:#6d4bff;--c2:#f2a516" aria-hidden="true"></div>
+    <video class="clip" muted loop playsinline preload="none" aria-hidden="true"><source src="media/c1.mp4" type="video/mp4"></video>
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" style="color:var(--spark)">Enquire</p>
+        <h2 id="h-enq">Start with the <em>first breath.</em></h2>
+        <p class="lede">Leave your name and number and ask anything about the course.</p>
+      </div>
+      <div>
+        <form id="enq-form" novalidate>
+          <div class="f"><label for="enq-name">Name</label><input id="enq-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="f"><label for="enq-phone">Phone or WhatsApp</label><input id="enq-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+          <div class="f"><label for="enq-msg">Your question (optional)</label><textarea id="enq-msg" name="message"></textarea></div>
+          <button class="btn spark" type="submit">Send enquiry</button>
+          <p class="hint" id="enq-hint" role="status">Preview form. It is not connected yet, so nothing is sent.</p>
+        </form>
+        <div class="done" id="enq-done" hidden tabindex="-1">
+          <h3 id="enq-done-title">Thank you.</h3>
+          <p>This preview form is not connected yet, so nothing was sent. On the live site your enquiry would reach the Brain X Spark team.</p>
+          <button class="btn spark" type="button" id="enq-again">Fill it again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Brain ✕ Spark</strong>
+    <span>A practice course, not medical advice.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function each(sel, fn){ [].forEach.call(document.querySelectorAll(sel), fn); }
+  // a clip shows only once its file has loaded; until then the painted light stays
+  each('video.clip, video.film-v', function(v){ v.addEventListener('loadeddata', function(){ v.classList.add('has'); }); });
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+      var v = e.target;
+      if (e.isIntersecting && !document.hidden) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause();
+    }); }, { threshold: 0.2 });
+    each('video.clip', function(v){ io.observe(v); });
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) each('video.clip', function(v){ v.pause(); }); });
+  }
+  // brain-wave lines: frequency rises from delta to beta
+  var paths = [].slice.call(document.querySelectorAll('.wave path')), spec = [[26, 7], [11, 15], [5.5, 22], [2.2, 30]], on = false, raf = 0;
+  function draw(t){
+    paths.forEach(function(p){ var s = spec[+p.getAttribute('data-w')], d = 'M';
+      for (var x = 0; x <= 600; x += 6) { var y = 38 + Math.sin(x / 600 * Math.PI * 2 * s[0] + t * (1 + s[0] / 9)) * s[1] * (0.82 + 0.18 * Math.sin(x / 70 + t)); d += (x ? 'L' : '') + x + ' ' + y.toFixed(1); }
+      p.setAttribute('d', d); });
+  }
+  function loop(ms){ raf = 0; if (!on) return; draw(ms / 1000); raf = requestAnimationFrame(loop); }
+  draw(0);
+  if (!reduce && 'IntersectionObserver' in window && paths.length) {
+    new IntersectionObserver(function(e){ on = e[0].isIntersecting && !document.hidden; if (on && !raf) raf = requestAnimationFrame(loop); }).observe(document.getElementById('states'));
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) on = false; });
+  }
+  // enquiry form
+  var form = document.getElementById('enq-form'), done = document.getElementById('enq-done'), hint = document.getElementById('enq-hint');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('enq-name').value.trim(), phone = document.getElementById('enq-phone').value.trim();
+    if (!name || !phone) { hint.textContent = 'Please add your name and phone number.'; document.getElementById(name ? 'enq-phone' : 'enq-name').focus(); return; }
+    document.getElementById('enq-done-title').textContent = 'Thank you, ' + name + '.';
+    form.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
+  });
+  document.getElementById('enq-again').addEventListener('click', function(){ form.reset(); hint.textContent = 'Preview form. It is not connected yet, so nothing is sent.'; done.hidden = true; form.hidden = false; });
+})();
+</script>
+<style id="film-style">
+/* scroll film: a full-screen stage whose clips are scrubbed by scrolling; static first frame without JS or with reduced motion */
+.film{position:relative;background:#0b0b0d;color:#fff}
+.film-stage{position:relative;height:min(88svh,820px);overflow:hidden;background:#0b0b0d}
+.film-live{height:calc(var(--n) * 115svh)}
+.film-live .film-stage{position:sticky;top:var(--navh,62px);height:calc(100svh - var(--navh,62px))}
+.film-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease;will-change:transform,opacity}
+.film-v.on{opacity:1}
+.film-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.74) 0%,rgba(0,0,0,.34) 38%,rgba(0,0,0,0) 66%);pointer-events:none}
+.film-cap{position:absolute;left:0;right:0;bottom:clamp(54px,9vh,92px);opacity:0;visibility:hidden;transform:translateY(34px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s linear .55s}
+.film-cap.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.film-in{max-width:1200px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.film-in > *{max-width:760px}
+.film-k{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff;opacity:.86;margin:0 0 14px}
+.film h1,.film-t{font-family:var(--film-font,inherit);font-weight:var(--film-weight,500);color:#fff;font-size:clamp(40px,7.4vw,96px);line-height:.98;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.film h1 em,.film h1 i,.film-t em{color:#fff;font-style:italic}
+.film-p{font-size:clamp(16.5px,1.5vw,20px);line-height:1.5;color:#fff;opacity:.92;margin:18px 0 0;max-width:54ch}
+.film-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.film-btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;line-height:1;padding:16px 24px;border-radius:999px;text-decoration:none;background:#fff;color:#111;border:1px solid #fff;white-space:nowrap}
+.film-btn.alt{background:rgba(0,0,0,.28);color:#fff}
+.film-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.film-seg{position:absolute;left:0;right:0;bottom:22px;display:none}
+.film-live .film-seg{display:block}
+.film-seg .film-in{display:flex;gap:8px;align-items:center}
+.film-seg .film-in > *{max-width:none}
+.film-seg span{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.film-seg span i{display:block;height:100%;width:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.film-seg b{flex:none;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.86;padding-left:8px}
+.film-note{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:14px;font-size:11.5px;letter-spacing:.04em;color:#fff;background:rgba(0,0,0,.42);padding:6px 10px;border-radius:999px}
+@media (max-width:560px){.film-btn{flex:1 1 auto}.film-seg b{display:none}}
+</style>
+<script>
+(function(){
+  var film = document.getElementById('film'); if (!film) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // static first frame
+  var stage = film.querySelector('.film-stage');
+  var vids = [].slice.call(film.querySelectorAll('.film-v'));
+  var caps = [].slice.call(film.querySelectorAll('.film-cap'));
+  var segs = [].slice.call(film.querySelectorAll('.film-seg span i'));
+  var N = vids.length; if (!N) return;
+  var head = document.querySelector('header');
+  function navh(){ var h = head ? head.getBoundingClientRect().height : 62; document.documentElement.style.setProperty('--navh', Math.round(h) + 'px'); }
+  navh(); window.addEventListener('resize', navh);
+  film.style.setProperty('--n', N);
+  film.classList.add('film-live');
+  var t = vids.map(function(){ return 0; }), cur = -1, running = false, raf = 0, primed = false, lastScroll = -1e9;
+  window.addEventListener('scroll', function(){ lastScroll = performance.now(); }, { passive: true });
+  function prime(i){
+    var v = vids[i]; if (!v || v._p) return; v._p = 1;
+    v.preload = 'auto'; try { v.load(); } catch (e) {}
+  }
+  function unlock(){                      // some phones only allow seeking after a muted play()
+    if (primed) return; primed = true;
+    vids.forEach(function(v){ try { var p = v.play(); if (p && p.then) p.then(function(){ v.pause(); }).catch(function(){}); else v.pause(); } catch (e) {} });
+  }
+  window.addEventListener('touchstart', unlock, { passive: true, once: true });
+  window.addEventListener('scroll', unlock, { passive: true, once: true });
+  function frame(){
+    raf = 0; if (!running) return;
+    var r = film.getBoundingClientRect(), sh = stage.getBoundingClientRect().height;
+    var span = r.height - sh, top = parseFloat(getComputedStyle(stage).top) || 0;
+    var p = span > 0 ? Math.min(0.9999, Math.max(0, (top - r.top) / span)) : 0;
+    var idx = Math.min(N - 1, Math.floor(p * N)), local = p * N - idx;
+    if (idx !== cur) {
+      cur = idx;
+      vids.forEach(function(v, i){ v.classList.toggle('on', i === idx); if (i !== idx && !v.paused) v.pause(); });
+      caps.forEach(function(c, i){ c.classList.toggle('on', i === idx); });
+      [].slice.call(film.querySelectorAll('.film-bg')).forEach(function(c, i){ c.classList.toggle('on', i === idx); });
+      prime(idx); prime(idx + 1);
+    }
+    segs.forEach(function(s, i){ s.style.transform = 'scaleX(' + (i < idx ? 1 : i === idx ? local : 0) + ')'; });
+    var v = vids[idx], d = (v.duration && isFinite(v.duration)) ? v.duration : 5;
+    var target = local * (d - 0.1);
+    if (performance.now() - lastScroll < 280) {          // scrolling: the scroll position drives the frame
+      if (!v.paused) { v.pause(); t[idx] = v.currentTime; }
+      t[idx] += (target - t[idx]) * 0.2;
+      if (v.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - t[idx]) > 0.03) { try { v.currentTime = t[idx]; } catch (e) {} }
+    } else if (v.paused) {                               // resting: the shot plays by itself
+      v.loop = true; try { var pl = v.play(); if (pl && pl.catch) pl.catch(function(){}); } catch (e) {}
+    }
+    v.style.transform = 'scale(' + (1.14 - 0.14 * local).toFixed(4) + ')';
+    raf = requestAnimationFrame(frame);
+  }
+  function sync(on){
+    var want = on && !document.hidden;
+    if (want && !running) { running = true; raf = requestAnimationFrame(frame); }
+    else if (!want && running) { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; vids.forEach(function(v){ if (!v.paused) v.pause(); }); }
+  }
+  var inView = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ inView = e[0].isIntersecting; sync(inView); }).observe(film);
+  document.addEventListener('visibilitychange', function(){ sync(inView); });
+  prime(0); prime(1); sync(true);
+})();
+</script>
+<script>window.MK={"words": ["Breath", "Energy", "Attention", "Stillness", "Focus", "Spark"]};</script>
+<style id="mk-style">
+/* motion kit: word-by-word headline intro, scrolling word band, scroll-filled headings, slide-up reveals, video wipes */
+.mk-w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .18em;margin:0 -.08em -.18em}
+.mk-wi{display:inline-block}
+.mk-intro .mk-wi{animation:mk-up 1.05s cubic-bezier(.16,.84,.24,1) both;animation-delay:calc(var(--i) * 75ms + 150ms)}
+@keyframes mk-up{from{transform:translateY(118%) rotate(5deg)}to{transform:none}}
+.mk-fill .mk-wi{opacity:var(--o,1);transition:opacity .2s linear}
+.mk-r{opacity:.15;transform:translateY(42px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.mk-r.mk-in{opacity:1;transform:none}
+.mk-m{clip-path:inset(18% 14% 18% 14% round 28px);transition:clip-path 1.3s cubic-bezier(.2,.7,.2,1)}
+.mk-m.mk-in{clip-path:inset(0 0 0 0)}
+.mk-mq{overflow:hidden;white-space:nowrap;border-block:1px solid var(--mk-line,rgba(0,0,0,.15));padding-block:.28em;margin-top:clamp(28px,5vw,64px);font-size:clamp(46px,10vw,124px);line-height:1.05;color:var(--mk-ink,inherit);user-select:none;-webkit-user-select:none}
+.mk-mq-in{display:flex;width:max-content;animation:mk-mq var(--mk-dur,28s) linear infinite;will-change:transform}
+.mk-mq-set{display:flex;align-items:center;flex:none}
+.mk-mq-set span{padding-inline:.22em}
+.mk-mq-set span:nth-child(4n+3){color:transparent;-webkit-text-stroke:1.5px var(--mk-ink,#000)}
+.mk-mq-set i{font-style:normal;font-size:.36em;color:var(--mk-acc,currentColor)}
+@keyframes mk-mq{to{transform:translateX(-50%)}}
+.mk-bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--mk-acc,#000);z-index:20;pointer-events:none}
+</style>
+<script>
+(function(){
+  var cfg = window.MK || {};
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var main = document.querySelector('main') || document.body;
+  var h1 = main.querySelector('h1');
+  var hero = main.querySelector('section');
+  function clamp(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
+
+  function split(el, cls){
+    var i = 0, words = [];
+    (function walk(n){
+      [].slice.call(n.childNodes).forEach(function(c){
+        if (c.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          c.nodeValue.split(/(\s+)/).forEach(function(p){
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'); w.className = 'mk-w';
+            var wi = document.createElement('span'); wi.className = 'mk-wi';
+            wi.style.setProperty('--i', i++); wi.textContent = p;
+            w.appendChild(wi); frag.appendChild(w); words.push(wi);
+          });
+          n.replaceChild(frag, c);
+        } else if (c.nodeType === 1 && !/^(BR|SVG|VIDEO|IMG)$/i.test(c.tagName)) { walk(c); }
+      });
+    })(el);
+    el.classList.add(cls);
+    return words;
+  }
+
+  try {
+    // colours and type borrowed from the page's own headline
+    var ink = 'currentColor', acc = 'currentColor', fam = '', wgt = '';
+    if (h1) {
+      var cs = getComputedStyle(h1); ink = cs.color; fam = cs.fontFamily; wgt = cs.fontWeight;
+      var em = h1.querySelector('em,i,span[class]'); if (em) acc = getComputedStyle(em).color;
+      split(h1, 'mk-intro');
+    }
+    document.documentElement.style.setProperty('--mk-ink', ink);
+    document.documentElement.style.setProperty('--mk-acc', acc);
+    var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(ink);
+    if (m) document.documentElement.style.setProperty('--mk-line', 'rgba(' + m[1] + ',' + m[2] + ',' + m[3] + ',.16)');
+
+    // scrolling word band under the hero
+    if (cfg.words && cfg.words.length && hero) {
+      var mq = document.createElement('div'); mq.className = 'mk-mq'; mq.setAttribute('aria-hidden', 'true');
+      if (fam) mq.style.fontFamily = fam; if (wgt) mq.style.fontWeight = wgt;
+      var set = '<div class="mk-mq-set">' + cfg.words.map(function(w){ return '<span>' + w + '</span><i>●</i>'; }).join('') + '</div>';
+      mq.innerHTML = '<div class="mk-mq-in">' + set + set + set + set + '</div>';
+      hero.insertAdjacentElement('afterend', mq);
+    }
+
+    // headings fill in word by word as they scroll up the screen
+    var heads = [].slice.call(main.querySelectorAll('h2')).map(function(h){ return { el: h, words: split(h, 'mk-fill') }; });
+
+    // progress bar
+    var bar = document.createElement('div'); bar.className = 'mk-bar'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+
+    var ticking = false;
+    function update(){
+      ticking = false;
+      var vh = window.innerHeight, max = document.documentElement.scrollHeight - vh;
+      bar.style.transform = 'scaleX(' + (max > 0 ? clamp(window.scrollY / max) : 0) + ')';
+      heads.forEach(function(h){
+        var r = h.el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200 || !r.height) return;
+        var p = clamp((vh * 0.95 - r.top) / (vh * 0.45)), n = h.words.length;
+        for (var i = 0; i < n; i++) h.words[i].style.setProperty('--o', (0.16 + 0.84 * clamp(p * (n + 1.5) - i)).toFixed(2));
+      });
+    }
+    function onScroll(){ if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+
+    if (!('IntersectionObserver' in window)) return;
+
+    // slide-up reveals with a stagger between siblings
+    function ok(el){ return !el.closest('nav,[role="tablist"],.mk-mq,header') && !(hero && hero.contains(el)) && !el.querySelector('video') && el.tagName !== 'VIDEO'; }
+    var picked = [];
+    [].slice.call(main.querySelectorAll('article,li,details,tr,figure,form,dl>div,blockquote')).filter(ok).forEach(function(el){ picked.push(el); });
+    [].slice.call(main.querySelectorAll('p,h3')).filter(ok).forEach(function(el){ picked.push(el); });
+    var setp = new Set(picked);
+    picked = picked.filter(function(el){ for (var a = el.parentElement; a && a !== main; a = a.parentElement) if (setp.has(a)) return false; return true; });
+    var counts = new Map();
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('mk-in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -7% 0px' });
+    picked.forEach(function(el){
+      var k = counts.get(el.parentElement) || 0; counts.set(el.parentElement, k + 1);
+      el.style.setProperty('--d', Math.min(k, 5) * 80 + 'ms');
+      el.classList.add('mk-r'); io.observe(el);
+    });
+
+    // video frames wipe open
+    [].slice.call(main.querySelectorAll('video')).forEach(function(v){ if (v.closest('.film')) return;
+      var f = v.parentElement; if (!f || f === main) return;
+      f.classList.add('mk-m'); io.observe(f);
+    });
+  } catch (e) {
+    // if anything goes wrong, drop the hidden starting states so the page stays readable
+    [].slice.call(document.querySelectorAll('.mk-r,.mk-m')).forEach(function(el){ el.classList.add('mk-in'); });
+  }
+})();
+</script>
+<style id="mx-style">
+/* motion to the end of the page: video interludes with sliding words, parallax inside video frames, a closing word band */
+.mx-band{position:relative;height:clamp(300px,72svh,660px);overflow:hidden;background:#0b0b0d;color:#fff;display:flex;align-items:center}
+.mx-v{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover;will-change:transform}
+.mx-band::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.34);pointer-events:none}
+.mx-line{position:relative;z-index:1;display:flex;flex:none;width:max-content;white-space:nowrap;font-size:clamp(54px,13vw,170px);line-height:1;letter-spacing:-.03em;color:#fff;will-change:transform;user-select:none;-webkit-user-select:none}
+.mx-line span{padding-inline:.2em}
+.mx-line span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px #fff}
+.mx-end{margin-top:0}
+.mx-end .mk-mq-in{animation-direction:reverse}
+.mx-par{will-change:transform}
+.mx-rise{opacity:0;transform:translateY(70px) scale(.96);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.mx-rise.mx-in{opacity:1;transform:none}
+</style>
+<script>
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var main = document.querySelector('main'); if (!main) return;
+  var cfg = window.MK || {}, words = cfg.words || [];
+  try {
+    var secs = [].slice.call(main.children).filter(function(el){ return el.tagName === 'SECTION' && !el.classList.contains('film') && !el.classList.contains('hero'); });
+    var filmN = document.querySelectorAll('.film-v').length;
+    var h1 = main.querySelector('h1'), fam = '', wgt = '';
+    if (h1) { var cs = getComputedStyle(h1); fam = cs.fontFamily; wgt = cs.fontWeight; }
+    var ink = getComputedStyle(document.body).color, im = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(ink);   // word bands sit on the page, so they take the page's text colour
+    document.documentElement.style.setProperty('--mk-ink', ink);
+    if (im) document.documentElement.style.setProperty('--mk-line', 'rgba(' + im[1] + ',' + im[2] + ',' + im[3] + ',.16)');
+    var bands = [];
+    function band(after, clip, list){
+      if (!after || !list.length || !filmN) return;
+      var b = document.createElement('div'); b.className = 'mx-band'; b.setAttribute('aria-hidden', 'true');
+      var v = document.createElement('video'); v.className = 'mx-v'; v.muted = true; v.loop = true; v.playsInline = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'none'; v.poster = 'media/f' + clip + '.jpg'; v.src = 'media/f' + clip + '.mp4';
+      var l = document.createElement('div'); l.className = 'mx-line'; if (fam) l.style.fontFamily = fam; if (wgt) l.style.fontWeight = wgt;
+      l.innerHTML = list.concat(list).map(function(w){ return '<span>' + w + '</span>'; }).join('');
+      b.appendChild(v); b.appendChild(l); after.insertAdjacentElement('afterend', b);
+      bands.push({ el: b, v: v, l: l, dir: bands.length % 2 ? 1 : -1 });
+    }
+    if (secs.length >= 3) {
+      band(secs[1], Math.min(2, filmN), words);
+      band(secs[secs.length - 2], filmN, words.slice().reverse());
+    }
+    // closing word band above whatever follows main
+    if (words.length) {
+      var mq = document.createElement('div'); mq.className = 'mk-mq mx-end'; mq.setAttribute('aria-hidden', 'true');
+      if (fam) mq.style.fontFamily = fam; if (wgt) mq.style.fontWeight = wgt;
+      var set = '<div class="mk-mq-set">' + words.slice().reverse().map(function(w){ return '<span>' + w + '</span><i>●</i>'; }).join('') + '</div>';
+      mq.innerHTML = '<div class="mk-mq-in">' + set + set + set + set + '</div>';
+      main.insertAdjacentElement('beforeend', mq);
+    }
+    // parallax inside framed videos
+    var pars = [].slice.call(main.querySelectorAll('video')).filter(function(v){
+      if (v.classList.contains('film-v') || v.classList.contains('mx-v')) return false;
+      var o = getComputedStyle(v.parentElement).overflow; return o && o !== 'visible';
+    });
+    pars.forEach(function(v){ v.classList.add('mx-par'); });
+    var ticking = false;
+    function update(){
+      ticking = false; var vh = window.innerHeight;
+      bands.forEach(function(b){
+        var r = b.el.getBoundingClientRect(); if (r.bottom < -80 || r.top > vh + 80) return;
+        var p = (vh - r.top) / (vh + r.height);
+        b.v.style.transform = 'translate3d(0,' + ((p - 0.5) * -18).toFixed(2) + '%,0)';
+        var travel = Math.max(0, b.l.offsetWidth / 2 - 40);
+        var x = b.dir < 0 ? -p * travel : -(1 - p) * travel;
+        b.l.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+      });
+      pars.forEach(function(v){
+        var r = v.parentElement.getBoundingClientRect(); if (r.bottom < -80 || r.top > vh + 80) return;
+        var p = (vh - r.top) / (vh + r.height);
+        v.style.transform = 'scale(1.16) translate3d(0,' + ((p - 0.5) * -9).toFixed(2) + '%,0)';
+      });
+    }
+    function onScroll(){ if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); update();
+    if ('IntersectionObserver' in window) {
+      var seen = [];
+      var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+        var v = e.target.querySelector('video'), i = seen.indexOf(v);
+        if (e.isIntersecting) { if (i < 0) seen.push(v); if (!document.hidden) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } }
+        else { if (i >= 0) seen.splice(i, 1); v.pause(); }
+      }); }, { rootMargin: '120px 0px' });
+      bands.forEach(function(b){ io.observe(b.el); });
+      document.addEventListener('visibilitychange', function(){ seen.forEach(function(v){ if (document.hidden) v.pause(); else { var p = v.play(); if (p && p.catch) p.catch(function(){}); } }); });
+      // whatever follows main (legal line, footer) rises in
+      var tail = []; for (var n = main.nextElementSibling; n; n = n.nextElementSibling) if (!/^(SCRIPT|STYLE)$/.test(n.tagName) && n.className !== 'mk-bar') tail.push(n);
+      var io2 = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('mx-in'); io2.unobserve(e.target); } }); }, { threshold: 0.05 });
+      tail.forEach(function(el){ [].slice.call(el.children).forEach(function(c){ c.classList.add('mx-rise'); io2.observe(c); }); });
+    }
+  } catch (err) { /* page stays as it was */ }
+})();
+</script>
+<style>.mx-band{background:linear-gradient(120deg,#1a1440,#0c0a1c 55%,#3a1d6e)}.mx-v{opacity:0;transition:opacity .6s}.mx-v.has{opacity:1}</style>
+<script>[].forEach.call(document.querySelectorAll(".mx-v"),function(v){v.removeAttribute("poster");v.addEventListener("loadeddata",function(){v.classList.add("has")})});</script>
