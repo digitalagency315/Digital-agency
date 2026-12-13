@@ -1,37 +1,37 @@
 <title>Brain X Spark</title>
-<meta name="claude:search" content="Website for Brain X Spark, a six-chapter practice course in breath, attention, meditation and focus. A scroll-driven film opens the page, made of AI-generated clips, followed by the six chapters, an animated chart of four brain-wave states, the daily practices, questions and an enquiry form. Light lilac page with deep indigo type and amber accents.">
+<meta name="claude:search" content="Website for Brain X Spark, a six-chapter practice course in breath, attention, meditation and focus. A scroll-driven film opens the page, made of AI-generated clips, followed by the six chapters, an animated chart of four brain-wave states, the daily practices, questions and an enquiry form. Dark indigo page with warm serif type and amber accents.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
-/* Layout concept: a quiet lilac page carrying a dark, full-bleed film; wide Syne capitals set tight, one amber "spark" accent, chapters as a lettered ledger A to F beside moving frames. Single light look by choice. */
+/* Layout concept: one continuous night, the same indigo dark as the films, so page and footage read as a single piece; tall Cormorant serif with amber italics, chapters as a lettered ledger A to F beside moving frames. Single dark look by choice. */
 :root{
-  --bg:#f1eff7; --paper:#faf9fd; --ink:#15112b; --mute:#5b5772; --line:#d6d1e6;
-  --night:#0c0a1c; --night-2:#1a1440; --on-night:#f3f0ff; --on-night-mute:#b9b3d6;
-  --spark:#f2a516; --spark-ink:#8a5a00; --violet:#4b2fe0; --focus:#1c5fc4;
-  --display:"Syne","Arial Black","Segoe UI",Helvetica,Arial,sans-serif;
+  --bg:#0b0a17; --paper:#100e22; --ink:#f4efe4; --mute:#aca7c4; --line:rgba(255,255,255,.15);
+  --night:#07060f; --night-2:#1a1440; --on-night:#f4efe4; --on-night-mute:#aca7c4;
+  --spark:#f0a92a; --spark-ink:#f0a92a; --violet:#f0a92a; --focus:#8fb8ff; --dark:#120e25;
+  --display:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --body:"Hanken Grotesk","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  color-scheme:light;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
-h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1;letter-spacing:-.015em;margin:0;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1200px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font:600 1rem/1 var(--body);padding:1em 1.6em;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .25s,background .25s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font:600 1rem/1 var(--body);padding:1em 1.6em;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--dark);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .25s,background .25s}
 .btn:hover{background:var(--violet);border-color:var(--violet);transform:translateY(-2px)}
-.btn.spark{background:var(--spark);border-color:var(--spark);color:var(--ink)}
+.btn.spark{background:var(--spark);border-color:var(--spark);color:var(--dark)}
 .btn.spark:hover{background:var(--on-night);border-color:var(--on-night)}
 .eyebrow{font:600 .78rem/1.3 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--violet)}
 
 /* nav */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:1.5rem;min-height:62px}
-.brand{font:800 1.15rem/1 var(--display);letter-spacing:-.02em;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:.35em}
+.brand{font:600 1.5rem/1 var(--display);letter-spacing:0;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:.35em}
 .brand i{font-style:normal;color:var(--spark-ink);display:inline-block;animation:tw 3.2s ease-in-out infinite}
 @keyframes tw{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(90deg) scale(1.25)}}
 .nav ul{list-style:none;display:flex;gap:1.7rem;margin:0 0 0 auto;padding:0;font-size:.95rem}
@@ -48,12 +48,13 @@ a{color:inherit}
 .film-bg::after{right:-35vmax;bottom:-45vmax;background:radial-gradient(circle,var(--c2) 0%,transparent 62%);animation-duration:21s;animation-direction:alternate-reverse}
 @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(14vmax,10vmax,0) scale(1.25)}}
 .film-v{background:transparent}
-#film h1 em{font-style:normal;color:var(--spark)}
+#film h1 em{font-style:italic;color:var(--spark)}
+#film h1,#film .film-t{letter-spacing:-.015em;font-size:clamp(46px,8.4vw,112px);line-height:.94}
 
 /* intro statement */
 .hero{padding-block:clamp(2.4rem,6vw,4.5rem) 0}
-.say{font:700 clamp(1.9rem,5.2vw,4.2rem)/1.04 var(--display);letter-spacing:-.035em;max-width:20ch;text-wrap:balance}
-.say b{color:var(--violet);font-weight:700}
+.say{font:500 clamp(2.2rem,5.8vw,4.8rem)/1.02 var(--display);letter-spacing:-.015em;max-width:20ch;text-wrap:balance}
+.say b{color:var(--spark);font-weight:500;font-style:italic}
 .say-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:1.5rem 4rem;align-items:end}
 .say-row > *{min-width:0}
 .say-row p.sub{color:var(--mute);max-width:34ch}
@@ -64,19 +65,19 @@ main > section{scroll-margin-top:72px}
 .sec{padding-block:clamp(3.6rem,9vw,7rem)}
 .sec.paper{background:var(--paper)}
 .head{display:grid;gap:1rem;max-width:48rem;margin-bottom:clamp(2rem,5vw,3.4rem)}
-h2{font-size:clamp(2.2rem,6vw,4.6rem)}
+h2{font-size:clamp(2.7rem,7vw,5.6rem)}
 .lede{color:var(--mute);max-width:36rem;font-size:1.06rem}
 
 /* chapters */
 .chap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.6rem 4.5rem;align-items:center;padding-block:clamp(2rem,5vw,3.6rem);border-top:1px solid var(--line)}
 .chap > *{min-width:0}
 .chap:nth-of-type(even) .frame{order:-1}
-.letter{font:800 clamp(4rem,11vw,8.5rem)/.8 var(--display);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--violet);display:block;margin-bottom:.25em}
-.chap h3{font-size:clamp(1.6rem,3.4vw,2.6rem)}
+.letter{font:500 clamp(4rem,11vw,8.5rem)/.8 var(--display);letter-spacing:-.02em;font-style:italic;color:transparent;-webkit-text-stroke:1.2px var(--spark);display:block;margin-bottom:.25em}
+.chap h3{font-size:clamp(2rem,4vw,3.2rem)}
 .chap p{color:var(--mute);margin-top:.9rem;max-width:34rem}
 .do{margin-top:1.1rem;padding-top:1rem;border-top:1px dashed var(--line);font-size:.96rem;color:var(--ink)}
 .do b{font:600 .74rem/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--spark-ink);display:block;margin-bottom:.3rem}
-.frame{position:relative;overflow:hidden;border-radius:26px;aspect-ratio:4/3;background:linear-gradient(135deg,var(--night-2),var(--night));max-width:100%}
+.frame{position:relative;overflow:hidden;border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 90px -40px rgba(240,169,42,.35);aspect-ratio:4/3;background:linear-gradient(135deg,var(--night-2),var(--night));max-width:100%}
 .frame::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 62%,var(--g,#7a5cff) 78%,transparent 92%);filter:blur(46px);opacity:.8;animation:spin 14s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
@@ -90,7 +91,7 @@ h2{font-size:clamp(2.2rem,6vw,4.6rem)}
 .wave-list{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.16)}
 .wave{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:.6rem 2.5rem;align-items:center;padding:1.4rem 0;border-bottom:1px solid rgba(255,255,255,.16)}
 .wave > *{min-width:0}
-.wave h3{font-size:clamp(1.7rem,3.6vw,2.6rem)}
+.wave h3{font-size:clamp(2.1rem,4.2vw,3.2rem)}
 .wave span{display:block;color:var(--on-night-mute);font-size:.96rem;margin-top:.45rem}
 .wave svg{display:block;width:100%;height:76px;overflow:visible}
 .wave path{fill:none;stroke:var(--spark);stroke-width:2.5;stroke-linecap:round}
@@ -99,9 +100,9 @@ h2{font-size:clamp(2.2rem,6vw,4.6rem)}
 /* practices */
 .prac{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:26px;overflow:hidden}
 .prac li{min-width:0;background:var(--paper);padding:clamp(1.3rem,3vw,2.1rem);display:grid;gap:.6rem;align-content:start;transition:background .35s,color .35s}
-.prac li:hover{background:var(--ink);color:var(--on-night)}
-.prac li:hover span{color:var(--on-night-mute)}
-.prac b{font:700 1.4rem/1.1 var(--display);letter-spacing:-.03em}
+.prac li:hover{background:var(--spark);color:var(--dark)}
+.prac li:hover span{color:var(--dark)}
+.prac b{font:500 1.75rem/1.05 var(--display);letter-spacing:-.01em}
 .prac span{color:var(--mute);font-size:.96rem}
 @media (max-width:900px){.prac{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:540px){.prac{grid-template-columns:minmax(0,1fr)}}
@@ -111,7 +112,7 @@ h2{font-size:clamp(2.2rem,6vw,4.6rem)}
 .faq-grid > *{min-width:0}
 details{border-top:1px solid var(--line);padding:1.2rem 0}
 details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;font:700 1.25rem/1.25 var(--display);letter-spacing:-.02em}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;font:500 1.6rem/1.2 var(--display);letter-spacing:-.01em}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--violet);font-weight:600;transition:transform .3s}
 details[open] summary::after{transform:rotate(45deg)}
@@ -125,8 +126,8 @@ details p{color:var(--mute);margin-top:.8rem;max-width:40rem}
 .cta::after{content:"";position:absolute;inset:0;background:rgba(8,6,22,.5);pointer-events:none}
 .cta .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:2.5rem 4rem;align-items:center}
 .cta .wrap > *{min-width:0}
-.cta h2{font-size:clamp(2.4rem,7vw,5.4rem)}
-.cta h2 em{font-style:normal;color:var(--spark)}
+.cta h2{font-size:clamp(2.9rem,8vw,6.4rem)}
+.cta h2 em{font-style:italic;color:var(--spark)}
 .cta .lede{color:var(--on-night-mute);margin-top:1.1rem}
 form,.done{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:26px;padding:clamp(1.2rem,3vw,2rem);display:grid;gap:1rem;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .f{display:grid;gap:.4rem;min-width:0}
@@ -142,7 +143,7 @@ textarea{min-height:5.5rem;resize:vertical}
 
 footer{background:var(--night);color:var(--on-night-mute);padding-block:2rem;font-size:.9rem;border-top:1px solid rgba(255,255,255,.14)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
-footer strong{color:var(--on-night);font:800 1.05rem/1 var(--display)}
+footer strong{color:var(--on-night);font:600 1.4rem/1 var(--display)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film-bg::before,.film-bg::after,.frame::before,.brand i{animation:none}}
 </style>
 
@@ -160,7 +161,7 @@ footer strong{color:var(--on-night);font:800 1.05rem/1 var(--display)}
 </header>
 
 <main id="top">
-<section class="film" id="film" aria-label="Brain X Spark in five shots" style="--n:5;--film-font:var(--display);--film-weight:700">
+<section class="film" id="film" aria-label="Brain X Spark in five shots" style="--n:5;--film-font:var(--display);--film-weight:500">
   <div class="film-stage">
     <div class="film-bg on" style="--c1:#6d4bff;--c2:#f2a516" aria-hidden="true"></div>
     <div class="film-bg" style="--c1:#f2a516;--c2:#c0392b" aria-hidden="true"></div>
@@ -711,5 +712,5 @@ footer strong{color:var(--on-night);font:800 1.05rem/1 var(--display)}
   } catch (err) { /* page stays as it was */ }
 })();
 </script>
-<style>.mx-band{background:linear-gradient(120deg,#1a1440,#0c0a1c 55%,#3a1d6e)}.mx-v{opacity:0;transition:opacity .6s}.mx-v.has{opacity:1}</style>
+<style>.film-stage::after,.mx-band::before{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(0deg,#0b0a17,rgba(11,10,23,0));pointer-events:none;z-index:1}.mx-band::before{top:0;bottom:auto;transform:scaleY(-1);z-index:1}.mx-band{box-shadow:inset 0 -90px 70px -40px #0b0a17}.film-seg,.film-cap{z-index:2}.mx-band{background:linear-gradient(120deg,#1a1440,#0c0a1c 55%,#3a1d6e)}.mx-v{opacity:0;transition:opacity .6s}.mx-v.has{opacity:1}</style>
 <script>[].forEach.call(document.querySelectorAll(".mx-v"),function(v){v.removeAttribute("poster");v.addEventListener("loadeddata",function(){v.classList.add("has")})});</script>
