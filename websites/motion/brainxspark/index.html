@@ -6,14 +6,14 @@
 /* Layout concept: one continuous film. A fixed full-screen stage plays behind the whole page and every section is a scene of it; type sits directly on the footage, tall Cormorant serif with amber italics, chapters lettered A to F. Single dark look by choice. */
 :root{
   --bg:#07060f; --ink:#f4efe4; --mute:#c4bfd8; --line:rgba(255,255,255,.18);
-  --spark:#f0a92a; --dark:#120e25; --glass:rgba(10,8,24,.5); --focus:#8fb8ff;
+  --spark:#f0a92a; --dark:#120e25; --glass:rgba(10,8,24,.72); --focus:#8fb8ff;
   --display:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --body:"Hanken Grotesk","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth}
+
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
 h1,h2,h3{font-family:var(--display);font-weight:500;line-height:.96;letter-spacing:-.015em;margin:0;text-wrap:balance}
 p{margin:0}
@@ -30,7 +30,7 @@ a{color:inherit}
 
 /* the stage: every clip, full screen, fixed behind the page */
 .stage{position:fixed;inset:0;z-index:0;background:var(--bg);overflow:hidden}
-.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;will-change:opacity,transform}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;transform:translateZ(0)}
 .stage video.on{opacity:1}
 .stage-dim{position:absolute;inset:0;background:var(--bg);opacity:.35}
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,6,15,.9) 0%,rgba(7,6,15,.5) 34%,rgba(7,6,15,0) 66%),radial-gradient(120% 90% at 50% 40%,transparent 40%,rgba(7,6,15,.5) 100%);pointer-events:none}
@@ -38,7 +38,7 @@ main,footer{position:relative;z-index:1}
 main{overflow-x:clip}
 
 /* nav */
-.nav{position:fixed;left:0;right:0;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(180deg,rgba(7,6,15,.9),rgba(7,6,15,.55));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{position:fixed;left:0;right:0;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:rgba(7,6,15,.86);border-bottom:1px solid rgba(255,255,255,.08)}
 .nav .wrap{display:flex;align-items:center;gap:1.5rem;min-height:64px}
 .brand{font:600 1.5rem/1 var(--display);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:.35em}
 .brand i{font-style:normal;color:var(--spark);display:inline-block;animation:tw 3.2s ease-in-out infinite}
@@ -110,7 +110,7 @@ h2{font-size:clamp(2.8rem,7.4vw,6rem)}
 .wave path{fill:none;stroke:var(--spark);stroke-width:2.5;stroke-linecap:round}
 @media (max-width:700px){.wave{grid-template-columns:minmax(0,1fr)}}
 .prac{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.prac li{min-width:0;background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:clamp(1.3rem,3vw,2rem);display:grid;gap:.6rem;align-content:start;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .35s,color .35s,transform .35s}
+.prac li{min-width:0;background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:clamp(1.3rem,3vw,2rem);display:grid;gap:.6rem;align-content:start;transition:background .35s,color .35s,transform .35s}
 .prac li:hover{background:var(--spark);color:var(--dark);transform:translateY(-6px)}
 .prac li:hover span{color:var(--dark)}
 .prac b{font:500 1.8rem/1.05 var(--display)}
@@ -130,7 +130,7 @@ details p{color:var(--mute);margin-top:.8rem;max-width:40rem}
 .enq{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:2.5rem 4rem;align-items:center;min-height:80svh}
 .enq > *{min-width:0}
 .enq h2{font-size:clamp(3rem,8.4vw,6.8rem)}
-form,.done{background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:clamp(1.2rem,3vw,2rem);display:grid;gap:1rem;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+form,.done{background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:clamp(1.2rem,3vw,2rem);display:grid;gap:1rem;}
 .f{display:grid;gap:.4rem;min-width:0}
 label{font-weight:600;font-size:.9rem}
 input,textarea{font:inherit;color:var(--ink);background:rgba(7,6,15,.6);border:1px solid var(--line);border-radius:12px;padding:.8em .9em;width:100%;min-width:0}
@@ -146,7 +146,7 @@ footer strong{color:var(--ink);font:600 1.4rem/1 var(--display)}
 /* items rise in as they arrive (only once the script is running) */
 .live .rise{opacity:0;transform:translateY(54px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
 .live .rise.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand i,.band div,.hint-scroll{animation:none}}
+@media (prefers-reduced-motion:reduce){.brand i,.band div,.hint-scroll{animation:none}}
 </style>
 
 <div class="bar" id="bar" aria-hidden="true"></div>
@@ -393,54 +393,49 @@ footer strong{color:var(--ink);font:600 1.4rem/1 var(--display)}
     var rail = {}; each('.rail a', function(a){ rail[a.getAttribute('data-r')] = a; });
     var wavesEl = document.getElementById('states'), railEl = document.querySelector('.rail');
     root.classList.add('live');
-    var t = vids.map(function(){ return 0; }), cur = -1, curCh = '', dim = 0.35, lastScroll = -1e9, running = false, raf = 0, primed = false;
-    window.addEventListener('scroll', function(){ lastScroll = performance.now(); }, { passive: true });
+    var cur = -1, curCh = '', dim = 0.35, running = false, raf = 0, vh = window.innerHeight, M = [];
+    // section positions are measured once (and again on resize), so scrolling never forces a layout
+    function measure(){
+      vh = window.innerHeight; var y = window.scrollY;
+      M = secs.map(function(el){ var r = el.getBoundingClientRect(); return { el: el, top: r.top + y, h: r.height, pinned: el.classList.contains('scene'), idx: +el.getAttribute('data-v'), ch: el.getAttribute('data-ch') || '', dim: +(el.getAttribute('data-dim') || 0.18), inn: el.querySelector('.pin-in'), lt: el.querySelector('.letter'), first: el.hasAttribute('data-first') }; });
+      var w = wavesEl.getBoundingClientRect(); wavesTop = w.top + y; wavesH = w.height; maxY = root.scrollHeight - vh;
+    }
+    var wavesTop = 0, wavesH = 0, maxY = 1;
     function prime(i){ var v = vids[i]; if (!v || v._p) return; v._p = 1; v.preload = 'auto'; try { v.load(); } catch (e) {} }
-    function unlock(){ if (primed) return; primed = true; vids.forEach(function(v, i){ if (i === cur) return; try { var p = v.play(); if (p && p.then) p.then(function(){ if (vids[cur] !== v) v.pause(); }).catch(function(){}); } catch (e) {} }); }
-    window.addEventListener('touchstart', unlock, { passive: true, once: true });
+    function play(v){ v.loop = true; try { var pl = v.play(); if (pl && pl.catch) pl.catch(function(){}); } catch (e) {} }
+    window.addEventListener('touchstart', function(){ if (vids[cur] && vids[cur].paused) play(vids[cur]); }, { passive: true });
     function frame(ms){
       raf = 0; if (!running) return;
-      var vh = window.innerHeight, c = vh * 0.5, act = null, r, i;
-      for (i = 0; i < secs.length; i++) { r = secs[i].getBoundingClientRect(); if (r.top <= c && r.bottom > c) { act = secs[i]; break; } if (r.top > c) { act = secs[Math.max(0, i - 1)]; break; } }
-      if (!act) act = secs[secs.length - 1];
-      r = act.getBoundingClientRect();
-      var pinned = act.classList.contains('scene');
-      var p = pinned ? clamp(-r.top / Math.max(1, r.height - vh)) : clamp((vh - r.top) / (r.height + vh));
-      var idx = +act.getAttribute('data-v');
-      if (idx !== cur) {
-        cur = idx;
-        vids.forEach(function(v, k){ v.classList.toggle('on', k === idx); if (k !== idx && !v.paused) v.pause(); });
-        prime(idx); var nx = secs[secs.indexOf(act) + 1]; if (nx) prime(+nx.getAttribute('data-v'));
-      }
-      var ch = act.getAttribute('data-ch') || '';
-      if (ch !== curCh) { if (rail[curCh]) rail[curCh].classList.remove('on'); if (rail[ch]) rail[ch].classList.add('on'); curCh = ch; railEl.classList.toggle('show', !!ch); }
-      var v = vids[idx], d = (v.duration && isFinite(v.duration)) ? v.duration : 8;
-      if (performance.now() - lastScroll < 280) {          // scrolling: the scroll position drives the frame
-        if (!v.paused) { v.pause(); t[idx] = v.currentTime; }
-        t[idx] += (p * (d - 0.1) - t[idx]) * 0.18;
-        if (v.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - t[idx]) > 0.03) { try { v.currentTime = t[idx]; } catch (e) {} }
-      } else if (v.paused) {                               // resting: the shot plays by itself
-        v.loop = true; try { var pl = v.play(); if (pl && pl.catch) pl.catch(function(){}); } catch (e) {}
-      }
-      v.style.transform = 'scale(' + (1.12 - 0.12 * p).toFixed(4) + ')';
-      var want = +(act.getAttribute('data-dim') || 0.18); dim += (want - dim) * 0.08; dimEl.style.opacity = dim.toFixed(3);
+      var y = window.scrollY, c = y + vh * 0.5, act = M[M.length - 1], i, m;
+      for (i = 0; i < M.length; i++) { m = M[i]; if (m.top <= c && m.top + m.h > c) { act = m; break; } if (m.top > c) { act = M[Math.max(0, i - 1)]; break; } }
+      var p = act.pinned ? clamp((y - act.top) / Math.max(1, act.h - vh)) : clamp((y + vh - act.top) / (act.h + vh));
+      if (act.idx !== cur) {                 // a new scene: its clip simply plays; the old one stops once it has faded out
+        var old = vids[cur]; cur = act.idx;
+        vids.forEach(function(v, k){ v.classList.toggle('on', k === cur); });
+        play(vids[cur]);
+        if (old) setTimeout(function(){ if (vids[cur] !== old) old.pause(); }, 1000);
+        prime(cur); var nx = M[M.indexOf(act) + 1]; if (nx) prime(nx.idx);
+      } else if (vids[cur].paused && !document.hidden) play(vids[cur]);
+      if (act.ch !== curCh) { if (rail[curCh]) rail[curCh].classList.remove('on'); if (rail[act.ch]) rail[act.ch].classList.add('on'); curCh = act.ch; railEl.classList.toggle('show', !!curCh); }
+      vids[cur].style.transform = 'scale(' + (1.1 - 0.1 * p).toFixed(4) + ')';
+      if (Math.abs(act.dim - dim) > 0.004) { dim += (act.dim - dim) * 0.08; dimEl.style.opacity = dim.toFixed(3); }
       // pinned text: rises in, holds, lifts away
-      scenes.forEach(function(sc){
-        var q = sc.getBoundingClientRect(); if (q.bottom < -vh || q.top > vh * 2) return;
-        var sp = clamp(-q.top / Math.max(1, q.height - vh)), first = sc.hasAttribute('data-first');
-        var pre = clamp((vh - q.top) / vh);                       // 0..1 while the scene is arriving
-        var e = first ? 1 : clamp((pre - 0.55) / 0.45 + sp / 0.12), x = clamp((sp - 0.78) / 0.22);
-        var inn = sc.querySelector('.pin-in'), lt = sc.querySelector('.letter');
-        inn.style.opacity = (e * (1 - x)).toFixed(3);
-        inn.style.transform = 'translate3d(0,' + ((1 - e) * 70 - x * 90).toFixed(1) + 'px,0)';
-        if (lt) lt.style.transform = 'translate3d(' + (sp * 44).toFixed(1) + 'px,0,0)';
-      });
-      var max = root.scrollHeight - vh; bar.style.transform = 'scaleX(' + (max > 0 ? clamp(window.scrollY / max) : 0) + ')';
-      if (wavesEl) { var w = wavesEl.getBoundingClientRect(); if (w.bottom > 0 && w.top < vh) draw(ms / 1000); }
+      for (i = 0; i < M.length; i++) {
+        m = M[i]; if (!m.pinned || m.top + m.h < y - vh || m.top > y + vh * 2) continue;
+        var sp = clamp((y - m.top) / Math.max(1, m.h - vh)), pre = clamp((y + vh - m.top) / vh);
+        var en = m.first ? 1 : clamp((pre - 0.55) / 0.45 + sp / 0.12), x = clamp((sp - 0.78) / 0.22);
+        m.inn.style.opacity = (en * (1 - x)).toFixed(3);
+        m.inn.style.transform = 'translate3d(0,' + ((1 - en) * 70 - x * 90).toFixed(1) + 'px,0)';
+        if (m.lt) m.lt.style.transform = 'translate3d(' + (sp * 44).toFixed(1) + 'px,0,0)';
+      }
+      bar.style.transform = 'scaleX(' + (maxY > 0 ? clamp(y / maxY) : 0) + ')';
+      if (wavesTop + wavesH > y && wavesTop < y + vh) draw(ms / 1000);
       raf = requestAnimationFrame(frame);
     }
     function sync(){ var want = !document.hidden; if (want && !running) { running = true; raf = requestAnimationFrame(frame); } else if (!want && running) { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; vids.forEach(function(v){ if (!v.paused) v.pause(); }); } }
     document.addEventListener('visibilitychange', sync);
+    measure(); window.addEventListener('resize', measure); window.addEventListener('load', measure); setTimeout(measure, 1500);
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.querySelector('main'));
     prime(0); prime(1); sync();
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
