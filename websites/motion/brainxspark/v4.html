@@ -1,0 +1,680 @@
+<title>Brain X Spark</title>
+<meta name="claude:search" content="Brain X Spark is a six-chapter practice course in breath, attention, meditation and focus. This version of the site is warm and ceremonial: a deep maroon page with gold line work where each film is seen through a round window that opens to the full screen and closes again as you scroll. It walks through the six chapters A to F on a gold thread of lamps, the five-element meditation, four brain-wave states, the practices, questions and an enquiry form set in a hall of oil lamps.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@300;400;500;600&display=swap">
+<style>
+/* Diya: oxblood ground, saffron-gold line work, ivory type. Every film is a round window on a gold thread:
+   a small disc with turning rings that opens to the whole screen and closes again. One committed dark look. */
+:root{
+  --ground:#2a0a10; --ground-2:#3a0f18; --deep:#190508;
+  --ivory:#f7ecd8; --mute:#dcc4a4; --gold:#dfb463; --saffron:#f4a024; --focus:#ffe2a6;
+  --line:rgba(223,180,99,.36); --line-soft:rgba(223,180,99,.16);
+  --panel:rgba(30,7,11,.9); --head:rgba(33,8,13,.95); --field:rgba(20,4,7,.72);
+  --scrim-9:rgba(25,5,8,.93); --scrim-6:rgba(25,5,8,.62); --scrim-3:rgba(25,5,8,.3); --scrim-0:rgba(25,5,8,0);
+  --glow:rgba(244,160,36,.6); --glow-0:rgba(244,160,36,0);
+  --display:"Marcellus","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --body:"Mukta","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --gut-l:max(16px,env(safe-area-inset-left,0px)); --gut-r:max(16px,env(safe-area-inset-right,0px));
+  --D:100vmax; --w:100vw; --h:100vh; --d0:180px; --dw:290px; --df:240px; --capTop:56vh; --railY:50%; --pitch:40px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ivory);font-family:var(--body);font-size:17px;line-height:1.6;font-weight:400;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ol,ul{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+main{position:relative;overflow-x:clip}
+.eb{font:500 .78rem/1.3 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.2em 1.5em;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:var(--deep);font:600 1rem/1.1 var(--body);text-decoration:none;cursor:pointer;transition:transform .3s,background-color .3s,color .3s}
+.btn:hover{background:var(--saffron);border-color:var(--saffron);transform:translateY(-2px)}
+.btn.line{background:var(--scrim-3);color:var(--ivory)}
+.btn.line:hover{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+#rA circle,#rB circle{fill:none;stroke:var(--gold)}
+
+/* header */
+.top{position:fixed;left:0;right:0;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px);background:var(--head);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1.6rem;min-height:56px;max-width:1240px}
+.brand{display:flex;align-items:center;gap:.6em;font:400 1.22rem/1 var(--display);letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+.brand i{width:15px;height:15px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;flex:none}
+.brand i::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--saffron);animation:ember 3.4s ease-in-out infinite}
+.brand b{font-weight:400;color:var(--gold)}
+@keyframes ember{50%{transform:scale(1.7);opacity:.6}}
+.top ul{list-style:none;display:flex;gap:1.6rem;margin:0 0 0 auto;padding:0;font-size:.96rem}
+.top ul a{text-decoration:none;color:var(--mute);padding:.5em 0;transition:color .3s}
+.top ul a:hover{color:var(--gold)}
+.top .btn{min-height:36px;padding-inline:1.15em;font-size:.92rem}
+.bar{position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--saffron);transform:scaleX(0);transform-origin:0 50%}
+@media (max-width:820px){.top ul{display:none}.top .btn{margin-left:auto}}
+
+/* the thread of six lamps (only once the script is running) */
+.rail{display:none}
+.live .rail{display:flex;flex-direction:column;position:fixed;z-index:20;left:max(6px,env(safe-area-inset-left,0px));top:var(--railY);transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity .5s}
+.live .rail.show{opacity:1;pointer-events:auto}
+.live.wide .rail{left:max(26px,env(safe-area-inset-left,0px))}
+.rail::before,.rail .fill{content:"";position:absolute;left:14px;top:calc(var(--pitch)/2);bottom:calc(var(--pitch)/2);width:1px;background:var(--line)}
+.rail .fill{background:var(--saffron);transform:scaleY(0);transform-origin:50% 0}
+.rail a{position:relative;z-index:1;height:var(--pitch);width:29px;display:flex;align-items:center;text-decoration:none;font:400 .82rem/1 var(--display);color:var(--mute)}
+.rail a span{position:absolute;left:38px;opacity:.75;display:none}
+.wide .rail a span{display:block}
+.rail a::before{content:"";position:absolute;left:10px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;border:1px solid var(--gold);background:var(--ground);transition:background-color .5s,transform .5s}
+.rail a.lit::before{background:var(--gold)}
+.rail a.now::before{background:var(--saffron);transform:scale(1.35)}
+.rail a::after{content:"";position:absolute;left:-.5px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,var(--glow-0) 68%);opacity:0;transform:scale(.4);transition:opacity .6s,transform .6s}
+.rail a.lit::after{opacity:.35;transform:scale(.7)}
+.rail a.now::after{opacity:1;transform:scale(1);animation:flick 2.6s ease-in-out infinite}
+.rail a.now span,.rail a.lit span{color:var(--gold);opacity:1}
+@keyframes flick{0%,100%{transform:scale(1)}40%{transform:scale(1.18)}70%{transform:scale(.92)}}
+
+/* scenes: static reading layout first (no script, or reduced motion) */
+.scene{position:relative;padding-block:clamp(2.6rem,7vh,4.5rem)}
+.scene:first-child{padding-top:calc(56px + clamp(2rem,6vh,4rem))}
+.pin{position:relative;display:grid;justify-items:center;gap:1.3rem;text-align:center;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.orb{width:min(70vw,330px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:1px solid var(--line);background:var(--deep)}
+.orb video{display:block;width:100%;height:100%;object-fit:cover}
+.closed,.veil,.rg{display:none}
+.capw,.capf{max-width:680px;display:grid;gap:.8rem;justify-items:center}
+h1{font-size:clamp(2.1rem,8.6vw,2.9rem)}
+.t{font:400 clamp(2rem,6.2vw,4.6rem)/1.08 var(--display);text-wrap:balance}
+.t2{font:400 clamp(1.55rem,4vw,2.9rem)/1.16 var(--display);text-wrap:balance}
+.p{font-size:clamp(1rem,1.35vw,1.16rem);line-height:1.55;color:var(--ivory);max-width:46ch;font-weight:300}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:.4rem}
+.chap h3{font-size:clamp(1.7rem,7.2vw,2.75rem)}
+.ch{display:flex;align-items:center;gap:.8em}
+.ch b{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font:400 1.18rem/1 var(--display);letter-spacing:0;color:var(--ivory);flex:none}
+.els{list-style:none;padding:0;display:flex;justify-content:center;gap:clamp(8px,2.4vw,26px);margin-top:.5rem}
+.els li{display:grid;justify-items:center;gap:.45rem;font:500 .72rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.els svg{width:clamp(44px,11vw,58px);height:auto;display:block}
+.els circle,.els path{fill:none;stroke:var(--gold);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.els .dot{fill:var(--saffron);stroke:none}
+
+/* scenes: the scrolling film (script running) */
+.live .scene{height:calc(var(--len,2.4)*100vh);height:calc(var(--len,2.4)*100svh);padding:0}
+.live .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:block;padding:0;text-align:center}
+.live .closed{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}
+.live .thread{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.live .tag{position:absolute;left:0;right:0;top:calc(50% + var(--d0)*.94);font:500 .74rem/1.2 var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.live .tag span{background:var(--ground);padding:.5em 1em}
+.live .rg{display:block;position:absolute;left:50%;top:50%;width:var(--sz);height:var(--sz);margin:calc(var(--sz)/-2) 0 0 calc(var(--sz)/-2);pointer-events:none}
+.rg.s{--sz:calc(var(--d0)*2)}
+.rg.w{--sz:calc(var(--dw)*2);z-index:3;opacity:0}
+.live .rg.f{--sz:calc(var(--df)*2);top:44%;opacity:.6}
+.rg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:spin 90s linear infinite;animation-play-state:paused}
+.rg svg + svg{animation-duration:140s;animation-direction:reverse}
+.act .rg svg{animation-play-state:running}
+.live:not(.wide) .rg.w svg + svg{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.live .orb{position:absolute;z-index:2;left:50%;top:50%;width:var(--D);height:var(--D);margin:calc(var(--D)/-2) 0 0 calc(var(--D)/-2);border:0;aspect-ratio:auto;transform:scale(.2);will-change:transform}
+.live .orb video{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2);will-change:transform}
+.live .veil{display:block;position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none}
+.shade{position:absolute;inset:0;background:linear-gradient(0deg,var(--scrim-9) 0%,var(--scrim-6) 32%,var(--scrim-0) 64%),linear-gradient(180deg,var(--scrim-6) 0%,var(--scrim-0) 22%)}
+.live .capf{position:absolute;z-index:5;left:0;right:0;bottom:clamp(34px,8vh,92px);max-width:820px;margin-inline:auto;padding-left:var(--gut-l);padding-right:var(--gut-r);opacity:0;will-change:transform,opacity}
+.live .capw{position:absolute;z-index:5;left:0;right:0;top:var(--capTop);bottom:10px;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.7rem;padding-left:var(--gut-l);padding-right:var(--gut-r);will-change:transform,opacity}
+.live .capw.off{pointer-events:none}
+.live .capw > *{max-width:30rem}
+.live.wide .capw{left:50%;top:56px;bottom:0;justify-content:center;align-items:flex-start;text-align:left;gap:1rem;padding:0 max(32px,4vw) 0 10.5vw}
+.live.wide .flip .capw{left:0;right:50%;padding:0 10.5vw 0 max(104px,8vw)}
+.live.wide h1{font-size:clamp(2.6rem,4.6vw,4.3rem)}
+.live.wide .chap h3{font-size:clamp(2rem,3.3vw,3rem)}
+.live.wide .cta{justify-content:flex-start}
+.live:not(.wide) .capw .p{font-size:1rem;line-height:1.5}
+@media (max-height:720px){
+  .live:not(.wide) h1{font-size:1.85rem}
+  .live:not(.wide) .chap h3{font-size:1.55rem}
+  .live:not(.wide) .capw{gap:.5rem}
+  .live:not(.wide) .capw .p{font-size:.94rem;line-height:1.42}
+  .live:not(.wide) .ch b{width:30px;height:30px;font-size:1rem}
+}
+
+/* the lamp hall: the last film stays open behind the enquiry */
+.last{padding-bottom:0}
+.over{position:relative;z-index:6}
+.live .last{height:auto}
+.live .over{padding-top:45vh;padding-top:45svh}
+.fin{display:grid;gap:2rem;justify-items:center;text-align:center;padding-top:1rem;padding-bottom:clamp(3rem,9vh,6rem)}
+.fin-head{display:grid;gap:1rem;justify-items:center;scroll-margin-top:92px}
+.fin-head h2{font-size:clamp(2.3rem,7vw,4.6rem)}
+.fin-form{width:100%;max-width:520px;text-align:left}
+form,.done{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:clamp(1.2rem,3.4vw,2rem);display:grid;gap:1rem}
+.f{display:grid;gap:.35rem;min-width:0}
+label{font:500 .9rem/1.3 var(--body);letter-spacing:.04em;color:var(--mute)}
+input,textarea{font:inherit;color:var(--ivory);background:var(--field);border:1px solid var(--line);border-radius:14px;padding:.75em .95em;width:100%;min-width:0}
+input:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:5.4rem;resize:vertical}
+.hint{font-size:.9rem;color:var(--mute)}
+.done h3{font-size:1.9rem}
+.done p{color:var(--mute)}
+.done .btn{justify-self:start}
+.foot{border-top:1px solid var(--line);background:var(--head);color:var(--mute);font-size:.92rem;padding-block:1.6rem}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;align-items:baseline}
+.foot strong{font:400 1.2rem/1 var(--display);letter-spacing:.06em;color:var(--ivory)}
+
+/* reading sections on the maroon ground */
+.flow{position:relative;overflow:hidden;padding-block:clamp(5rem,15vh,9.5rem);text-align:center}
+.flow::before,.flow::after{content:"";position:absolute;left:50%;width:1px;height:clamp(2.4rem,7vh,4.4rem);background:var(--line)}
+.flow::before{top:0}.flow::after{bottom:0}
+.head{display:grid;gap:1rem;justify-items:center;margin-bottom:clamp(2.2rem,6vw,3.6rem)}
+h2{font-size:clamp(2.1rem,6vw,4rem)}
+.lede{color:var(--mute);max-width:36rem;font-size:1.08rem;font-weight:300}
+.orn{position:absolute;left:50%;top:50%;width:min(150vw,940px);aspect-ratio:1;margin:0;transform:translate(-50%,-50%);opacity:.3;pointer-events:none}
+.orn svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 160s linear infinite}
+.orn svg + svg{animation-duration:220s;animation-direction:reverse}
+.say{position:relative;font:400 clamp(1.9rem,5.4vw,3.9rem)/1.16 var(--display);max-width:20ch;margin-inline:auto;text-wrap:balance}
+.say em{font-style:normal;color:var(--gold)}
+.say + p{position:relative;color:var(--mute);max-width:34ch;margin:1.6rem auto 0;font-size:1.1rem;font-weight:300}
+
+.waves{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 1.2rem}
+.waves li{display:grid;justify-items:center;gap:.7rem;align-content:start;min-width:0}
+.wv{position:relative;width:clamp(96px,11vw,132px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:1px solid var(--gold);background:var(--deep)}
+.wv::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid var(--line-soft)}
+.wv svg{position:absolute;left:0;top:0;width:400%;height:100%;animation:drift var(--t,8s) linear infinite}
+.wv path{fill:none;stroke:var(--saffron);stroke-width:2;vector-effect:non-scaling-stroke}
+@keyframes drift{to{transform:translateX(-50%)}}
+.waves h3{font-size:1.7rem}
+.waves span{color:var(--mute);font-size:.98rem;max-width:20ch;font-weight:300}
+.waves small{font:500 .7rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+@media (max-width:760px){.waves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.prac{list-style:none;padding:0;margin-inline:auto;max-width:900px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem;text-align:left}
+.prac li{position:relative;padding:0 0 2rem 2.4rem;border-left:1px solid var(--line);min-width:0}
+.prac li::before{content:"";position:absolute;left:-7px;top:.35rem;width:13px;height:13px;border-radius:50%;border:1px solid var(--gold);background:var(--ground)}
+.prac li::after{content:"";position:absolute;left:-3px;top:calc(.35rem + 4px);width:5px;height:5px;border-radius:50%;background:var(--saffron)}
+.prac b{display:block;font:400 1.5rem/1.2 var(--display)}
+.prac span{color:var(--mute);font-weight:300}
+@media (max-width:700px){.prac{grid-template-columns:minmax(0,1fr);max-width:26rem}}
+
+.faq{max-width:760px;margin-inline:auto;text-align:left}
+details{border-top:1px solid var(--line);padding:1.15rem 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;font:400 1.4rem/1.25 var(--display)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;border-radius:50%;border:1px solid var(--gold);transition:background-color .3s}
+details[open] summary::after{background:var(--saffron)}
+details p{color:var(--mute);margin-top:.7rem;max-width:40rem;font-weight:300}
+
+.live .rise{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--dl,0ms)}
+.live .rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .brand i::after,.orn svg,.wv svg,.rg svg{animation:none}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <g id="rA"><circle r="52" stroke-width=".5"/><circle r="58" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="0.01 6.064"/><circle r="66" stroke-width=".5" stroke-dasharray="100 38.23"/></g>
+  <g id="rB"><circle r="75" stroke-width=".5" stroke-dasharray="1.2 3.512" opacity=".75"/><circle r="86" stroke-width=".4" opacity=".6"/><circle r="86" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="0.01 67.534"/></g>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Brain X Spark, back to the top"><i aria-hidden="true"></i><span>Brain <b>X</b> Spark</span></a>
+    <ul>
+      <li><a href="#chapters">Chapters</a></li>
+      <li><a href="#states">Rhythms</a></li>
+      <li><a href="#practice">Practice</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+    <a class="btn" href="#enquire">Enquire</a>
+  </div>
+  <div class="bar" id="bar" aria-hidden="true"></div>
+</header>
+
+<nav class="rail" id="rail" aria-label="Chapters A to F">
+  <i class="fill" id="rail-fill" aria-hidden="true"></i>
+  <a href="#ch-a" aria-label="Chapter A"><span aria-hidden="true">A</span></a>
+  <a href="#ch-b" aria-label="Chapter B"><span aria-hidden="true">B</span></a>
+  <a href="#ch-c" aria-label="Chapter C"><span aria-hidden="true">C</span></a>
+  <a href="#ch-d" aria-label="Chapter D"><span aria-hidden="true">D</span></a>
+  <a href="#ch-e" aria-label="Chapter E"><span aria-hidden="true">E</span></a>
+  <a href="#ch-f" aria-label="Chapter F"><span aria-hidden="true">F</span></a>
+</nav>
+
+<main>
+  <section class="scene win" id="top" data-type="win" data-first style="--len:3">
+    <div class="pin">
+      <div class="closed" aria-hidden="true"><i class="thread"></i><div class="rg s"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><p class="tag"><span>Dawn</span></p></div>
+      <div class="orb" aria-hidden="true"><video muted loop playsinline disablepictureinpicture tabindex="-1" preload="auto" poster="media/f1.jpg"><source src="media/f1.mp4" type="video/mp4"></video></div>
+      <div class="rg w" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div>
+      <div class="veil" aria-hidden="true"><div class="rg f"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><div class="shade"></div></div>
+      <div class="capw">
+        <p class="eb">A practice course in six chapters</p>
+        <h1>A quiet flame is already lit in you.</h1>
+        <p class="p">Brain X Spark is a course of breath, attention and meditation. You take it one chapter at a time, and you practise every step yourself.</p>
+        <div class="cta"><a class="btn" href="#enquire">Ask about the course</a><a class="btn line" href="#chapters">See the six chapters</a></div>
+      </div>
+      <div class="capf">
+        <p class="t">Come the way a morning comes. Slowly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-type="full" style="--len:2.4">
+    <div class="pin">
+      <div class="closed" aria-hidden="true"><i class="thread"></i><div class="rg s"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><p class="tag"><span>Breath</span></p></div>
+      <div class="orb" aria-hidden="true"><video muted loop playsinline disablepictureinpicture tabindex="-1" preload="none" poster="media/f2.jpg"><source src="media/f2.mp4" type="video/mp4"></video></div>
+      <div class="veil" aria-hidden="true"><div class="rg f"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><div class="shade"></div></div>
+      <div class="capf">
+        <p class="t">First, you breathe.</p>
+        <p class="p">The course opens with simple yogasana and pranayama, so that your energy is awake before anything else is asked of you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-type="full" style="--len:2.4">
+    <div class="pin">
+      <div class="closed" aria-hidden="true"><i class="thread"></i><div class="rg s"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><p class="tag"><span>Stillness</span></p></div>
+      <div class="orb" aria-hidden="true"><video muted loop playsinline disablepictureinpicture tabindex="-1" preload="none" poster="media/f3.jpg"><source src="media/f3.mp4" type="video/mp4"></video></div>
+      <div class="veil" aria-hidden="true"><div class="rg f"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><div class="shade"></div></div>
+      <div class="capf">
+        <p class="t">Then the noise settles.</p>
+        <p class="p">Exercises lead a busy mind down to a deeper, calmer level. You are taken there one exercise at a time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-type="full" data-portrait="media/f4p.mp4" style="--len:2.4">
+    <div class="pin">
+      <div class="closed" aria-hidden="true"><i class="thread"></i><div class="rg s"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><p class="tag"><span>Depth</span></p></div>
+      <div class="orb" aria-hidden="true"><video muted loop playsinline disablepictureinpicture tabindex="-1" preload="none" poster="media/f4.jpg"><source src="media/f4.mp4" type="video/mp4"></video></div>
+      <div class="veil" aria-hidden="true"><div class="rg f"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><div class="shade"></div></div>
+      <div class="capf">
+        <p class="t">Most of you rests below the waterline.</p>
+        <p class="p">You look at how the conscious mind and the subconscious mind work together.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-type="full" style="--len:2.4">
+    <div class="pin">
+      <div class="closed" aria-hidden="true"><i class="thread"></i><div class="rg s"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><p class="tag"><span>One point</span></p></div>
+      <div class="orb" aria-hidden="true"><video muted loop playsinline disablepictureinpicture tabindex="-1" preload="none" poster="media/f5.jpg"><source src="media/f5.mp4" type="video/mp4"></video></div>
+      <div class="veil" aria-hidden="true"><div class="rg f"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><div class="shade"></div></div>
+      <div class="capf">
+        <p class="t">Bring it all to one point.</p>
+        <p class="p">You learn to gather your attention to a single point, and then to let it spread through your whole body.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow" aria-label="What lies hidden">
+    <div class="orn" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div>
+    <div class="wrap">
+      <p class="say rise">Petrol rests under sand. Gold and diamonds wait in mines. <em>What is strong in you is kept the same way, out of sight.</em></p>
+      <p class="rise" style="--dl:160ms">The course is how you dig. Six chapters, each one explained first and then practised by you.</p>
+    </div>
+  </section>
+
+  <section class="flow" id="chapters" aria-labelledby="h-ch" style="padding-bottom:clamp(3rem,9vh,6rem)">
+    <div class="wrap">
+      <div class="head" style="margin-bottom:0">
+        <p class="eb rise">The six chapters</p>
+        <h2 id="h-ch" class="rise">Six lamps on one thread.</h2>
+        <p class="lede rise">Each chapter gives you something to understand and something to do. They are lit in order, from A to F.</p>
+      </div>
+    </div>
+  </section>
+
+  <article class="scene win chap" id="ch-a" data-type="win" data-ch style="--len:3.3">
+    <div class="pin">
+      <div class="closed" aria-hidden="true"><i class="thread"></i><div class="rg s"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><p class="tag"><span>Chapter A</span></p></div>
+      <div class="orb" aria-hidden="true"><video muted loop playsinline disablepictureinpicture tabindex="-1" preload="none" poster="media/m1.jpg"><source src="media/m1.mp4" type="video/mp4"></video></div>
+      <div class="rg w" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div>
+      <div class="veil" aria-hidden="true"><div class="rg f"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><div class="shade"></div></div>
+      <div class="capw">
+        <p class="eb ch"><b aria-hidden="true">A</b><span>Chapter A</span></p>
+        <h3>The body's bio-electrical energy</h3>
+        <p class="p">You begin with what the course calls the bio-electrical energy of the body. You ask whether it can be raised, and what the increase is used for.</p>
+      </div>
+      <div class="capf">
+        <p class="eb">Your practice in chapter A</p>
+        <p class="t2">Simple yogasana, pranayama and exercises shaped for this chapter.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="scene win chap flip" id="ch-b" data-type="win" data-ch style="--len:3.3">
+    <div class="pin">
+      <div class="closed" aria-hidden="true"><i class="thread"></i><div class="rg s"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><p class="tag"><span>Chapter B</span></p></div>
+      <div class="orb" aria-hidden="true"><video muted loop playsinline disablepictureinpicture tabindex="-1" preload="none" poster="media/m2.jpg"><source src="media/m2.mp4" type="video/mp4"></video></div>
+      <div class="rg w" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div>
+      <div class="veil" aria-hidden="true"><div class="rg f"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><div class="shade"></div></div>
+      <div class="capw">
+        <p class="eb ch"><b aria-hidden="true">B</b><span>Chapter B</span></p>
+        <h3>The energy centres</h3>
+        <p class="p">You follow the flow of energy as it rises from the navel region, and you meet the centres the course works with along the way.</p>
+      </div>
+      <div class="capf">
+        <p class="eb">Your practice in chapter B</p>
+        <p class="t2">Exercises to develop each centre, one after another.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="scene win chap" id="ch-c" data-type="win" data-ch style="--len:3.3">
+    <div class="pin">
+      <div class="closed" aria-hidden="true"><i class="thread"></i><div class="rg s"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><p class="tag"><span>Chapter C</span></p></div>
+      <div class="orb" aria-hidden="true"><video muted loop playsinline disablepictureinpicture tabindex="-1" preload="none" poster="media/m3.jpg"><source src="media/m3.mp4" type="video/mp4"></video></div>
+      <div class="rg w" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div>
+      <div class="veil" aria-hidden="true"><div class="rg f"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><div class="shade"></div></div>
+      <div class="capw">
+        <p class="eb ch"><b aria-hidden="true">C</b><span>Chapter C</span></p>
+        <h3>The states of consciousness</h3>
+        <p class="p">You learn the stages of consciousness and the brain-wave states that go with them, and what a deeper meditative level is used for.</p>
+      </div>
+      <div class="capf">
+        <p class="eb">Your practice in chapter C</p>
+        <p class="t2">One exercise to reach that deeper level, and to work from there.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="scene win chap flip" id="ch-d" data-type="win" data-ch style="--len:3.3">
+    <div class="pin">
+      <div class="closed" aria-hidden="true"><i class="thread"></i><div class="rg s"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><p class="tag"><span>Chapter D</span></p></div>
+      <div class="orb" aria-hidden="true"><video muted loop playsinline disablepictureinpicture tabindex="-1" preload="none" poster="media/m4.jpg"><source src="media/m4.mp4" type="video/mp4"></video></div>
+      <div class="rg w" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div>
+      <div class="veil" aria-hidden="true"><div class="rg f"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><div class="shade"></div></div>
+      <div class="capw">
+        <p class="eb ch"><b aria-hidden="true">D</b><span>Chapter D</span></p>
+        <h3>Conscious and subconscious mind</h3>
+        <p class="p">You see how the two minds relate to the states of consciousness. The course pictures an iceberg: a small tip in the air, and the greater part under the water.</p>
+      </div>
+      <div class="capf">
+        <p class="eb">Your practice in chapter D</p>
+        <p class="t2">Guided sessions that grow out of chapter C.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="scene win chap" id="ch-e" data-type="win" data-ch style="--len:3.7">
+    <div class="pin">
+      <div class="closed" aria-hidden="true"><i class="thread"></i><div class="rg s"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><p class="tag"><span>Chapter E</span></p></div>
+      <div class="orb" aria-hidden="true"><video muted loop playsinline disablepictureinpicture tabindex="-1" preload="none" poster="media/m5.jpg"><source src="media/m5.mp4" type="video/mp4"></video></div>
+      <div class="rg w" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div>
+      <div class="veil" aria-hidden="true"><div class="shade"></div></div>
+      <div class="capw">
+        <p class="eb ch"><b aria-hidden="true">E</b><span>Chapter E</span></p>
+        <h3>The physical body and the astral body</h3>
+        <p class="p">This chapter is the course's teaching on the visible body, the astral body and what it names the master controller, and on how the two bodies are linked.</p>
+      </div>
+      <div class="capf">
+        <p class="eb">Your practice in chapter E</p>
+        <p class="t2">A meditation on five elements, one at a time.</p>
+        <ul class="els" id="els">
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M12 30h24M16 24h16M20 18h8"/></svg>Earth</li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M12 21q6-6 12 0t12 0M12 29q6-6 12 0t12 0"/></svg>Water</li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M24 11c7 8 8 12 8 15a8 8 0 0 1-16 0c0-3 1-7 8-15z"/><circle class="dot" cx="24" cy="27" r="2.4"/></svg>Fire</li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="12"/><circle class="dot" cx="24" cy="24" r="2.2"/></svg>Sky</li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M12 19h17a4 4 0 1 0-4-4M12 25h22M12 31h13a4 4 0 1 1-4 4"/></svg>Air</li>
+        </ul>
+        <p class="p">Earth, water, fire, sky and air, together with exercises for the tongue and the eyes.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="scene win chap flip" id="ch-f" data-type="win" data-ch style="--len:3.3">
+    <div class="pin">
+      <div class="closed" aria-hidden="true"><i class="thread"></i><div class="rg s"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><p class="tag"><span>Chapter F</span></p></div>
+      <div class="orb" aria-hidden="true"><video muted loop playsinline disablepictureinpicture tabindex="-1" preload="none" poster="media/m6.jpg"><source src="media/m6.mp4" type="video/mp4"></video></div>
+      <div class="rg w" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div>
+      <div class="veil" aria-hidden="true"><div class="rg f"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><div class="shade"></div></div>
+      <div class="capw">
+        <p class="eb ch"><b aria-hidden="true">F</b><span>Chapter F</span></p>
+        <h3>Focusing energy</h3>
+        <p class="p">You carry your attention through each part of the body in turn. You gather the energy to one point, then let it spread back through the whole body.</p>
+      </div>
+      <div class="capf">
+        <p class="eb">Your practice in chapter F</p>
+        <p class="t2">Desire charts. You sort your desires and take them one at a time.</p>
+      </div>
+    </div>
+  </article>
+
+  <section class="flow" id="states" aria-labelledby="h-st">
+    <div class="wrap">
+      <div class="head">
+        <p class="eb rise">Chapter C, drawn simply</p>
+        <h2 id="h-st" class="rise">Four rhythms, from quick to slow.</h2>
+        <p class="lede rise">Brain activity is described in four broad bands. In the course you learn to step down through them by your own choice.</p>
+      </div>
+      <ul class="waves">
+        <li class="rise"><div class="wv" style="--t:5s" aria-hidden="true"><svg viewBox="0 0 400 100" preserveAspectRatio="none"><path data-n="24" data-a="9" d="M0 50H400"/></svg></div><small>Fastest</small><h3>Beta</h3><span>Awake and busy. You talk, plan and solve.</span></li>
+        <li class="rise" style="--dl:110ms"><div class="wv" style="--t:9s" aria-hidden="true"><svg viewBox="0 0 400 100" preserveAspectRatio="none"><path data-n="12" data-a="16" d="M0 50H400"/></svg></div><small>Slower</small><h3>Alpha</h3><span>Relaxed and alert. Eyes closed, breath slow.</span></li>
+        <li class="rise" style="--dl:220ms"><div class="wv" style="--t:14s" aria-hidden="true"><svg viewBox="0 0 400 100" preserveAspectRatio="none"><path data-n="6" data-a="24" d="M0 50H400"/></svg></div><small>Slower still</small><h3>Theta</h3><span>Deep meditation, and the edge of sleep.</span></li>
+        <li class="rise" style="--dl:330ms"><div class="wv" style="--t:22s" aria-hidden="true"><svg viewBox="0 0 400 100" preserveAspectRatio="none"><path data-n="4" data-a="32" d="M0 50H400"/></svg></div><small>Slowest</small><h3>Delta</h3><span>Deep sleep without dreams.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="flow" id="practice" aria-labelledby="h-pr">
+    <div class="wrap">
+      <div class="head">
+        <p class="eb rise">What you practise</p>
+        <h2 id="h-pr" class="rise">What you will sit down and do.</h2>
+        <p class="lede rise">No equipment is needed. You need a quiet corner, and the habit of coming back to it.</p>
+      </div>
+      <ol class="prac">
+        <li class="rise"><b>Yogasana</b><span>Simple postures at the start of each session.</span></li>
+        <li class="rise" style="--dl:90ms"><b>Pranayama</b><span>Breathing exercises for energy and calm.</span></li>
+        <li class="rise"><b>Five-element meditation</b><span>Earth, water, fire, sky and air, taken one at a time.</span></li>
+        <li class="rise" style="--dl:90ms"><b>Deeper-level exercise</b><span>A guided way down from a busy mind to a quiet one.</span></li>
+        <li class="rise"><b>Body-part concentration</b><span>Attention carried through the body, then gathered to one point.</span></li>
+        <li class="rise" style="--dl:90ms"><b>Desire chart</b><span>Your desires written out, sorted, and taken one at a time.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="flow" id="faq" aria-labelledby="h-faq">
+    <div class="wrap">
+      <div class="head">
+        <p class="eb rise">Questions</p>
+        <h2 id="h-faq" class="rise">Before you write to us.</h2>
+      </div>
+      <div class="faq rise">
+        <details open><summary>Do you need to have practised before?</summary><p>No. Chapter A begins with simple yogasana and breathing, and every chapter rests on the one before it.</p></details>
+        <details><summary>Is this a medical service?</summary><p>No. Brain X Spark is a practice course in breath, attention and meditation. It is no substitute for the care of a doctor.</p></details>
+        <details><summary>When does it run, how is it taught, and what is the fee?</summary><p>Batch dates, format and fee are shared on enquiry. Leave your number below and ask.</p></details>
+        <details><summary>Who are the people in the films?</summary><p>Nobody. Every film on this page is AI-generated for illustration, and the figures in them are neither teachers nor students of the course.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene last" id="hall" data-type="last" aria-labelledby="h-enq">
+    <div class="pin">
+      <div class="closed" aria-hidden="true"><i class="thread"></i><div class="rg s"><svg viewBox="-100 -100 200 200"><use href="#rA"/></svg><svg viewBox="-100 -100 200 200"><use href="#rB"/></svg></div><p class="tag"><span>The lamp hall</span></p></div>
+      <div class="orb" aria-hidden="true"><video muted loop playsinline disablepictureinpicture tabindex="-1" preload="none" poster="media/c1.jpg"><source src="media/c1.mp4" type="video/mp4"></video></div>
+      <div class="veil" aria-hidden="true"><div class="shade" style="background:linear-gradient(0deg,var(--scrim-9) 0%,var(--scrim-6) 55%,var(--scrim-3) 100%)"></div></div>
+    </div>
+    <div class="over">
+      <div class="wrap fin">
+        <div class="fin-head" id="enquire">
+          <p class="eb">Enquire</p>
+          <h2 id="h-enq">The hall is lit. Come and sit.</h2>
+          <p class="p">Leave your name and number, and ask whatever you wish about the course.</p>
+        </div>
+        <div class="fin-form">
+          <form id="enq-form" novalidate>
+            <div class="f"><label for="enq-name">Your name</label><input id="enq-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="f"><label for="enq-phone">Phone or WhatsApp number</label><input id="enq-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+            <div class="f"><label for="enq-msg">Your question (optional)</label><textarea id="enq-msg" name="message"></textarea></div>
+            <button class="btn" type="submit" id="enq-send">Send my enquiry</button>
+            <p class="hint" id="enq-hint" role="status">This is a preview form. It is not connected yet, so nothing is sent.</p>
+          </form>
+          <div class="done" id="enq-done" hidden tabindex="-1">
+            <h3 id="enq-done-title">Thank you.</h3>
+            <p>This preview form is not connected yet, so nothing was sent. On the finished site your enquiry would reach the Brain X Spark team.</p>
+            <button class="btn line" type="button" id="enq-again">Fill it in again</button>
+          </div>
+        </div>
+      </div>
+      <div class="foot">
+        <div class="wrap">
+          <strong>Brain X Spark</strong>
+          <span>This is a practice course and not medical advice. The films on this page are AI-generated for illustration.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  function $$(s, c){ return [].slice.call((c || document).querySelectorAll(s)); }
+  function $(id){ return document.getElementById(id); }
+  function clamp(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function ss(a, b, x){ x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }
+
+  // enquiry form: a preview, nothing leaves the page
+  var form = $('enq-form'), done = $('enq-done'), hint = $('enq-hint'), hint0 = hint.textContent;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = $('enq-name').value.trim(), phone = $('enq-phone').value.trim();
+    if (!name || !phone) { hint.textContent = 'Please add your name and your phone number first.'; $(name ? 'enq-phone' : 'enq-name').focus(); return; }
+    $('enq-done-title').textContent = 'Thank you, ' + name + '.';
+    form.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
+  });
+  $('enq-again').addEventListener('click', function(){ form.reset(); hint.textContent = hint0; done.hidden = true; form.hidden = false; });
+
+  // brain-wave medallions: drawn once, then they only slide
+  $$('.wv path').forEach(function(p){
+    var n = +p.getAttribute('data-n'), a = +p.getAttribute('data-a'), d = 'M0 50';
+    for (var x = 2; x <= 400; x += 2) d += 'L' + x + ' ' + (50 - Math.sin(x / 400 * Math.PI * 2 * n) * a).toFixed(1);
+    p.setAttribute('d', d);
+  });
+
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // still page: posters and text
+
+  try {
+    var S = $$('.scene').map(function(el){
+      var q = function(s){ return el.querySelector(s); };
+      return { el: el, pin: q('.pin'), orb: q('.orb'), vid: q('video'), closed: q('.closed'), rw: q('.pin > .rg.w'), veil: q('.veil'),
+        capw: q('.capw'), capf: q('.capf'), els: el.id === 'ch-e' ? $$('.els li', el) : null,
+        type: el.getAttribute('data-type'), first: el.hasAttribute('data-first'), ch: el.hasAttribute('data-ch'),
+        side: el.classList.contains('flip') ? 1 : -1, portrait: el.getAttribute('data-portrait'), ar: 16 / 9, on: false, top: 0, h: 0, min: 1 };
+    });
+    var CH = S.filter(function(m){ return m.ch; });
+    var rail = $('rail'), fill = $('rail-fill'), dots = $$('a', rail), bar = $('bar');
+    var vw = 0, vh = 0, wh = 0, D = 1, d0 = 1, dw = 1, wxm = 0, wy = 0, maxY = 1, wide = false;
+    var lastY = -1, dirty = true, running = false, raf = 0, lit = -1, railOn = false;
+
+    // a tall phone screen gets the portrait cut of the iceberg film
+    if (window.innerWidth < 700 && window.innerHeight > window.innerWidth) S.forEach(function(m){
+      if (!m.portrait) return; m.vid.querySelector('source').src = m.portrait; m.vid.removeAttribute('poster'); m.ar = 9 / 16;
+    });
+
+    root.classList.add('live');
+
+    // everything that needs layout is measured here, never while scrolling
+    function measure(){
+      vw = root.clientWidth; wh = window.innerHeight;
+      wide = vw >= 700 && vw > wh; root.classList.toggle('wide', wide);
+      vh = S[0].pin.offsetHeight || wh;
+      D = Math.ceil(Math.sqrt(vw * vw + vh * vh) * 1.03);
+      d0 = wide ? Math.min(vh * 0.3, 250) : Math.min(vw * 0.46, vh * 0.26);
+      dw = wide ? Math.min(vh * 0.58, vw * 0.36) : Math.min(vw * 0.8, vh * 0.37);
+      wxm = wide ? vw * 0.235 : 0;
+      wy = wide ? 22 : -(vh / 2) + 56 + 26 + dw * 0.58;
+      var st = root.style;
+      st.setProperty('--D', D + 'px'); st.setProperty('--d0', d0.toFixed(1) + 'px'); st.setProperty('--dw', dw.toFixed(1) + 'px');
+      st.setProperty('--df', (Math.min(vw, vh) * 0.5).toFixed(1) + 'px');
+      st.setProperty('--capTop', (vh / 2 + wy + dw * 0.7).toFixed(1) + 'px');
+      st.setProperty('--railY', (wide ? vh / 2 + 20 : vh / 2 + wy).toFixed(1) + 'px');
+      st.setProperty('--pitch', (wide ? 46 : Math.min(42, dw / 6.4)).toFixed(1) + 'px');
+      S.forEach(function(m){
+        var w, h; if (vw / vh > m.ar) { w = vw; h = vw / m.ar; } else { h = vh; w = vh * m.ar; }
+        w = Math.ceil(w) + 2; h = Math.ceil(h) + 2; m.min = Math.min(w, h);
+        m.vid.style.setProperty('--w', w + 'px'); m.vid.style.setProperty('--h', h + 'px');
+        if (m.rw) m.rw.style.transform = 'translate3d(' + (m.side * wxm).toFixed(1) + 'px,' + wy.toFixed(1) + 'px,0)';
+      });
+      var y = window.scrollY;
+      S.forEach(function(m){ var r = m.el.getBoundingClientRect(); m.top = r.top + y; m.h = r.height; });
+      maxY = Math.max(1, root.scrollHeight - wh);
+      dirty = true;
+    }
+
+    function play(v){ try { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } catch (e) {} }
+    function prime(m){ if (!m || m.primed) return; m.primed = true; m.vid.preload = 'auto'; try { m.vid.load(); } catch (e) {} }
+    function op(el, v){ v = v < 0.004 ? 0 : v > 0.996 ? 1 : v; if (el && el._o !== v) { el._o = v; el.style.opacity = v.toFixed(3); } }
+    function ty(el, v){ el.style.transform = 'translate3d(0,' + v.toFixed(1) + 'px,0)'; }
+    function disc(m, d, cx, cy){
+      var s = d / D, k = Math.min(1, d / m.min);
+      m.orb.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')';
+      m.vid.style.transform = 'scale(' + (k / s).toFixed(4) + ')';
+    }
+
+    function frame(){
+      raf = requestAnimationFrame(frame);
+      var y = window.scrollY; if (y === lastY && !dirty) return; lastY = y; dirty = false;
+      var i, j, m, p, d, f, a, b, c, t;
+      for (i = 0; i < S.length; i++) {
+        m = S[i];
+        if (!(m.top < y + wh + 4 && m.top + m.h > y - 4)) { if (m.on) { m.on = false; m.el.classList.remove('act'); m.vid.pause(); } continue; }
+        if (!m.on) { m.on = true; m.el.classList.add('act'); prime(m); prime(S[i + 1]); play(m.vid); } else if (m.vid.paused) play(m.vid);
+        p = clamp((y - m.top) / Math.max(1, m.h - vh));
+        if (m.type === 'full') {
+          t = ss(0, 0.3, p) - ss(0.74, 1, p);
+          disc(m, d0 + (D - d0) * t, 0, 0); op(m.closed, 1 - clamp(t / 0.3));
+          a = ss(0.24, 0.36, p); b = ss(0.63, 0.73, p);
+          op(m.veil, a - b); op(m.capf, a - b); ty(m.capf, (1 - a) * 36 - b * 36);
+        } else if (m.type === 'win') {
+          a = m.first ? 1 : ss(0, 0.16, p); b = ss(0.46, 0.62, p); c = ss(0.88, 1, p);
+          if (c > 0) { d = D + (d0 - D) * c; f = 0; }
+          else if (b > 0) { d = dw + (D - dw) * b; f = 1 - ss(dw, dw + (m.min - dw) * 0.6, d); }
+          else { d = d0 + (dw - d0) * a; f = a; }
+          disc(m, d, m.side * wxm * f, wy * f);
+          op(m.closed, (1 - clamp(a * 2)) + clamp((c - 0.7) / 0.3));
+          a = m.first ? 1 : ss(0.1, 0.2, p); b = ss(0.4, 0.47, p);
+          op(m.capw, a - b); ty(m.capw, (1 - a) * 30 - b * 30);
+          t = a - b > 0.5; if (m.pe !== t) { m.pe = t; m.capw.classList.toggle('off', !t); }
+          op(m.rw, (m.first ? 1 : ss(0.12, 0.2, p)) - ss(0.42, 0.48, p));
+          a = ss(0.6, 0.68, p); b = ss(0.8, 0.87, p);
+          op(m.veil, a - b); op(m.capf, a - b); ty(m.capf, (1 - a) * 36 - b * 36);
+          if (m.els) for (j = 0; j < m.els.length; j++) op(m.els[j], 0.2 + 0.8 * ss(0.63 + j * 0.032, 0.66 + j * 0.032, p));
+        } else {
+          a = clamp((y - m.top) / (vh * 0.7)); t = ss(0, 1, a);
+          disc(m, d0 + (D - d0) * t, 0, 0); op(m.closed, 1 - clamp(t / 0.3));
+          op(m.veil, ss(0.45, 1, a) * (0.45 + 0.55 * clamp((y - m.top - vh * 0.7) / (vh * 0.6))));
+        }
+      }
+      // the thread: one lamp per chapter, lit as you reach it
+      c = y + vh * 0.5; a = 0; f = 0;
+      for (i = 0; i < CH.length; i++) if (CH[i].top <= c) { a = i + 1; f = i + clamp((c - CH[i].top) / CH[i].h); }
+      t = a > 0 && c < CH[CH.length - 1].top + CH[CH.length - 1].h;
+      if (t !== railOn) { railOn = t; rail.classList.toggle('show', t); }
+      if (a !== lit) { lit = a; dots.forEach(function(el, k){ el.classList.toggle('lit', k < a); el.classList.toggle('now', k === a - 1); }); }
+      fill.style.transform = 'scaleY(' + clamp(f / (CH.length - 1)).toFixed(4) + ')';
+      bar.style.transform = 'scaleX(' + clamp(y / maxY).toFixed(4) + ')';
+    }
+
+    function sync(){
+      if (!document.hidden && !running) { running = true; dirty = true; raf = requestAnimationFrame(frame); }
+      else if (document.hidden && running) { running = false; cancelAnimationFrame(raf); S.forEach(function(m){ m.on = false; m.el.classList.remove('act'); if (!m.vid.paused) m.vid.pause(); }); }
+    }
+    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('touchstart', function(){ S.forEach(function(m){ if (m.on && m.vid.paused) play(m.vid); }); }, { passive: true });
+
+    // chapter links land where the round window is open and the text is showing
+    $$('a[href^="#ch-"]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var id = a.getAttribute('href').slice(1), m = S.filter(function(x){ return x.el.id === id; })[0]; if (!m) return;
+        e.preventDefault(); window.scrollTo(0, m.top + (m.h - vh) * 0.26);
+      });
+    });
+
+    measure();
+    window.addEventListener('resize', measure); window.addEventListener('load', measure); setTimeout(measure, 1500);
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.querySelector('main'));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    sync();
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+      $$('.rise').forEach(function(el){ io.observe(el); });
+    } else $$('.rise').forEach(function(el){ el.classList.add('in'); });
+  } catch (err) { root.classList.remove('live', 'wide'); }
+})();
+</script>

@@ -1,0 +1,813 @@
+<title>Brain X Spark</title>
+<meta name="claude:search" content="Brain X Spark is a practice course in breath, attention and meditation taught in six chapters, A to F. This bold black and electric yellow version walks through each chapter, the four brain-wave states from beta to delta, and the six practices. It ends with common questions and an enquiry form.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  color-scheme:dark;
+  --bk:#000;
+  --ink:#f3f0e6;
+  --mute:#b4b1a6;
+  --acc:#f0ff00;
+  --acc-ink:#000;
+  --line:rgba(243,240,230,.22);
+  --ghost:rgba(243,240,230,.55);
+  --shade-0:rgba(0,0,0,0);
+  --shade-4:rgba(0,0,0,.45);
+  --shade-6:rgba(0,0,0,.66);
+  --shade-8:rgba(0,0,0,.86);
+  --white:#fff;
+  --f-d:"Anton","Haettenschweiler","Impact","Arial Narrow Bold","Arial Narrow",sans-serif;
+  --f-t:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --gl:max(16px,env(safe-area-inset-left,0px));
+  --gr:max(16px,env(safe-area-inset-right,0px));
+}
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bk);color:var(--ink);font-family:var(--f-t);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+a{color:inherit}
+video{display:block;width:100%;height:100%;object-fit:cover;background:var(--bk)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+.page{position:relative;overflow-x:clip}
+.wrap{padding-left:var(--gl);padding-right:var(--gr);max-width:1360px;margin:0 auto;width:100%}
+.d{font-family:var(--f-d);font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.92}
+.ol{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.so{color:var(--acc)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+.h2{font-size:clamp(54px,11.5vw,156px)}
+.lead{font-size:clamp(17px,1.5vw,21px);color:var(--ink);max-width:34em}
+
+/* ---------- header ---------- */
+.bar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:50;display:flex;align-items:center;gap:10px;padding:12px var(--gr) 0 var(--gl);pointer-events:none}
+.bar>*{pointer-events:auto}
+.logo{font-family:var(--f-d);font-size:19px;letter-spacing:.04em;text-decoration:none;background:var(--bk);padding:9px 12px 7px;line-height:1;border:1px solid var(--line);white-space:nowrap}
+.logo i{font-style:normal;color:var(--acc)}
+.nav{display:none;margin-left:auto;background:var(--bk);border:1px solid var(--line)}
+.nav a{display:inline-block;padding:10px 14px 9px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;line-height:1}
+.nav a:hover{color:var(--acc)}
+.hcount{margin-left:auto;font-family:var(--f-d);font-size:19px;line-height:1;background:var(--bk);border:1px solid var(--line);padding:9px 10px 7px;opacity:0;transition:opacity .25s;color:var(--mute)}
+.hcount b{font-weight:400;color:var(--acc)}
+.hcount.on{opacity:1}
+.btn{display:inline-block;font-family:var(--f-d);text-transform:uppercase;text-decoration:none;letter-spacing:.04em;line-height:1;background:var(--acc);color:var(--acc-ink);border:2px solid var(--acc);padding:16px 22px 14px;font-size:22px;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translate(-3px,-3px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.s{font-size:17px;padding:10px 13px 8px}
+.prog{position:fixed;left:0;right:0;top:0;height:4px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;z-index:60}
+@media (min-width:900px){
+  .nav{display:block}
+  .hcount{margin-left:0}
+}
+
+/* ---------- wipe mechanics (transform only) ---------- */
+.wz{position:absolute;inset:0;overflow:hidden}
+.wipe{position:absolute;top:0;bottom:0;left:-50%;width:200%;overflow:hidden}
+.wipe-in{position:absolute;top:0;bottom:0;left:25%;width:50%}
+.bx-js .wz{visibility:hidden}
+.bx-js .wz .wipe{transform:translateX(-102%) skewX(-14deg)}
+.bx-js .wz .wipe-in{transform:skewX(14deg) translateX(204%)}
+.bx-js .wz.rev,.bx-js .wz.was{visibility:visible}
+.bx-js .wz.rev .wipe,.bx-js .wz.was .wipe{transform:skewX(-14deg)}
+.bx-js .wz.rev .wipe-in,.bx-js .wz.was .wipe-in{transform:skewX(14deg)}
+.bx-js .wz.done .wipe,.bx-js .wz.done .wipe-in{transform:none}
+
+/* reveal on arrival */
+.bx-js .rv{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.bx-js .rv.x{transform:translateX(-48px)}
+.bx-js .rv.in{opacity:1;transform:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-cut{position:absolute;left:0;right:0;bottom:0;height:72%;background:var(--bk);clip-path:polygon(0 0,100% 100%,0 100%)}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(to top,var(--shade-8) 0%,var(--shade-4) 42%,var(--shade-0) 70%),linear-gradient(to bottom,var(--shade-6),var(--shade-0) 22%)}
+.hero-copy{position:relative;padding-top:110px;padding-bottom:34px}
+.hero h1{font-size:min(30vw,30vh);line-height:.86;margin:14px 0 20px -.03em}
+.hero h1 span{display:block}
+.hero .lead{max-width:24em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cue{margin-top:26px;font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px}
+.cue i{display:block;width:2px;height:26px;background:var(--acc);animation:cue 1.1s cubic-bezier(.6,0,.4,1) infinite alternate;transform-origin:50% 0}
+@keyframes cue{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@media (min-width:900px){
+  .hero-cut{height:100%;width:62%;right:auto}
+  .hero h1{font-size:min(21vw,31vh)}
+  .hero-copy{padding-bottom:44px}
+}
+
+/* ---------- marquee ---------- */
+.mq{position:relative;z-index:3;background:var(--acc);color:var(--acc-ink);overflow:hidden;transform:rotate(-2deg) scale(1.06);margin:-18px 0}
+.mq.alt{background:var(--bk);color:var(--ink);border-top:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(2deg) scale(1.06)}
+.mq-track{display:flex;width:max-content;animation:mq 11s linear infinite;will-change:transform}
+.mq.alt .mq-track{animation-direction:reverse;animation-duration:14s}
+.mq-track span{font-family:var(--f-d);text-transform:uppercase;font-size:clamp(34px,6vw,76px);line-height:1;padding:12px 0 8px;white-space:nowrap}
+.mq-track b{font-weight:400;padding:0 .35em}
+.mq.alt .mq-track b{color:var(--acc)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- dig ---------- */
+.dig{position:relative}
+.dig-stage{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.dig-stage>video{position:absolute;inset:0}
+.dig-mask{display:none}
+.dig-shade{position:absolute;inset:0;background:linear-gradient(to top,var(--shade-8) 6%,var(--shade-6) 50%,var(--shade-0) 92%),linear-gradient(to right,var(--shade-6),var(--shade-0) 78%)}
+.dig-copy{position:relative;padding-top:120px;padding-bottom:56px}
+.dig-copy h2{margin:14px 0 22px}
+.dig-copy p+p{margin-top:12px}
+.bx-js .dig{height:270vh;height:270svh}
+.bx-js .dig-stage{position:sticky;top:0;height:100vh;height:100svh}
+.bx-js .dig-mask{display:flex;position:absolute;inset:-2px;align-items:center;justify-content:center;background:var(--bk);color:var(--white);mix-blend-mode:multiply;will-change:transform,opacity}
+.dig-mask span{font-family:var(--f-d);font-size:min(46vw,72vh);line-height:1;letter-spacing:-.01em;padding-top:.08em}
+.bx-js .dig-shade,.bx-js .dig-copy{opacity:0;will-change:opacity,transform}
+
+/* ---------- slide band ---------- */
+.band{position:relative;padding:8vh 0;overflow:hidden}
+.slide{font-family:var(--f-d);text-transform:uppercase;white-space:nowrap;line-height:.98;font-size:clamp(64px,15vw,210px);margin-left:-45vw;will-change:transform}
+.slide em{font-style:normal;color:var(--acc);padding:0 .18em}
+
+/* ---------- chapters ---------- */
+.ch-intro{padding-top:9vh;padding-bottom:9vh}
+.ch-intro h2{margin:14px 0 20px}
+.stage{display:none}
+.ch{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:42vh;overflow:hidden;background:var(--bk);border-top:3px solid var(--acc)}
+.ch-shade{position:absolute;inset:0;background:linear-gradient(to top,var(--bk) 10%,var(--shade-8) 44%,var(--shade-0) 76%),linear-gradient(to bottom,var(--shade-6),var(--shade-0) 20%)}
+.ch-ghost{position:absolute;left:0;top:19%;font-size:30vw;color:transparent;-webkit-text-stroke:1.5px var(--ghost);margin-left:-60vw;pointer-events:none}
+.ch-body{position:absolute;left:0;right:0;bottom:0;padding:0 var(--gr) 26px var(--gl)}
+.ch-count{font-family:var(--f-d);font-size:64px;line-height:1;color:var(--acc);margin-bottom:10px}
+.ch-count span{color:transparent;-webkit-text-stroke:1.5px var(--ink);padding-left:.06em}
+.ch-kick{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.ch-kick b{color:var(--acc)}
+.ch h3{font-size:clamp(64px,19vw,104px);margin:8px 0 12px}
+.ch-text{max-width:30em}
+.ch-prac{margin-top:14px;padding:10px 0 0 14px;border-left:4px solid var(--acc);max-width:30em;font-size:15.5px}
+.ch-prac span{display:block;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+@media (max-height:640px){.ch-count{font-size:40px}.ch h3{font-size:54px}.ch-text,.ch-prac{font-size:14.5px}}
+
+.bx-split .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.bx-split .stage{display:block;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;align-self:start;border-right:3px solid var(--acc)}
+.bx-split .stage .wz.rev{z-index:3}
+.bx-split .stage .wz.was{z-index:2}
+.bx-split .stage .ch-shade{background:linear-gradient(to top,var(--shade-8),var(--shade-0) 42%)}
+.stage-ui{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:0 28px 22px var(--gl);display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.stage-count{font-family:var(--f-d);font-size:clamp(120px,15vw,220px);line-height:.8;color:var(--acc);overflow:hidden;padding-top:.08em}
+.stage-count b{display:inline-block;font-weight:400}
+.stage-count span{color:transparent;-webkit-text-stroke:2px var(--ink);font-size:.5em;padding-left:.08em}
+.stage-name{font-family:var(--f-d);text-transform:uppercase;font-size:28px;line-height:1;text-align:right;padding-bottom:6px}
+.bx-split .ch{position:relative;height:auto;min-height:112vh;margin:0;border-top:0;border-bottom:1px solid var(--line);display:flex;align-items:center;overflow:visible;overflow-x:clip}
+.bx-split .ch-body{position:relative;padding:150px 5vw 120px}
+.bx-split .ch-count{display:none}
+.bx-split .ch-ghost{top:9vh;font-size:15vw;margin-left:-20vw}
+.bx-split .ch h3{font-size:clamp(90px,11vw,170px);margin:12px 0 22px}
+.bx-split .ch-text{font-size:20px}
+.bx-split .ch-prac{font-size:17px;margin-top:26px}
+
+/* ---------- speeds ---------- */
+.speeds{position:relative}
+.speeds-stage{position:relative;overflow:hidden;padding:110px 0 70px;display:flex;flex-direction:column;justify-content:center}
+.speeds-stage>video{position:absolute;inset:0}
+.speeds-shade{position:absolute;inset:0;background:linear-gradient(to right,var(--shade-6),var(--shade-4)),linear-gradient(to bottom,var(--bk),var(--shade-0) 18%,var(--shade-0) 82%,var(--bk))}
+.speeds-in{position:relative}
+.speeds h2{font-size:clamp(44px,min(9vw,10vh),120px);margin:10px 0 12px}
+.speeds .lead{font-size:16px;max-width:30em;margin-bottom:16px}
+.sp{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);column-gap:18px;align-items:center;border-top:1px solid var(--line);padding:9px 0 8px}
+.sp-n{font-family:var(--f-d);text-transform:uppercase;line-height:.95;font-size:clamp(46px,min(13vw,9.5vh),112px);padding-top:.06em}
+.sp-d{grid-column:1/-1;font-size:15.5px}
+.sp-d b{color:var(--acc);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding-right:8px}
+.wave{display:block;height:38px;overflow:hidden;color:var(--acc)}
+.wave svg{display:block;width:200%;height:100%;animation:mq 4s linear infinite;will-change:transform}
+.wave path{fill:none;stroke:var(--acc);stroke-width:2.5}
+.sp.b2 .wave svg{animation-duration:7s}
+.sp.b3 .wave svg{animation-duration:12s}
+.sp.b4 .wave svg{animation-duration:20s}
+@media (min-height:640px){
+  .bx-js .speeds{height:340vh;height:340svh}
+  .bx-js .speeds-stage{position:sticky;top:0;height:100vh;height:100svh;padding:76px 0 18px}
+  .bx-js .sp{opacity:.34;transition:opacity .3s}
+  .bx-js .sp .sp-n{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+  .bx-js .sp.on{opacity:1}
+  .bx-js .sp.on .sp-n{color:var(--acc);-webkit-text-stroke:0 transparent}
+  .bx-js .sp:not(.on) .wave svg{animation-play-state:paused}
+}
+@media (min-width:900px){
+  .speeds-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:5vw;align-items:center}
+  .speeds .lead{font-size:19px}
+  .sp-d{font-size:17px}
+}
+
+/* ---------- tools ---------- */
+.tools{position:relative;padding:14vh 0 10vh;overflow-x:clip}
+.tools h2{margin:12px 0 18px}
+.slant{position:relative;margin:38px 6% 0;aspect-ratio:16/10;overflow:hidden;transform:skewX(-9deg);border-left:4px solid var(--acc)}
+.slant-in{position:absolute;top:0;bottom:0;left:-18%;width:136%;transform:skewX(9deg)}
+.tool-list{margin-top:44px;counter-reset:t}
+.tool-list li{position:relative;border-top:1px solid var(--line);padding:22px 0 22px 62px;counter-increment:t}
+.tool-list li::before{content:"0" counter(t);position:absolute;left:0;top:26px;font-family:var(--f-d);font-size:30px;line-height:1;color:var(--acc)}
+.tool-list h3{font-size:clamp(40px,10.5vw,84px)}
+.tool-list p{margin-top:6px;color:var(--ink);max-width:28em}
+@media (min-width:900px){
+  .tools-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:start}
+  .tools-head{position:sticky;top:96px}
+  .tools h2{font-size:clamp(70px,8.4vw,128px)}
+  .tool-list{margin-top:0}
+  .slant{margin:44px 9% 0 7%}
+}
+
+/* ---------- flame ---------- */
+.flame{position:relative;height:120vh;height:120svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.flame>video{position:absolute;inset:0}
+.flame-shade{position:absolute;inset:0;background:linear-gradient(to bottom,var(--bk),var(--shade-0) 24%,var(--shade-0) 74%,var(--bk))}
+.flame .slide{position:relative;font-size:clamp(84px,min(23vw,30vh),300px);line-height:.9}
+.flame .slide.o{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.flame-cap{position:relative;margin-top:26px;padding:0 16px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase}
+
+/* ---------- ask ---------- */
+.ask{padding:12vh 0 8vh}
+.ask h2{margin:12px 0 30px}
+.faq{border-top:1px solid var(--line)}
+.faq:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0 16px;font-family:var(--f-d);text-transform:uppercase;font-size:clamp(28px,5vw,54px);line-height:1}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--acc);font-size:1.2em;line-height:.6;transition:transform .2s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 0 22px;max-width:36em;font-size:18px}
+@media (min-width:900px){.ask-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:6vw;align-items:start}.ask h2{margin-bottom:0}}
+
+/* ---------- enquire ---------- */
+.enq{position:relative}
+.enq-media{position:relative;height:70vh;height:70svh;overflow:hidden}
+.enq-shade{position:absolute;inset:0;background:linear-gradient(to top,var(--bk) 4%,var(--shade-4) 50%,var(--shade-0)),linear-gradient(to bottom,var(--bk),var(--shade-0) 20%)}
+.enq-title{position:absolute;left:0;right:0;bottom:0;padding-bottom:10px}
+.enq-title h2{font-size:clamp(76px,22vw,230px);margin-top:10px}
+.enq-form-col{padding-top:22px;padding-bottom:70px}
+.enq-form-col .lead{margin-bottom:26px}
+.fld{display:block;margin-bottom:20px}
+.fld span{display:block;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:6px}
+.fld span i{font-style:normal;color:var(--mute);letter-spacing:.1em}
+.fld input,.fld textarea{width:100%;font:inherit;font-size:19px;color:var(--ink);background:var(--bk);border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:10px 0;outline-offset:6px}
+.fld textarea{min-height:92px;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-bottom-color:var(--acc)}
+.enq-form .btn{width:100%;font-size:30px;padding:20px 22px 16px;margin-top:6px}
+.note{margin-top:12px;font-size:13.5px;color:var(--mute)}
+.ok{border:2px solid var(--acc);padding:24px 20px}
+.ok h3{font-size:clamp(44px,9vw,80px);color:var(--acc);margin-bottom:12px}
+.ok .btn{margin-top:20px}
+@media (min-width:900px){
+  .enq{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:stretch}
+  .enq-media{height:auto;min-height:100vh;border-right:3px solid var(--acc)}
+  .enq-title h2{font-size:clamp(120px,15vw,250px)}
+  .enq-form-col{padding:130px 5vw 90px;align-self:center;max-width:620px}
+}
+
+/* ---------- foot ---------- */
+.foot{border-top:3px solid var(--acc);padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px))}
+.foot-logo{font-family:var(--f-d);font-size:clamp(60px,17vw,250px);line-height:.9;text-transform:uppercase;white-space:nowrap}
+.foot-logo i{font-style:normal;color:var(--acc)}
+.foot p{margin-top:16px;font-size:14.5px;color:var(--mute);max-width:44em}
+
+section[id]{scroll-margin-top:0}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .mq-track,.wave svg,.cue i{animation:none!important}
+  .ch{position:relative;margin-bottom:0}
+  .btn{transition:none}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&display=swap">
+<script>
+(function(){try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('bx-js');}}catch(e){}})();
+</script>
+
+<div class="page" id="page">
+  <div class="prog" id="prog" aria-hidden="true"></div>
+
+  <header class="bar" id="bar">
+    <a class="logo" id="logo-link" href="#top">BRAIN <i>X</i> SPARK</a>
+    <nav class="nav" aria-label="Sections">
+      <a id="nav-chapters" href="#chapters">Chapters</a><a id="nav-speeds" href="#speeds">Speeds</a><a id="nav-tools" href="#tools">Tools</a><a id="nav-ask" href="#ask">Ask</a>
+    </nav>
+    <span class="hcount" id="hdr-count" aria-hidden="true"><b id="hdr-num">01</b>/06</span>
+    <a class="btn s" id="bar-enquire" href="#enquire">Enquire</a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top" data-vscene>
+      <div class="wz" id="hero-wz" data-auto><div class="wipe"><div class="wipe-in">
+        <video id="v-f1" src="media/f1.mp4" poster="media/f1.jpg" muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+      </div></div></div>
+      <div class="hero-shade"></div>
+      <div class="hero-cut"></div>
+      <div class="wrap hero-copy">
+        <p class="eyebrow">A practice course. Six chapters.</p>
+        <h1 class="d"><span class="ol">Switch</span><span class="so">on.</span></h1>
+        <p class="lead">Breath. Attention. Meditation. Brain X Spark takes you through them one chapter at a time. You do the practice.</p>
+        <div class="cta">
+          <a class="btn" id="hero-enquire" href="#enquire">Ask about the course</a>
+          <a class="btn ghost" id="hero-chapters" href="#chapters">Run the six</a>
+        </div>
+        <p class="cue" aria-hidden="true"><i></i>Keep scrolling</p>
+      </div>
+    </section>
+
+    <div class="mq" aria-hidden="true"><div class="mq-track">
+      <span>Breathe<b>/</b>Focus<b>/</b>Begin<b>/</b>Six chapters<b>/</b>Sit down<b>/</b>Go quiet<b>/</b>Breathe<b>/</b>Focus<b>/</b>Begin<b>/</b>Six chapters<b>/</b>Sit down<b>/</b>Go quiet<b>/</b></span>
+      <span>Breathe<b>/</b>Focus<b>/</b>Begin<b>/</b>Six chapters<b>/</b>Sit down<b>/</b>Go quiet<b>/</b>Breathe<b>/</b>Focus<b>/</b>Begin<b>/</b>Six chapters<b>/</b>Sit down<b>/</b>Go quiet<b>/</b></span>
+    </div></div>
+
+    <!-- DIG -->
+    <section class="dig" id="dig" data-vscene>
+      <div class="dig-stage">
+        <video id="v-m4" src="media/m4.mp4" poster="media/m4.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+        <div class="dig-mask" id="dig-mask" aria-hidden="true"><span>DIG.</span></div>
+        <div class="dig-shade" id="dig-shade"></div>
+        <div class="wrap dig-copy" id="dig-copy">
+          <p class="eyebrow">The idea behind it</p>
+          <h2 class="d h2">Petrol hides <span class="ol">under sand.</span></h2>
+          <p class="lead">Gold and diamonds hide in mines. Your own power, the course says, is buried the same way. Out of sight until someone goes looking.</p>
+          <p class="lead">So dig. Six chapters. Each one explains an idea, then hands you exercises to practise yourself.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="band" aria-hidden="true">
+      <div class="slide ol" data-slide="-0.38">Under the sand<em>/</em>Under the sand<em>/</em>Under the sand<em>/</em>Under the sand<em>/</em>Under the sand</div>
+      <div class="slide" data-slide="0.38">Down in the mines<em>/</em>Down in the mines<em>/</em>Down in the mines<em>/</em>Down in the mines</div>
+    </section>
+
+    <!-- CHAPTERS -->
+    <section class="chapters" id="chapters">
+      <div class="wrap ch-intro">
+        <p class="eyebrow rv">The course, A to F</p>
+        <h2 class="d h2 rv x">Six chapters. <span class="ol">In order.</span></h2>
+        <p class="lead rv">Each chapter gives you the thinking first. Then the practice. Start at A.</p>
+      </div>
+
+      <div class="split" id="split">
+        <div class="stage" id="stage" aria-hidden="true">
+          <div class="stage-ui">
+            <div class="stage-count"><b id="stage-num">01</b><span>/06</span></div>
+            <div class="stage-name" id="stage-name">Charge.</div>
+          </div>
+        </div>
+
+        <div class="cards" id="cards">
+          <article class="ch" id="ch-a" data-name="Charge.">
+            <div class="wz ch-media"><div class="wipe"><div class="wipe-in">
+              <video id="v-m1" src="media/m1.mp4" poster="media/m1.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+            </div></div><div class="ch-shade"></div></div>
+            <div class="ch-ghost slide" data-slide="-0.3" aria-hidden="true">Energy Energy Energy Energy Energy</div>
+            <div class="ch-body">
+              <div class="ch-count" aria-hidden="true">01<span>/06</span></div>
+              <p class="ch-kick"><b>Chapter A</b> / Bio-electrical energy of the body</p>
+              <h3 class="d">Charge.</h3>
+              <p class="ch-text">Begin with the body's bio-electrical energy. What the course means by it. Whether it can be raised. What the extra is used for.</p>
+              <p class="ch-prac"><span>Practice</span>Simple yogasana. Pranayama. Exercises built for this chapter.</p>
+            </div>
+          </article>
+
+          <article class="ch" id="ch-b" data-name="Rise.">
+            <div class="wz ch-media"><div class="wipe"><div class="wipe-in">
+              <video id="v-m2" src="media/m2.mp4" poster="media/m2.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+            </div></div><div class="ch-shade"></div></div>
+            <div class="ch-ghost slide" data-slide="0.3" aria-hidden="true">Centres Centres Centres Centres Centres</div>
+            <div class="ch-body">
+              <div class="ch-count" aria-hidden="true">02<span>/06</span></div>
+              <p class="ch-kick"><b>Chapter B</b> / The energy centres</p>
+              <h3 class="d">Rise.</h3>
+              <p class="ch-text">Energy flows upward from the navel region. This chapter maps the centres the course works with along that climb.</p>
+              <p class="ch-prac"><span>Practice</span>Exercises to develop each centre.</p>
+            </div>
+          </article>
+
+          <article class="ch" id="ch-c" data-name="Go deep.">
+            <div class="wz ch-media"><div class="wipe"><div class="wipe-in">
+              <video id="v-f3" src="media/f3.mp4" poster="media/f3.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+            </div></div><div class="ch-shade"></div></div>
+            <div class="ch-ghost slide" data-slide="-0.3" aria-hidden="true">States States States States States States</div>
+            <div class="ch-body">
+              <div class="ch-count" aria-hidden="true">03<span>/06</span></div>
+              <p class="ch-kick"><b>Chapter C</b> / States of consciousness</p>
+              <h3 class="d">Go deep.</h3>
+              <p class="ch-text">Consciousness moves in stages. Every stage has a brain-wave state to match. Learn the map. Learn what a deeper meditative level is used for.</p>
+              <p class="ch-prac"><span>Practice</span>One exercise to reach a deeper level and work from it.</p>
+            </div>
+          </article>
+
+          <article class="ch" id="ch-d" data-name="Look below.">
+            <div class="wz ch-media"><div class="wipe"><div class="wipe-in">
+              <video id="v-f4" src="media/f4.mp4" data-portrait="media/f4p.mp4" poster="media/f4.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+            </div></div><div class="ch-shade"></div></div>
+            <div class="ch-ghost slide" data-slide="0.3" aria-hidden="true">Iceberg Iceberg Iceberg Iceberg Iceberg</div>
+            <div class="ch-body">
+              <div class="ch-count" aria-hidden="true">04<span>/06</span></div>
+              <p class="ch-kick"><b>Chapter D</b> / Conscious and subconscious mind</p>
+              <h3 class="d">Look below.</h3>
+              <p class="ch-text">Think iceberg. A small tip above the water, the bulk of it underneath. That is the course's picture of the conscious and subconscious mind, and of how they tie back to the states in chapter C.</p>
+              <p class="ch-prac"><span>Practice</span>Guided sessions that build on chapter C.</p>
+            </div>
+          </article>
+
+          <article class="ch" id="ch-e" data-name="Two bodies.">
+            <div class="wz ch-media"><div class="wipe"><div class="wipe-in">
+              <video id="v-m5" src="media/m5.mp4" poster="media/m5.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+            </div></div><div class="ch-shade"></div></div>
+            <div class="ch-ghost slide" data-slide="-0.3" aria-hidden="true">Elements Elements Elements Elements</div>
+            <div class="ch-body">
+              <div class="ch-count" aria-hidden="true">05<span>/06</span></div>
+              <p class="ch-kick"><b>Chapter E</b> / The physical and the astral body</p>
+              <h3 class="d">Two bodies.</h3>
+              <p class="ch-text">The course's teaching on the visible body, the astral body and what it calls the master controller. And how, in that teaching, the two are linked.</p>
+              <p class="ch-prac"><span>Practice</span>Five-element meditation: earth, water, fire, sky, air. Plus tongue and eye exercises.</p>
+            </div>
+          </article>
+
+          <article class="ch" id="ch-f" data-name="One point.">
+            <div class="wz ch-media"><div class="wipe"><div class="wipe-in">
+              <video id="v-m6" src="media/m6.mp4" poster="media/m6.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+            </div></div><div class="ch-shade"></div></div>
+            <div class="ch-ghost slide" data-slide="0.3" aria-hidden="true">Focus Focus Focus Focus Focus Focus</div>
+            <div class="ch-body">
+              <div class="ch-count" aria-hidden="true">06<span>/06</span></div>
+              <p class="ch-kick"><b>Chapter F</b> / Focusing energy</p>
+              <h3 class="d">One point.</h3>
+              <p class="ch-text">Take your attention through the body, part by part. Gather the energy to a single point. Then spread it back through the whole body.</p>
+              <p class="ch-prac"><span>Practice</span>Desire charts. Sort your desires. Take one at a time.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPEEDS -->
+    <section class="speeds" id="speeds" data-vscene>
+      <div class="speeds-stage">
+        <video id="v-m3" src="media/m3.mp4" poster="media/m3.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+        <div class="speeds-shade"></div>
+        <div class="wrap speeds-in">
+          <div>
+            <p class="eyebrow">Chapter C, at a glance</p>
+            <h2 class="d">Four speeds. <span class="ol">One mind.</span></h2>
+            <p class="lead">Brain activity is described in four broad bands. Fast at the top. Slow at the bottom. The course teaches you to shift down on purpose.</p>
+          </div>
+          <div class="sp-list" id="sp-list">
+            <div class="sp b1 on">
+              <h3 class="sp-n">Beta</h3>
+              <span class="wave" aria-hidden="true"><svg viewBox="0 0 800 40" preserveAspectRatio="none"><defs><pattern id="wv1" width="10" height="40" patternUnits="userSpaceOnUse"><path d="M0 20q2.5-26 5 0t5 0"/></pattern></defs><rect width="800" height="40" fill="url(#wv1)"/></svg></span>
+              <p class="sp-d"><b>Fastest</b>Wide awake. Talking, planning, solving.</p>
+            </div>
+            <div class="sp b2">
+              <h3 class="sp-n">Alpha</h3>
+              <span class="wave" aria-hidden="true"><svg viewBox="0 0 800 40" preserveAspectRatio="none"><defs><pattern id="wv2" width="20" height="40" patternUnits="userSpaceOnUse"><path d="M0 20q5-26 10 0t10 0"/></pattern></defs><rect width="800" height="40" fill="url(#wv2)"/></svg></span>
+              <p class="sp-d"><b>Slower</b>Relaxed and alert. Eyes shut. Breath slow.</p>
+            </div>
+            <div class="sp b3">
+              <h3 class="sp-n">Theta</h3>
+              <span class="wave" aria-hidden="true"><svg viewBox="0 0 800 40" preserveAspectRatio="none"><defs><pattern id="wv3" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 20q10-26 20 0t20 0"/></pattern></defs><rect width="800" height="40" fill="url(#wv3)"/></svg></span>
+              <p class="sp-d"><b>Slower still</b>Deep meditation. The edge of sleep.</p>
+            </div>
+            <div class="sp b4">
+              <h3 class="sp-n">Delta</h3>
+              <span class="wave" aria-hidden="true"><svg viewBox="0 0 800 40" preserveAspectRatio="none"><defs><pattern id="wv4" width="80" height="40" patternUnits="userSpaceOnUse"><path d="M0 20q20-26 40 0t40 0"/></pattern></defs><rect width="800" height="40" fill="url(#wv4)"/></svg></span>
+              <p class="sp-d"><b>Slowest</b>Deep sleep. No dreams.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mq alt" aria-hidden="true"><div class="mq-track">
+      <span>Yogasana<b>/</b>Pranayama<b>/</b>Five elements<b>/</b>Deeper level<b>/</b>Body focus<b>/</b>Desire chart<b>/</b>Yogasana<b>/</b>Pranayama<b>/</b>Five elements<b>/</b>Deeper level<b>/</b>Body focus<b>/</b>Desire chart<b>/</b></span>
+      <span>Yogasana<b>/</b>Pranayama<b>/</b>Five elements<b>/</b>Deeper level<b>/</b>Body focus<b>/</b>Desire chart<b>/</b>Yogasana<b>/</b>Pranayama<b>/</b>Five elements<b>/</b>Deeper level<b>/</b>Body focus<b>/</b>Desire chart<b>/</b></span>
+    </div></div>
+
+    <!-- TOOLS -->
+    <section class="tools" id="tools" data-vscene>
+      <div class="wrap tools-grid">
+        <div class="tools-head">
+          <p class="eyebrow rv">What you practise</p>
+          <h2 class="d h2 rv x">Six tools. <span class="ol">Zero kit.</span></h2>
+          <p class="lead rv">No equipment. Find a quiet spot. Keep coming back to it.</p>
+          <div class="slant rv x"><div class="slant-in">
+            <video id="v-f2" src="media/f2.mp4" poster="media/f2.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+          </div></div>
+        </div>
+        <ol class="tool-list">
+          <li class="rv"><h3 class="d">Yogasana</h3><p>Simple postures. They open every session.</p></li>
+          <li class="rv"><h3 class="d">Pranayama</h3><p>Breathing exercises for energy and calm.</p></li>
+          <li class="rv"><h3 class="d">Five-element meditation</h3><p>Earth, water, fire, sky, air. One at a time.</p></li>
+          <li class="rv"><h3 class="d">Deeper-level exercise</h3><p>A guided route from a busy mind down to a quiet one.</p></li>
+          <li class="rv"><h3 class="d">Body-part concentration</h3><p>Move attention through the body. Then pull it to one point.</p></li>
+          <li class="rv"><h3 class="d">Desire chart</h3><p>Your desires on paper. Sorted. Taken one at a time.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FLAME -->
+    <section class="flame" id="flame" data-vscene>
+      <video id="v-f5" src="media/f5.mp4" poster="media/f5.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+      <div class="flame-shade"></div>
+      <h2 class="d" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Breathe. Focus. Begin.</h2>
+      <div class="slide o" data-slide="-0.42" aria-hidden="true">Breathe. Breathe. Breathe. Breathe. Breathe.</div>
+      <div class="slide so" data-slide="0.42" aria-hidden="true">Focus. Focus. Focus. Focus. Focus. Focus.</div>
+      <div class="slide o" data-slide="-0.42" aria-hidden="true">Begin. Begin. Begin. Begin. Begin. Begin.</div>
+      <p class="flame-cap">One flame. One point. Stay with it.</p>
+    </section>
+
+    <!-- ASK -->
+    <section class="ask" id="ask">
+      <div class="wrap ask-grid">
+        <div>
+          <p class="eyebrow rv">Questions</p>
+          <h2 class="d h2 rv x">Ask <span class="ol">first.</span></h2>
+        </div>
+        <div>
+          <details class="faq" id="faq-1" open>
+            <summary id="faq-1-q">Never done this before?</summary>
+            <p>Fine. Chapter A opens with simple yogasana and breathing. Every chapter after that builds on the one before.</p>
+          </details>
+          <details class="faq" id="faq-2">
+            <summary id="faq-2-q">Is this medical care?</summary>
+            <p>No. Brain X Spark is a practice course in breath, attention and meditation. It does not diagnose any condition and it is no substitute for seeing a doctor.</p>
+          </details>
+          <details class="faq" id="faq-3">
+            <summary id="faq-3-q">When, how and how much?</summary>
+            <p>Batch dates, format and fee are shared on enquiry. Use the form below.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENQUIRE -->
+    <section class="enq" id="enquire" data-vscene>
+      <div class="enq-media">
+        <div class="wz" id="enq-wz" data-auto><div class="wipe"><div class="wipe-in">
+          <video id="v-c1" src="media/c1.mp4" poster="media/c1.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+        </div></div></div>
+        <div class="enq-shade"></div>
+        <div class="wrap enq-title">
+          <p class="eyebrow">Enquire</p>
+          <h2 class="d">Your <span class="so">move.</span></h2>
+        </div>
+      </div>
+      <div class="wrap enq-form-col">
+        <p class="lead">Name. Number. Whatever you want to ask. Send it and ask about the course.</p>
+        <form class="enq-form" id="enq-form">
+          <label class="fld" for="enq-name"><span>Name</span><input id="enq-name" name="name" type="text" autocomplete="name" required></label>
+          <label class="fld" for="enq-phone"><span>Phone or WhatsApp</span><input id="enq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+          <label class="fld" for="enq-q"><span>Your question <i>(optional)</i></span><textarea id="enq-q" name="question" rows="3"></textarea></label>
+          <button class="btn" id="enq-send" type="submit">Send it</button>
+          <p class="note" id="enq-note">Preview form. It is not connected yet, so nothing is sent.</p>
+        </form>
+        <div class="ok" id="enq-ok" role="status" tabindex="-1" hidden>
+          <h3 class="d">Noted. On screen only.</h3>
+          <p>This preview form is not connected yet, so nothing was sent. On the live site your enquiry would go to the Brain X Spark team.</p>
+          <button class="btn ghost s" id="enq-again" type="button">Fill it again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="foot">
+    <div class="wrap">
+      <div class="foot-logo" aria-hidden="true">Brain <i>X</i> Spark</div>
+      <p>Brain X Spark is a practice course. It is not medical advice. The films on this page are AI-generated for illustration.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var root=document.documentElement;
+  function $(s,c){return (c||document).querySelector(s);}
+  function $$(s,c){return [].slice.call((c||document).querySelectorAll(s));}
+  function clamp(v){return v<0?0:(v>1?1:v);}
+
+  /* enquiry form: preview only, nothing is sent */
+  var form=$('#enq-form'),ok=$('#enq-ok'),again=$('#enq-again');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    form.hidden=true;ok.hidden=false;
+    try{ok.focus({preventScroll:true});}catch(err){}
+  });
+  again.addEventListener('click',function(){
+    form.reset();ok.hidden=true;form.hidden=false;
+    try{$('#enq-name').focus({preventScroll:true});}catch(err){}
+  });
+
+  var reduce=false;
+  try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  if(reduce||!root.classList.contains('bx-js')){return;}
+
+  var vids=$$('video');
+  vids.forEach(function(v){v.muted=true;v.defaultMuted=true;});
+
+  /* portrait cut of the iceberg film on narrow portrait screens */
+  var f4=$('#v-f4');
+  try{if(window.matchMedia('(max-width: 700px) and (orientation: portrait)').matches&&f4.dataset.portrait){f4.src=f4.dataset.portrait;}}catch(e){}
+
+  var prog=$('#prog'),hcount=$('#hdr-count'),hnum=$('#hdr-num');
+  var stage=$('#stage'),stageUi=$('.stage-ui',stage),stageNum=$('#stage-num'),stageName=$('#stage-name'),cards=$('#cards');
+  var digMask=$('#dig-mask'),digShade=$('#dig-shade'),digCopy=$('#dig-copy');
+  var spRows=$$('#sp-list .sp'),spCur=-1;
+
+  var scenes=$$('[data-vscene]').map(function(el){return {el:el,v:$('video',el),top:0,h:0};});
+  var digS=scenes.filter(function(s){return s.el.id==='dig';})[0];
+  var spS=scenes.filter(function(s){return s.el.id==='speeds';})[0];
+  var chs=$$('.ch').map(function(el,i){return {el:el,i:i,media:$('.ch-media',el),v:$('video',el),name:el.getAttribute('data-name'),top:0,h:0,gap:0,shown:false,timer:0};});
+  var sliders=$$('[data-slide]').map(function(el){
+    var chEl=el.closest('.ch'),ch=null;
+    if(chEl){ch=chs.filter(function(c){return c.el===chEl;})[0];}
+    return {el:el,ch:ch,ref:el.closest('section'),speed:parseFloat(el.getAttribute('data-slide'))||0,k:0,top:0,h:0};
+  });
+
+  var vh=0,vw=0,docH=1,split=false,cur=-2,chEnd=0,pageHidden=false,linger=null,lingerUntil=0;
+  var mqSplit=window.matchMedia('(min-width: 900px)');
+
+  var HO='translateX(-102%) skewX(-14deg)',RO='translateX(0) skewX(-14deg)';
+  var HI='skewX(14deg) translateX(204%)',RI='skewX(14deg) translateX(0)';
+  function wipe(wz,obj){
+    var o=$('.wipe',wz),i=o.firstElementChild;
+    wz.classList.remove('done');wz.classList.add('rev');
+    if(o.animate){
+      var opt={duration:900,easing:'cubic-bezier(.7,0,.2,1)'};
+      o.animate([{transform:HO},{transform:RO}],opt);
+      i.animate([{transform:HI},{transform:RI}],opt);
+    }
+    var holder=obj||wz;
+    clearTimeout(holder._t);
+    holder._t=setTimeout(function(){if(wz.classList.contains('rev')){wz.classList.add('done');}},960);
+  }
+  function unwipe(wz,obj){
+    var holder=obj||wz;clearTimeout(holder._t);
+    wz.classList.remove('rev','was','done');
+    var o=$('.wipe',wz);
+    if(o.getAnimations){o.getAnimations().forEach(function(a){a.cancel();});o.firstElementChild.getAnimations().forEach(function(a){a.cancel();});}
+  }
+
+  function setMode(){
+    split=mqSplit.matches;
+    root.classList.toggle('bx-split',split);
+    chs.forEach(function(c){
+      unwipe(c.media);c.shown=false;
+      if(split){stage.insertBefore(c.media,stageUi);}
+      else{c.el.insertBefore(c.media,c.el.firstChild);}
+    });
+    cur=-2;linger=null;
+  }
+
+  function measure(){
+    vh=window.innerHeight;vw=root.clientWidth;
+    var sy=window.scrollY;
+    docH=Math.max(1,root.scrollHeight-vh);
+    scenes.forEach(function(s){var r=s.el.getBoundingClientRect();s.top=r.top+sy;s.h=r.height;});
+    if(split){
+      chs.forEach(function(c){var r=c.el.getBoundingClientRect();c.top=r.top+sy;c.h=r.height;c.gap=0;});
+    }else{
+      var acc=cards.getBoundingClientRect().top+sy;
+      chs.forEach(function(c){
+        c.h=c.el.offsetHeight;
+        c.gap=parseFloat(window.getComputedStyle(c.el).marginBottom)||0;
+        c.top=acc;acc+=c.h+c.gap;
+      });
+    }
+    var last=chs[chs.length-1];chEnd=last.top+last.h+last.gap;
+    var k=vw<700?0.6:1;
+    sliders.forEach(function(s){
+      if(s.ch){s.top=s.ch.top;s.h=s.ch.h+s.ch.gap;}
+      else{var r=s.ref.getBoundingClientRect();s.top=r.top+sy;s.h=r.height;}
+      s.k=s.speed*k;
+    });
+  }
+
+  function setCount(i){
+    var t='0'+(i+1);
+    hnum.textContent=t;
+    if(split){
+      stageNum.textContent=t;stageName.textContent=chs[i].name;
+      if(stageNum.animate){stageNum.animate([{transform:'translateY(70%)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'});}
+    }
+  }
+
+  function tick(){
+    ticking=false;
+    if(pageHidden){return;}
+    var y=window.scrollY,i,s,want=[],now=Date.now();
+    prog.style.transform='scaleX('+clamp(y/docH).toFixed(4)+')';
+
+    for(i=0;i<scenes.length;i++){
+      s=scenes[i];
+      if(y+vh*2.2>s.top&&y<s.top+s.h+vh&&!s.v._warm){s.v._warm=1;s.v.preload='auto';}
+      if(y+vh>s.top+2&&y<s.top+s.h-2){want.push({v:s.v,d:Math.abs((s.top+s.h/2)-(y+vh/2))-s.h/2});}
+    }
+
+    /* DIG: letters open onto the film */
+    if(y+vh>digS.top&&y<digS.top+digS.h){
+      var p=clamp((y-digS.top)/Math.max(1,digS.h-vh));
+      var m=clamp((p-0.1)/0.5),c=clamp((p-0.55)/0.22);
+      digMask.style.transform='scale('+(1+m*m*1.9).toFixed(3)+')';
+      digMask.style.opacity=(1-clamp((p-0.3)/0.26)).toFixed(3);
+      digShade.style.opacity=c.toFixed(3);
+      digCopy.style.opacity=c.toFixed(3);
+      digCopy.style.transform='translate3d(0,'+((1-c)*46).toFixed(1)+'px,0)';
+    }
+
+    /* SPEEDS: step down the four bands */
+    if(y+vh>spS.top&&y<spS.top+spS.h){
+      var sp=spS.h>vh*1.8?Math.min(3,Math.floor(clamp((y-spS.top)/(spS.h-vh))*4)):-1;
+      if(sp!==spCur){spCur=sp;for(i=0;i<spRows.length;i++){spRows[i].classList.toggle('on',sp<0||i===sp);}}
+    }
+
+    /* CHAPTERS */
+    var a=-1,c2;
+    if(split){
+      if(y+vh*0.65>=chs[0].top){a=0;for(i=0;i<chs.length;i++){if(y+vh*0.5>=chs[i].top){a=i;}}}
+      if(a!==cur){
+        for(i=0;i<chs.length;i++){
+          c2=chs[i];
+          if(i===a){c2.media.classList.remove('was');wipe(c2.media);}
+          else if(i===cur&&a>=0){clearTimeout(c2.media._t);c2.media.classList.remove('rev');c2.media.classList.add('was','done');}
+          else{unwipe(c2.media);}
+        }
+        if(cur>=0&&a>=0){linger=chs[cur];lingerUntil=now+950;setTimeout(req,980);}
+        cur=a;if(a>=0){setCount(a);}
+      }
+      if(a>=0&&y+vh>chs[0].top&&y<chEnd){
+        want.push({v:chs[a].v,d:-1});
+        if(linger&&now<lingerUntil&&linger!==chs[a]){want.push({v:linger.v,d:0});}
+      }
+      if(a>=0&&a<chs.length-1&&!chs[a+1].v._warm){chs[a+1].v._warm=1;chs[a+1].v.preload='auto';}
+    }else{
+      for(i=0;i<chs.length;i++){
+        c2=chs[i];
+        if(!c2.shown&&y+vh*0.6>=c2.top){c2.shown=true;wipe(c2.media);}
+        else if(c2.shown&&y+vh<c2.top){c2.shown=false;unwipe(c2.media);}
+        if(y+vh*0.55>=c2.top){a=i;}
+        if(!c2.v._warm&&y+vh*2>c2.top){c2.v._warm=1;c2.v.preload='auto';}
+        var nextTop=i<chs.length-1?chs[i+1].top:chEnd;
+        if(c2.shown&&y<nextTop){want.push({v:c2.v,d:Math.abs(c2.top-y)-vh});}
+      }
+      if(a!==cur){cur=a;if(a>=0){setCount(a);}}
+    }
+    hcount.classList.toggle('on',a>=0&&y<chEnd-vh*0.5);
+
+    /* sideways type */
+    for(i=0;i<sliders.length;i++){
+      s=sliders[i];
+      if(y+vh>s.top-80&&y<s.top+s.h+80){
+        s.el.style.transform='translate3d('+(((y+vh/2)-(s.top+s.h/2))*s.k).toFixed(1)+'px,0,0)';
+      }
+    }
+
+    /* films: play what is on screen, two at most */
+    if(want.length>2){want.sort(function(p1,p2){return p1.d-p2.d;});want.length=2;}
+    for(i=0;i<vids.length;i++){
+      var v=vids[i],on=false,j;
+      for(j=0;j<want.length;j++){if(want[j].v===v){on=true;}}
+      if(on){if(v.paused){var pr=v.play();if(pr&&pr.catch){pr.catch(function(){});}}}
+      else if(!v.paused){v.pause();}
+    }
+  }
+  var ticking=false;
+  function req(){if(!ticking){ticking=true;window.requestAnimationFrame(tick);}}
+
+  var mt=0;
+  function remeasure(){clearTimeout(mt);mt=setTimeout(function(){measure();req();},120);}
+
+  setMode();measure();
+
+  /* arrival reveals */
+  var autos=$$('.wz[data-auto]'),rvs=$$('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting){return;}
+        if(e.target.classList.contains('rv')){e.target.classList.add('in');}
+        else{wipe(e.target);}
+        io.unobserve(e.target);
+      });
+    },{rootMargin:'0px 0px -12% 0px',threshold:0.05});
+    rvs.forEach(function(el){io.observe(el);});
+    autos.forEach(function(el){io.observe(el);});
+  }else{
+    rvs.forEach(function(el){el.classList.add('in');});
+    autos.forEach(function(el){el.classList.add('rev','done');});
+  }
+
+  window.addEventListener('scroll',req,{passive:true});
+  window.addEventListener('resize',remeasure);
+  window.addEventListener('load',remeasure);
+  if(mqSplit.addEventListener){mqSplit.addEventListener('change',function(){setMode();measure();req();});}
+  else if(mqSplit.addListener){mqSplit.addListener(function(){setMode();measure();req();});}
+  if('ResizeObserver' in window){new ResizeObserver(remeasure).observe($('#page'));}
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(remeasure);}
+  document.addEventListener('visibilitychange',function(){
+    pageHidden=document.hidden;
+    if(pageHidden){vids.forEach(function(v){if(!v.paused){v.pause();}});}
+    else{req();}
+  });
+  req();
+})();
+</script>
