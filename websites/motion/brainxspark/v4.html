@@ -1,4 +1,4 @@
-<title>Brain X Spark</title>
+<title>Brain X Spark Diya</title>
 <meta name="claude:search" content="Brain X Spark is a six-chapter practice course in breath, attention, meditation and focus. This version of the site is warm and ceremonial: a deep maroon page with gold line work where each film is seen through a round window that opens to the full screen and closes again as you scroll. It walks through the six chapters A to F on a gold thread of lamps, the five-element meditation, four brain-wave states, the practices, questions and an enquiry form set in a hall of oil lamps.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@300;400;500;600&display=swap">
@@ -575,7 +575,7 @@ details p{color:var(--mute);margin-top:.7rem;max-width:40rem;font-weight:300}
       vh = S[0].pin.offsetHeight || wh;
       D = Math.ceil(Math.sqrt(vw * vw + vh * vh) * 1.03);
       d0 = wide ? Math.min(vh * 0.3, 250) : Math.min(vw * 0.46, vh * 0.26);
-      dw = wide ? Math.min(vh * 0.58, vw * 0.36) : Math.min(vw * 0.8, vh * 0.37);
+      dw = wide ? Math.min(vh * 0.58, vw * 0.36) : Math.min(vw * 0.8, vh * (vh < 720 ? 0.32 : 0.37));
       wxm = wide ? vw * 0.235 : 0;
       wy = wide ? 22 : -(vh / 2) + 56 + 26 + dw * 0.58;
       var st = root.style;
@@ -597,7 +597,7 @@ details p{color:var(--mute);margin-top:.7rem;max-width:40rem;font-weight:300}
     }
 
     function play(v){ try { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } catch (e) {} }
-    function prime(m){ if (!m || m.primed) return; m.primed = true; m.vid.preload = 'auto'; try { m.vid.load(); } catch (e) {} }
+    function prime(m){ if (!m || m.primed) return; m.primed = true; m.vid.preload = 'auto'; }
     function op(el, v){ v = v < 0.004 ? 0 : v > 0.996 ? 1 : v; if (el && el._o !== v) { el._o = v; el.style.opacity = v.toFixed(3); } }
     function ty(el, v){ el.style.transform = 'translate3d(0,' + v.toFixed(1) + 'px,0)'; }
     function disc(m, d, cx, cy){
